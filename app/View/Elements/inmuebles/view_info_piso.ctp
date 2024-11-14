@@ -14,11 +14,11 @@
   $this->Model->printIfExists($info, 'numero_habitaciones', array('label' => 'Habitaciones', 'model' => 'Piso'));
   $this->Model->printIfExists($info, 'numero_armarios', array('label' => 'Armarios', 'model' => 'Piso'));
   $this->Model->printIfExists($info, 'numero_banos', array('label' => 'Baños', 'model' => 'Piso'));
-  $this->Model->printIfExists($info, 'numero_aseos', array('label' => 'Baños', 'model' => 'Aseos'));
+  $this->Model->printIfExists($info, 'numero_aseos', array('label' => 'Aseos', 'model' => 'Piso'));
 
   $this->Model->printIfExists($info, 'plazas_parking', array('label' => 'Plazas de garaje', 'model' => 'Piso'));
   $this->Model->printIfExists($info, 'numero_ascensores', array('label' => 'Ascensores', 'model' => 'Piso'));
-  ?> 
+  ?>
 </ul>
 
 <ul>
@@ -46,6 +46,9 @@
     'con_gimnasio' => 'gimnasio',
     'con_padel' => 'padel',
     'con_golf' => 'golf'), array('model' => 'Piso', 'label' => 'Instal. deportivas'));
+
+  $this->Model->printBooleans($info, [
+		  'admite_mascotas' => 'admite mascotas'], ['model' => 'Piso', 'label' => 'Varios']);
   ?>
 </ul>
 <ul>
@@ -72,10 +75,13 @@
 <ul>
   <?php
   $this->Model->printIfExists($info, 'gastos_comunidad', array('label' => 'Gastos de comunidad', 'model' => 'Piso', 'format' => 'currency', 'places' => 2));
-  $this->Model->printIfExists($info, '["Piso"]["CalificacionEnergetica"]["description"]', array('label' => 'Calificación energética', 'model' => 'expression'));
-  $this->Model->printIfExists($info, 'indice_energetico', array('label' => 'Índice energético', 'model' => 'Piso', 'format' => 'number', 'places' => 2, 'adicional' => 'kWh/m<sup>2</sup> a&ntilde;o'));
+  $this->Model->printIfExists($info, 'ibi', array('label' => 'IBI', 'format' => 'currency'));
+  $this->Model->printIfExists($info, '["Piso"]["CalificacionEnergetica"]["description"]', array('label' => 'Calificaci&oacute;n consumo de energ&iacute;a', 'model' => 'expression'));
+  $this->Model->printIfExists($info, 'consumo_energia', array('label' => 'Consumo de energ&iacute;a', 'model' => 'Piso', 'format' => 'number', 'places' => 2, 'adicional' => 'Kw h/m2 a&ntilde;o'));
+  $this->Model->printIfExists($info, '["Piso"]["CalificacionEmisiones"]["description"]', array('label' => 'Calificación emisiones', 'model' => 'expression'));
   $this->Model->printIfExists($info, 'emisiones_co2', array('label' => 'Emisiones CO<sub>2</sub>', 'model' => 'Piso', 'format' => 'number', 'places' => 2, 'adicional' => 'kg CO<sub>2</sub>/m<sup>2</sup> a&ntilde;o'));
 
+  $this->Model->printIfExists($info, 'indice_energetico', array('label' => 'Índice energético', 'model' => 'Piso', 'format' => 'number', 'places' => 2, 'adicional' => 'kWh/m<sup>2</sup> a&ntilde;o'));
   $this->Model->printIfExists($info, 'num_registro_energetico', array('label' => 'N. Registro energ&eacute;tico', 'model' => 'Piso'));
   ?>
 </ul>

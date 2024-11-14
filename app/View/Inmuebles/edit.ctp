@@ -1,5 +1,6 @@
 <?php
-// app/View/Inmuebles/add.ctp
+
+// app/View/Inmuebles/edit.ctp
 $this->extend('/Common/view2');
 
 $title = 'Modificar referencia ' . $info['Inmueble']['referencia']  . ' - ' . $info['TipoInmueble']['description'];
@@ -11,224 +12,322 @@ echo $this->element('inmuebles/common_view_left');
 $this->end();
 
 $this->start('header');
-echo $this->Html->css(['//ajax.aspnetcdn.com/ajax/jquery.ui/1.12.1/themes/base/jquery-ui.min.css'], null, ['inline' => false]);
-echo $this->Html->script(['//ajax.aspnetcdn.com/ajax/jquery.ui/1.12.1/jquery-ui.min.js', '//cdnjs.cloudflare.com/ajax/libs/bootbox.js/4.4.0/bootbox.min.js', 'alfainmo.ajax.js?ver=1.1.0', 'alfainmo.docs.js?ver=1.1.0']);
+echo $this->Html->css(['//code.jquery.com/ui/1.13.1/themes/base/jquery-ui.min.css'], null, ['inline' => false]);
+echo $this->Html->script(['//code.jquery.com/ui/1.13.1/jquery-ui.min.js',
+		'//cdnjs.cloudflare.com/ajax/libs/bootbox.js/5.5.2/bootbox.min.js', 'alfainmo.ajax.js?ver=1.1.0', 'alfainmo.docs.js?ver=1.1.8']);
 ?>
 <script type="text/javascript">
 
-	var demandasLoaded=false;
+    var eventsLoaded = false;
+    var demandasLoaded = false;
 
-  function numberWithPoints(x) {
-    return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-  }
+    function ayudaDescripcion() {
+        <?php if ($info['Inmueble']['es_alquiler'] == 't') { ?>
+           alert('Se recomienda resaltar este texto: "ESTA OFICINA CUMPLE CON LA NORMATIVA VIGENTE EN MATERIA DE ARRENDAMIENTOS. TRATO DIRECTO CON LA PROPIEDAD, TOTAL TRANSPARENCIA. Además se deberá aporta información para que los portales inmobiliarios posicionen correctamente el inmueble. Datos como el tipo de inmueble, habitaciones, zona, municipio, colegios, metro, autobús, centros comerciales, centros de ocio, farmacia, biblioteca… son palabras claves utilizadas por los portales."');
+        <?php } else { ?>
+           alert('Se recomienda resaltar este texto: "TRATO DIRECTO CON LA PROPIEDAD, TOTAL TRANSPARENCIA. NO COBRAMOS HONORARIOS AL COMPRADOR o NO INCLUIDO X% DE HONORARIOS+21%IVA EN EL PRECIO. Además se deberá aporta información para que los portales inmobiliarios posicionen correctamente el inmueble. Datos como el tipo de inmueble, habitaciones, zona, municipio, colegios, metro, autobús, centros comerciales, centros de ocio, farmacia, biblioteca… son palabras claves utilizadas por los portales."');
+        <?php } ?>
 
-  function mostrarPrecios() {
-    $("div[class*=InmuebleEs]").hide();
-    var visibles = "";
-    if ($("#InmuebleEsVenta").is(":checked"))
-      visibles += ",.InmuebleEsVenta";
-    if ($("#InmuebleEsAlquiler").is(":checked"))
-      visibles += ",.InmuebleEsAlquiler";
-    if ($("#InmuebleEsTraspaso").is(":checked"))
-      visibles += ",.InmuebleEsTraspaso";
-    if ($("#InmuebleEsOpcionCompra").is(":checked"))
-      visibles += ",.InmuebleEsOpcionCompra";
-    if ($("#InmuebleEsParvenca").is(":checked"))
-          visibles += ",.InmuebleEsParvenca";
-    if (visibles != "") {
-      visibles = visibles.substr(1);
-    }
-    $(visibles).show();
-  }
-
-  function mostrarRefCatastral() {
-    if ($("#InmuebleSinRefCatastral").is(":checked")) {
-      $(".divReferenciaCat").hide();
-	    $(".divNoReferenciaCat").show();
-    } else {
-      $(".divReferenciaCat").show();
-	    $(".divNoReferenciaCat").hide();
-    }
-  }
-
-  function mostrarPromocion() {
-    if ($("#InmuebleEsPromocion").is(":checked")) {
-      $(".divEsPromocion").show();
-    } else {
-      $(".divEsPromocion").hide();
-    }
-  }
-
-  function calcularHonorarios() {
-    var precioInmueble = parseInt($("#InmueblePrecioVenta").val());
-    if (isNaN(precioInmueble) || precioInmueble == 0) {
-      precioInmueble = parseInt($("#InmueblePrecioAlquiler").val());
-      if (isNaN(precioInmueble) || precioInmueble == 0) {
-        precioInmueble = parseInt($("#InmueblePrecioTraspaso").val());
-      }
-    }
-    if (isNaN(precioInmueble)) {
-      precioInmueble = 0;
     }
 
-    var honor = $("#InmuebleHonorAgencia").val();
-    honor = $.trim(honor);
-    if (honor == "") {
-      $("#InmueblePrecioPropietario").val("");
-      return;
+	function ayudaProductoBancario() {
+		alert('Marcar esta opción si este inmueble pertenece a una cartera de inmuebles financieros, como SOLVIA, UCI, HAYA, SERVIHABITAT.');
+	}
+
+    function alertaRentabilidad() {
+        alert('Esta opción se utiliza para propiedades que tengan activo un alquiler, garantizando una rentabilidad al nuevo comprador. Incluir en descripción completa,  el detalle del alquiler, importe, duración, % rentabilidad respecto al precio de compra.');
     }
 
-    honor = parseFloat(honor);
-    if (isNaN(honor)) {
-      honor = 0;
+    function numberWithPoints(x) {
+        return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
     }
 
-    var unid = $("#InmuebleHonorAgenciaUnid").val();
+    function mostrarPrecios() {
+        $("div[class*=InmuebleEs]").hide();
+        var visibles = "";
+        if ($("#InmuebleEsVenta").is(":checked"))
+            visibles += ",.InmuebleEsVenta";
+        if ($("#InmuebleEsAlquiler").is(":checked"))
+            visibles += ",.InmuebleEsAlquiler";
+        if ($("#InmuebleEsTraspaso").is(":checked"))
+            visibles += ",.InmuebleEsTraspaso";
+        if ($("#InmuebleEsOpcionCompra").is(":checked"))
+            visibles += ",.InmuebleEsOpcionCompra";
 
-    var precioProp = 0;
-    if (unid != '%') {
-      // Euros
-      precioProp = numberWithPoints(precioInmueble - honor);
-      $("#InmuebleHonorAgencia").attr("max", 999999);
-
-    } else {
-      // Porcentaje
-	  var precioProp = precioInmueble - (precioInmueble * honor / 100);
-	  precioProp = numberWithPoints(Math.round(precioProp));
-      $("#InmuebleHonorAgencia").attr("max", 999);
-    }
-    $("#InmueblePrecioPropietario").val(precioProp);
-  }
-
-  function mostrarInfoBaja() {
-    if ($("#InmuebleEstadoInmuebleId").val() == '05') {
-      $("#InmuebleInfoBaja").show();
-    } else {
-      $("#InmuebleInfoBaja").hide();
+        if (visibles != "") {
+            visibles = visibles.substring(1);
+        }
+        $(visibles).show();
     }
 
-  }
+    function mostrarRefCatastral() {
+        if ($("#InmuebleSinRefCatastral").is(":checked")) {
+            $(".divReferenciaCat").hide();
+            $(".divNoReferenciaCat").show();
+        } else {
+            $(".divReferenciaCat").show();
+            $(".divNoReferenciaCat").hide();
+        }
+    }
 
-  function mostrarParticularVende() {
-	  if ($("#InmuebleTipoContratoId").val() == 'AI' || $("#InmuebleTipoContratoId").val() == 'PV') {
-		  $("#ParticularPrecioInfo").show();
-	  } else {
-		  $("#ParticularPrecioInfo").hide();
-	  }
+    function mostrarPromocion() {
+        if ($("#InmuebleEsPromocion").is(":checked")) {
+            $(".divEsPromocion").show();
+        } else {
+            $(".divEsPromocion").hide();
+        }
+    }
 
-      if ($("#InmuebleTipoContratoId").val() == 'PV') {
-          $("#HonorariosCompartidosInfo").hide();
-      } else {
-          $("#HonorariosCompartidosInfo").show();
-      }
-  }
+    function calcularHonorarios() {
+        var precioInmueble = parseInt($("#InmueblePrecioVenta").val());
+        if (isNaN(precioInmueble) || precioInmueble == 0) {
+            precioInmueble = parseInt($("#InmueblePrecioAlquiler").val());
+            if (isNaN(precioInmueble) || precioInmueble == 0) {
+                precioInmueble = parseInt($("#InmueblePrecioTraspaso").val());
+            }
+        }
+        if (isNaN(precioInmueble)) {
+            precioInmueble = 0;
+        }
 
-  $(document).ready(function() {
+        var honor = $("#InmuebleHonorAgencia").val();
+        honor = $.trim(honor);
+        if (honor == "") {
+            $("#InmueblePrecioPropietario").val("");
+            return;
+        }
 
-    $("[rel=popover]").popover({'trigger': 'hover', 'html': true});
-    $("#editForm").validate({
-      errorClass: 'text-danger',
-      errorPlacement: function(error, element) {
-        error.appendTo(element.closest('div'));
-      }
-    });
+        honor = parseFloat(honor);
+        if (isNaN(honor)) {
+            honor = 0;
+        }
 
-    mostrarPrecios();
-    $("#tipoOperacion").on("click", "input[type=checkbox]", function() {
-      mostrarPrecios();
-    });
+        var unid = $("#InmuebleHonorAgenciaUnid").val();
 
-    mostrarRefCatastral();
-    $("#InmuebleSinRefCatastral[readonly!=readonly]").on("click", function() {
-      mostrarRefCatastral();
-    });
+        var precioProp = 0;
+        if (unid != '%') {
+            // Euros
+            precioProp = numberWithPoints(precioInmueble - honor);
+            $("#InmuebleHonorAgencia").attr("max", 999999);
 
-    mostrarPromocion();
-    $("#InmuebleEsPromocion").on("click", function() {
-      mostrarPromocion();
-    });
+        } else {
+            // Porcentaje
+            var precioProp = precioInmueble - (precioInmueble * honor / 100);
+            precioProp = numberWithPoints(Math.round(precioProp));
+            $("#InmuebleHonorAgencia").attr("max", 999);
+        }
+        $("#InmueblePrecioPropietario").val(precioProp);
+    }
 
-    calcularHonorarios();
-    $("#InmuebleHonorAgencia, #InmuebleHonorAgenciaUnid, #InmueblePrecioVenta, #InmueblePrecioAlquiler, #InmueblePrecioTraspaso, #InmueblePrecioParvenca").on("change", function() {
-      calcularHonorarios();
-    });
+    function mostrarInfoBaja() {
+        if ($("#InmuebleEstadoInmuebleId").val() == '05') {
+            $("#InmuebleInfoBaja").show();
+        } else {
+            $("#InmuebleInfoBaja").hide();
+        }
+    }
 
-    $("#InmuebleHonorAgenciaUnid").on("change", function() {
-      if (this.value == '%') {
-        $("#InmuebleHonorAgencia").attr("max", 999999);
-      } else {
-        $("#InmuebleHonorAgencia").attr("max", 999);
-      }
+    function mostrarParticularVende() {
+        if ($("#InmuebleTipoContratoId").val() == 'AI' || $("#InmuebleTipoContratoId").val() == 'PV') {
+            $("#ParticularPrecioInfo").show();
+        } else {
+            $("#ParticularPrecioInfo").hide();
+        }
 
-      $("#editForm").validate();
-    });
+        if ($("#InmuebleTipoContratoId").val() == 'PV') {
+            $("#HonorariosCompartidosInfo").hide();
+        } else {
+            $("#HonorariosCompartidosInfo").show();
+        }
+    }
 
-    mostrarInfoBaja();
-    $("#InmuebleEstadoInmuebleId").on("click", function() {
-      mostrarInfoBaja();
-    });
+    function mostrarAvisoVPO() {
+        if ($("#PisoEsVpo, #ChaletEsVpo").is(":checked")) {
+            $("#MensajeVPO").show();
+        } else {
+            $("#MensajeVPO").hide();
+        }
+    }
 
-  mostrarParticularVende();
-  $("#InmuebleTipoContratoId").on("click", function() {
-      mostrarParticularVende();
-  });
+    $(document).ready(function () {
 
-    <?php if ($agencia['Agencia']['numero_agencia'] != 1521) { ?>
-      if ($("#InmuebleDescripcion").val() == '') {
-          $("#InmuebleDescripcion").val("NO COBRAMOS HONORARIOS AL COMPRADOR. TRATO DIRECTO CON LA PROPIEDAD, TOTAL TRANSPARENCIA.");
-      }
+        $("[rel=popover]").popover({'trigger': 'hover', 'html': true});
+        $("#editForm").validate({
+            errorClass: 'text-danger',
+            errorPlacement: function (error, element) {
+                error.appendTo(element.closest('div'));
+            }
+        });
 
-      if ($("#InmuebleDescripcionAbreviada").val() == '') {
-          $("#InmuebleDescripcionAbreviada").val("NO COBRAMOS HONORARIOS AL COMPRADOR. TRATO DIRECTO CON LA PROPIEDAD, TOTAL TRANSPARENCIA.");
-      }
-    <?php } else { ?>
-      if ($("#InmuebleDescripcion").val() == '') {
-          $("#InmuebleDescripcion").val("HONORARIOS AGENCIA INCLUIDOS EN EL PRECIO. TRATO DIRECTO CON LA PROPIEDAD, TOTAL TRANSPARENCIA.");
-      }
+        mostrarPrecios();
+        $("#tipoOperacion").on("click", "input[type=checkbox]", function () {
+            mostrarPrecios();
+        });
 
-      if ($("#InmuebleDescripcionAbreviada").val() == '') {
-          $("#InmuebleDescripcionAbreviada").val("HONORARIOS AGENCIA INCLUIDOS EN EL PRECIO. TRATO DIRECTO CON LA PROPIEDAD, TOTAL TRANSPARENCIA.");
-      }
-    <?php } ?>
+        mostrarRefCatastral();
+        $("#InmuebleSinRefCatastral[readonly!=readonly]").on("click", function () {
+            mostrarRefCatastral();
+        });
 
-    initGalleryButtons();
+        mostrarPromocion();
+        $("#InmuebleEsPromocion").on("click", function () {
+            mostrarPromocion();
+        });
 
-    $('#myTabs a').click(function(e) {
-      var id = $(this).attr('href').substr(1);
-      $('#selectedTab').val(id);
-	    <?php if ($info['Inmueble']['estado_inmueble_id'] == '01') { ?>
-	    if (id == 'tab2') {
-		    $("#submitBtn").text("comprobar duplicado y grabar");
-		    $("#checkdup").val("1");
-	    } else {
-		    $("#submitBtn").text("grabar");
-		    $("#checkdup").val("");
-	    }
+        calcularHonorarios();
+        $("#InmuebleHonorAgencia, #InmuebleHonorAgenciaUnid, #InmueblePrecioVenta, #InmueblePrecioAlquiler, #InmueblePrecioTraspaso, #InmueblePrecioParvenca").on("change", function () {
+            calcularHonorarios();
+        });
+
+        mostrarAvisoVPO();
+
+        $("#InmuebleHonorAgenciaUnid").on("change", function () {
+            if (this.value == '%') {
+                $("#InmuebleHonorAgencia").attr("max", 999999);
+            } else {
+                $("#InmuebleHonorAgencia").attr("max", 999);
+            }
+
+            $("#editForm").validate();
+        });
+
+        mostrarInfoBaja();
+        $("#InmuebleEstadoInmuebleId").on("click", function () {
+            mostrarInfoBaja();
+        });
+
+        mostrarParticularVende();
+        $("#InmuebleTipoContratoId").on("click", function () {
+            mostrarParticularVende();
+        });
+
+        // Si hay cambios en calificación energética
+        $("#PisoCalificacionEnergeticaId,#ChaletCalificacionEnergeticaId,#LocalCalificacionEnergeticaId,#OficinaCalificacionEnergeticaId,#NaveCalificacionEnergeticaId").on("change", function () {
+            if (this.value != '00' && this.value != '10') {
+                $(".energia").addClass("obligat");
+            } else {
+                $(".energia").removeClass("obligat");
+            }
+        });
+
+    <?php if ($agencia['Agencia']['numero_agencia'] != 1521) {
+        if (in_array($info['Inmueble']['tipo_inmueble_id'], ['01', '02']) && $info['Inmueble']['es_alquiler'] == 't') {
+            $txt = 'EN CUMPLIMIENTO CON LA LEY 12/2023 DE LA LEY DEL DERECHO A LA VIVIENDA ESTA AGENCIA NO COBRA HONORARIOS AL INQUILINO.'
+                . ' TRATO DIRECTO CON LA PROPIEDAD, TOTAL TRANSPARENCIA.';
+        } else {
+            $txt = 'NO COBRAMOS HONORARIOS AL COMPRADOR. TRATO DIRECTO CON LA PROPIEDAD, TOTAL TRANSPARENCIA.';
+        }
+
+        ?>
+    <?php } else {
+        $txt = 'HONORARIOS AGENCIA INCLUIDOS EN EL PRECIO. TRATO DIRECTO CON LA PROPIEDAD, TOTAL TRANSPARENCIA.';
+        ?>
+
+    <?php }
+        $txt .= ' AL FINAL DEL ANUNCIO PUEDE VER NUESTRO TOUR VIRTUAL Y NUESTRO VÍDEO.';
+    ?>
+        initGalleryButtons();
+
+        $('#myTabs a').click(function (e) {
+            var id = $(this).attr('href').substring(1);
+            $('#selectedTab').val(id);
+            <?php if ($info['Inmueble']['estado_inmueble_id'] == '01') { ?>
+            if (id === 'tab2') {
+                $("#submitBtn").text("comprobar duplicado y grabar");
+                $("#checkdup").val("1");
+            } else {
+                $("#submitBtn").text("grabar");
+                $("#checkdup").val("");
+            }
       <?php } ?>
 
-	    if (id == 'tab10') {
-		    if (!demandasLoaded) {
-			    $("#demandasForm").ajaxSubmit({	target: "#demandasForm_results"	});
-			    demandasLoaded = true;
-		    }
-	    }
+            if (id === 'tab10') {
+                if (!demandasLoaded) {
+                    $("#demandasForm").ajaxSubmit({target: "#demandasForm_results"});
+                    demandasLoaded = true;
+                }
+            }
+
+            if (id === 'tab11') {
+                if (!eventsLoaded) {
+                    $("#eventsForm").ajaxSubmit({target: "#eventsForm_results"});
+                    eventsLoaded = true;
+                }
+            }
+        });
+
+        if ($("#PisoConTerraza").is(":checked") || $("#ChaletConTerraza").is(":checked")) {
+            $(".areaTerraza").css("color", "rgb(29, 172, 41)");
+        }
+        $("#PisoConTerraza, #ChaletConTerraza").on("click", function () {
+            if ($(this).is(":checked")) {
+                $(".areaTerraza").css("color", "rgb(29, 172, 41)");
+            } else {
+                $(".areaTerraza").css("color", "");
+            }
+        });
+
+        $("#PisoEsVpo, #ChaletEsVpo").on("click", function () {
+            mostrarAvisoVPO();
+        });
+
+        $("#InmueblePortal").on("click", function () {
+            var val = $(this).val()[0];
+
+            // Pisos.com
+            if (val === '15' || val === '14' || val === '07' || val === '08') {
+                $("#InmueblePortal option[value='03']").prop('selected', true);
+            }
+
+            // Idealista
+            if (val === '13' || val === '16') {
+                if ($("#InmueblePortal option[value='19']").prop('selected') != true) {
+                    $("#InmueblePortal option[value='01']").prop('selected', true);
+                } else if ($("#InmueblePortal option[value='01']").prop('selected') != true) {
+                    $("#InmueblePortal option[value='19']").prop('selected', true);
+                }
+            }
+
+            if ($("#InmueblePortal option[value='19']").prop('selected') == true) {
+                $("#InmueblePortal option[value='01']").prop('selected', false);
+            } else if ($("#InmueblePortal option[value='01']").prop('selected') == true) {
+                $("#InmueblePortal option[value='19']").prop('selected', false);
+            }
+
+            // Web - sólo calle / dirección completa
+            if ($("#InmueblePortal option[value='21']").prop('selected') == true) {
+                $("#InmueblePortal option[value='22']").prop('selected', false);
+            } else if ($("#InmueblePortal option[value='22']").prop('selected') == true) {
+                $("#InmueblePortal option[value='21']").prop('selected', false);
+            }
+        });
+
+        $("#id_destacado_web").on("click", function (e) {
+
+            var inmuebleId = <?php echo $info['Inmueble']['id'] ?>;
+            var agenciaId = <?php echo $agencia['Agencia']['id'] ?>;
+            var campo = e.currentTarget.name;
+            var valor = ($(this).is(':checked')) ? 't' : 'f';
+
+            $.ajax("<?php echo $this->base; ?>/ajax/actDestacadoWeb/" + inmuebleId + "/" + agenciaId + "/" + campo + "/" + valor, {
+                /*dataType: 'json',*/
+                success: function (data) {
+                    //alert("");
+                }
+            });
+
+        });
+
     });
-
-	  $("#PisoEsVpo, #ChaletEsVpo").on("click", function() {
-		  if ($(this).is(":checked")) {
-			  alert("Este inmueble es de VPO, para que se publicite en Web, es necesario que nos enviéis la autorización de venta y el precio del módulo.");
-		  }
-	  });
-
-  });
 </script>
+<style>
+.form-control { padding: 6px; }
+</style>
 <?php
 $this->end();
-
 $check_dup = ($info['Inmueble']['estado_inmueble_id'] == '01' && $selectedTab == 'tab2');
 
-echo $this->Form->create(false, array('id' => 'editForm', 'url' => 'edit',
-  'class' => 'form-horizontal aviso', 'enctype' => 'multipart/form-data'));
+echo $this->Form->create(false, array('id' => 'editForm', 'url' => 'edit', 'class' => 'form-horizontal aviso', 'enctype' => 'multipart/form-data'));
 echo $this->Form->hidden('referer');
 echo $this->Form->hidden('checkdup', array('name' => '_checkdup', 'value' => ($check_dup ? '1':'') ));
 echo $this->Form->hidden('Inmueble.id');
@@ -236,8 +335,6 @@ echo $this->Form->hidden('Inmueble.tipo_inmueble_id');
 
 echo $this->Form->hidden('Inmueble.agencia_id');
 echo $this->Form->hidden('Inmueble.referencia');
-
-$url_64 = null; //(isset($this->data['referer'])) ? $this->data['referer'] : null;
 
 if (isset($info['Imagen']) && !empty($info['Imagen'])) {
   echo '<input type="hidden" name="_has_imagenes" value="S">';
@@ -247,98 +344,95 @@ echo $this->Form->hidden('_estado_inmueble_id', array('name' => '_estado_inmuebl
 ?>
 <input type='hidden' name='selectedTab' id='selectedTab' value='<?php echo $selectedTab ?>'>
 
-	<div id="save-buttons" class="text-right">
-		<?php
-		$link_view = 'view/' . $info['Inmueble']['id'];
-		echo $this->Html->link('<i class="glyphicon glyphicon-eye-open"></i> finalizar edici&oacute;n', $link_view, array('class' => 'btn btn-sm btn-default', 'escape' => false)) . "&nbsp;\n";
-		if ($url_64) { ?>
-			<a href="<?php echo base64_decode($url_64) ?>" class="btn btn-default btn-sm"><i class="glyphicon glyphicon-list"></i> volver al listado</a>
-		<?php
-		} else {
-			echo $this->Html->link('<i class="glyphicon glyphicon-list"></i> listado', '/inmuebles/index', array('class' => 'btn btn-default btn-sm', 'escape' => false)) . "\n";
-		}
-		if ($check_dup) {
-			$btn_txt = 'comprobar duplicado y grabar';
-		} else {
-			$btn_txt = 'grabar';
-		}
+<div id="save-buttons" class="text-right">
+    <?php
+    $link_view = 'view/' . $info['Inmueble']['id'];
+    echo $this->Html->link('<i class="glyphicon glyphicon-pencil"></i> agendar tarea', '/agenda/add/inmueble_id/' . $info['Inmueble']['id'], array('escape' => false, 'class' => 'btn btn-sm btn-default')) . "\n\n";
+    echo $this->Html->link('<i class="glyphicon glyphicon-list"></i> listado', '/inmuebles/index', array('class' => 'btn btn-default btn-sm', 'escape' => false)) . "\n";
 
-		echo $this->Form->submit($btn_txt, array('id' => 'submitBtn','class' => 'btn btn-sm btn-primary', 'div' => false));
-		?>
-	</div>
+    if ($check_dup) {
+      $btn_txt = 'comprobar duplicado y grabar';
+    } else {
+      $btn_txt = 'grabar';
+    }
+
+    echo $this->Form->submit($btn_txt, array('id' => 'submitBtn','class' => 'btn btn-sm btn-primary', 'div' => false));
+    ?>
+</div>
 <hr>
 <ul id="myTabs" class="nav nav-tabs">
-  <li<?php echo($selectedTab == 'tab1') ? ' class="active"' : '' ?>><a href="#tab1" data-toggle="tab">Precio</a></li>
-  <li<?php echo($selectedTab == 'tab2') ? ' class="active"' : '' ?>><a href="#tab2" data-toggle="tab">Localizaci&oacute;n</a></li>
-  <li<?php echo($selectedTab == 'tab3') ? ' class="active"' : '' ?>><a href="#tab3" data-toggle="tab">Caracter&iacute;sticas</a></li>
-  <li<?php echo($selectedTab == 'tab4') ? ' class="active"' : '' ?>><a href="#tab4" data-toggle="tab">Detalles</a></li>
-  <li<?php echo($selectedTab == 'tab5') ? ' class="active"' : '' ?>><a href="#tab5" data-toggle="tab">Contacto</a></li>
-  <li<?php echo($selectedTab == 'tab6') ? ' class="active"' : '' ?>><a href="#tab6" data-toggle="tab">Internos</a></li>
-  <li<?php echo($selectedTab == 'tab7') ? ' class="active"' : '' ?>><a href="#tab7" data-toggle="tab">Gesti&oacute;n</a></li>
-  <li<?php echo($selectedTab == 'tab8') ? ' class="active"' : '' ?>><a href="#tab8" data-toggle="tab">Fotos</a></li>
-	<li<?php echo($selectedTab == 'tab9') ? ' class="active"' : '' ?>><a href="#tab9" data-toggle="tab">Docs</a></li>
-	<li<?php echo($selectedTab == 'tab10') ? ' class="active"' : '' ?>><a href="#tab10" data-toggle="tab">Demandantes</a></li>
+    <li<?php echo($selectedTab == 'tab1') ? ' class="active"' : '' ?>><a href="#tab1" data-toggle="tab">Precio</a></li>
+    <li<?php echo($selectedTab == 'tab2') ? ' class="active"' : '' ?>><a href="#tab2" data-toggle="tab">Localizaci&oacute;n</a></li>
+    <li<?php echo($selectedTab == 'tab3') ? ' class="active"' : '' ?>><a href="#tab3" data-toggle="tab">Caracter&iacute;sticas</a></li>
+    <li<?php echo($selectedTab == 'tab4') ? ' class="active"' : '' ?>><a href="#tab4" data-toggle="tab">Detalles</a></li>
+    <li<?php echo($selectedTab == 'tab5') ? ' class="active"' : '' ?>><a href="#tab5" data-toggle="tab">Contacto</a></li>
+    <li<?php echo($selectedTab == 'tab6') ? ' class="active"' : '' ?>><a href="#tab6" data-toggle="tab">Internos</a></li>
+    <li<?php echo($selectedTab == 'tab7') ? ' class="active"' : '' ?>><a href="#tab7" data-toggle="tab">Gesti&oacute;n</a></li>
+    <li<?php echo($selectedTab == 'tab8') ? ' class="active"' : '' ?>><a href="#tab8" data-toggle="tab">Fotos</a></li>
+    <li<?php echo($selectedTab == 'tab9') ? ' class="active"' : '' ?>><a href="#tab9" data-toggle="tab">Docs</a></li>
+    <li<?php echo($selectedTab == 'tab10') ? ' class="active"' : '' ?>><a href="#tab10" data-toggle="tab">Demandantes</a></li>
+    <li<?php echo($selectedTab == 'tab11') ? ' class="active"' : '' ?>><a href="#tab11" data-toggle="tab">Seguimiento</a></li>
 </ul>
 <div class="tab-content">
-  <div id="tab1" class="tab-pane<?php echo($selectedTab == 'tab1') ? ' active' : '' ?>">
+    <div id="tab1" class="tab-pane<?php echo($selectedTab == 'tab1') ? ' active' : '' ?>">
     <?php echo $this->element("inmuebles/edit_basico_$tipoInmueble"); ?>
-  </div>
-  <div id="tab2" class="tab-pane<?php echo($selectedTab == 'tab2') ? ' active' : '' ?>">
+    </div>
+    <div id="tab2" class="tab-pane<?php echo($selectedTab == 'tab2') ? ' active' : '' ?>">
     <?php echo $this->element('inmuebles/edit_localizacion'); ?>
-  </div>
-  <div id="tab3" class="tab-pane<?php echo($selectedTab == 'tab3') ? ' active' : '' ?>">
+    </div>
+    <div id="tab3" class="tab-pane<?php echo($selectedTab == 'tab3') ? ' active' : '' ?>">
     <?php echo $this->element("inmuebles/edit_caracteristicas_$tipoInmueble"); ?>
-  </div>
-  <div id="tab4" class="tab-pane<?php echo($selectedTab == 'tab4') ? ' active' : '' ?>">
-    <?php echo $this->element("inmuebles/edit_detalles_$tipoInmueble");
-
-
-      $placeholder = 'tipo de inmueble, zona, municipio, colegios, metro, autobús, zonas de ocio...';
-      echo $this->App->horizontalInput('Inmueble.descripcion', "Descripci&oacute;n completa:<br><small><span style='color:#888'>($placeholder)</span></small>", array('rows' => 6, 'placeholder' =>  $placeholder));
+    </div>
+    <div id="tab4" class="tab-pane<?php echo($selectedTab == 'tab4') ? ' active' : '' ?>">
+    <?php echo $this->element("inmuebles/edit_detalles_$tipoInmueble"); ?>
+        <div class="form-group" style="margin-bottom:5px">
+            <label class="control-label col-md-5 col-lg-4 col-sm-4"></label>
+            <div class="col-md-7 col-lg-8 col-sm-8">
+                <a href="https://chat.openai.com/" target="_blank">Optimiza el texto del anuncio con ChatGPT</a>
+            </div>
+        </div>
+        <?php
+      $placeholder2 = '<strong>Para la calidad del anuncio escribir un m&iacute;nimo de 500 caracteres.</strong>';
+      $placeholder = '<a href="javascript:ayudaDescripcion()" style="color:red">+INFO</a>';
+      echo $this->App->horizontalInput('Inmueble.descripcion', "Descripci&oacute;n completa:<br>$placeholder<br>$placeholder2</small>", array('rows' => 6));
       echo $this->App->horizontalInput('Inmueble.descripcion_abreviada', 'Descripci&oacute;n abreviada:<br><span>(max. 500 caracteres)</span>', array('rows' => 4, 'maxlength' => 500));
+      //echo '<div class="text-center">Al final del anuncio puede ver nuestro tour virtual y nuestro video</div> </br>';
       echo $this->App->horizontalInput('Inmueble.observaciones_pvi', 'Observaciones particular vende:<br><span>(max. 250 caracteres)</span>', array('rows' => 2, 'maxlength' => 250));
       echo $this->App->horizontalTextarea('Inmueble.video', 'Vídeos:', array('rows' => 3, 'placeholder' => 'pegue la URL o URLs separadas por salto de línea'));
-    echo $this->App->horizontalTextarea('Inmueble.tour_virtual', 'Tours virtuales:', array('rows' => 3, 'placeholder' => 'pegue la URL o URLs separadas por salto de línea'));
+      //$avisoTour = '<span style="color:red">Si el Tour es de Floorfy, el enlace debe finalizar en "?play=no" para que se publique correctamente en Idealista.';
+      echo $this->App->horizontalTextarea('Inmueble.tour_virtual', 'Tours virtuales:', array('rows' => 3, 'placeholder' => 'pegue la URL o URLs separadas por salto de línea'));
     ?>
-
-      <div class="row">
-          <label class="control-label col-xs-5 col-lg-4 col-sm-4"></label>
-          <div class="controls col-xs-7 col-lg-8 col-sm-8">
-              <a data-toggle="collapse" data-target="#ejemploVideos" aria-expanded="false" aria-controls="ejemploVideos">&iquest;Como insertar los vídeos?.</a>
-          </div>
-      </div>
-      <div class="collapse text-right" id="ejemploVideos" style="margin-top:8px">
-          <div class="well">
-            <?php echo $this->Html->image('obtener-url-youtube.png'); ?><br>
-          </div>
-      </div>
-
-  </div>
-  <div id="tab5" class="tab-pane<?php echo($selectedTab == 'tab5') ? ' active' : '' ?>">
+        <p style="text-align: center"><a href="https://www.alfainmo.com/wp-content/uploads/2019/07/Tutorial-como-subir-videos-youtube.pdf" target="_blank">&iquest;Como insertar los vídeos?</a>.</p>
+    </div>
+    <div id="tab5" class="tab-pane<?php echo($selectedTab == 'tab5') ? ' active' : '' ?>">
     <?php echo $this->element('inmuebles/edit_contacto'); ?>
-  </div>
-  <div id="tab6" class="tab-pane<?php echo($selectedTab == 'tab6') ? ' active' : '' ?>">
+    </div>
+    <div id="tab6" class="tab-pane<?php echo($selectedTab == 'tab6') ? ' active' : '' ?>">
     <?php echo $this->element('inmuebles/edit_internos'); ?>
-  </div>
-  <div id="tab7" class="tab-pane<?php echo($selectedTab == 'tab7') ? ' active' : '' ?>">
+    </div>
+    <div id="tab7" class="tab-pane<?php echo($selectedTab == 'tab7') ? ' active' : '' ?>">
     <?php echo $this->element('inmuebles/edit_gestion'); ?>
-  </div>
-  <div id="tab8" class="tab-pane<?php echo($selectedTab == 'tab8') ? ' active' : '' ?>">
+    </div>
+    <div id="tab8" class="tab-pane<?php echo($selectedTab == 'tab8') ? ' active' : '' ?>">
     <?php echo $this->element('inmuebles/edit_fotos'); ?>
-  </div>
-	<div id="tab9" class="tab-pane<?php echo($selectedTab == 'tab9') ? ' active' : '' ?>">
+    </div>
+    <div id="tab9" class="tab-pane<?php echo($selectedTab == 'tab9') ? ' active' : '' ?>">
 		<?php echo $this->element('inmuebles/edit_documentos'); ?>
-	</div>
-	<div id="tab10" class="tab-pane<?php echo($selectedTab == 'tab10') ? ' active' : '' ?>">
-		<div id="demandasForm_results"></div>
-	</div>
+    </div>
+    <div id="tab10" class="tab-pane<?php echo($selectedTab == 'tab10') ? ' active' : '' ?>">
+        <div id="demandasForm_results"></div>
+    </div>
+    <div id="tab11" class="tab-pane<?php echo($selectedTab == 'tab11') ? ' active' : '' ?>">
+        <div id="eventsForm_results"></div>
+    </div>
 </div>
 <?php
 echo $this->Form->end();
 
-echo $this->Form->create(false, array('id' => 'demandasForm', 'url' => array('action' => 'getDemandasInmueble', 'controller' => 'ajax')));
+echo $this->Form->create(false, ['id' => 'demandasForm', 'url' => array('action' => 'getDemandasInmueble', 'controller' => 'ajax')]);
 echo $this->Form->hidden('inmueble_id', array('name' => 'inmueble_id', 'value' => $info['Inmueble']['id']));
 echo $this->Form->end();
-?>
 
-
+echo $this->Form->create(false, ['id'  => 'eventsForm', 'url' => array( 'action' => 'getEventosInmueble', 'controller' => 'ajax' )]);
+echo $this->Form->hidden('inmueble_id', ['name' => 'inmueble_id', 'value' => $info['Inmueble']['id']]);
+echo $this->Form->end();

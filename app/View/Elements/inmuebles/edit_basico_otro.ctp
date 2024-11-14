@@ -1,38 +1,65 @@
 <?php
+
 echo $this->Form->hidden('Otro.id');
 echo $this->Form->hidden('Otro.inmueble_id');
+echo $this->App->horizontalRadio('Otro.tipo_otro_id', '<span>[*]</span> Tipo:', $tiposOtro, array('required' => 'true'));
 ?>
 <div class="form-group">
-  <label class="control-label col-xs-5 col-lg-4 col-sm-4"><span>[*]</span> Operaci&oacute;n:</label>
-  <div class="controls col-xs-7 col-lg-8 col-sm-8" id="tipoOperacion">
+    <label class="control-label col-xs-5 col-lg-4 col-sm-4"><span>[*]</span> Operaci&oacute;n:</label>
+    <div class="controls col-xs-7 col-lg-8 col-sm-8" id="tipoOperacion">
     <?php
-    echo $this->Form->checkbox('Inmueble.es_venta', array('value' => 't', 'label' => 'venta'));
-    if ($agencia['Agencia']['parvenca'] == 't') {
-      echo $this->Form->checkbox('Inmueble.es_parvenca', array('value' => 't', 'label' => 'venta parvenca'));
+    if ($info['Otro']['tipo_otro_id'] != '05') {
+        echo $this->Form->checkbox('Inmueble.es_venta', array('value' => 't', 'label' => 'venta'));
+    } else {
+        echo $this->Form->hidden('Inmueble.es_venta', array('value' => '0'));
+        echo $this->Form->hidden('Inmueble.es_traspaso', array('value' => '0'));
+        echo $this->Form->hidden('Inmueble.es_opcion_compra', array('value' => '0'));
     }
+
     echo $this->Form->checkbox('Inmueble.es_alquiler', array('value' => 't', 'label' => 'alquiler'));
-    echo $this->Form->checkbox('Inmueble.es_opcion_compra', array('value' => 't', 'label' => 'opción a compra'));
+    if ($info['Otro']['tipo_otro_id'] != '05') {
+        echo $this->Form->checkbox('Inmueble.es_opcion_compra', array('value' => 't', 'label' => 'opción a compra'));
+        echo '<div class="oculto InmuebleEsVenta">';
+        echo $this->Form->checkbox('Inmueble.en_rentabilidad', array('value' => 't', 'label' => 'en rentabilidad'));
     ?>
-  </div>
+        <div style="color: #777; font-style: italic; margin-bottom: 5px">
+            <a href='javascript:alertaRentabilidad()'>+ INFO</a>
+        </div>
+      <?php
+      echo '</div>';
+		$placeholder = '<a href="javascript:ayudaProductoBancario()">+INFO</a>';
+		echo $this->Form->checkbox('Inmueble.es_activo_bancario', array('value' => 't', 'label' => "producto bancario&nbsp;&nbsp;$placeholder"));
+    }
+    ?>
+    </div>
 </div>
-<div class="oculto InmuebleEsVenta InmuebleEsAlquiler InmuebleEsOpcionCompra InmuebleEsParvenca">
-  <br>
+<div class="oculto InmuebleEsVenta InmuebleEsAlquiler InmuebleEsOpcionCompra">
+    <br>
   <?php
   echo $this->App->horizontalInput('Inmueble.precio_venta', '<span>[*]</span> Precio de venta:', array(
     'type' => 'number', 'required' => true, 'min' => 100, 'max' => 9999999999, 'divClass' => 'oculto InmuebleEsVenta InmuebleEsOpcionCompra', 'labelClass' => 'obligat'));
 
-  if ($agencia['Agencia']['parvenca'] == 't') {
-    echo $this->App->horizontalInput('Inmueble.precio_parvenca', '<span>[*]</span> Precio de venta Parvenca:', array(
-        'type' => 'number', 'required' => true, 'min' => 100, 'max' => 9999999999, 'divClass' => 'oculto InmuebleEsParvenca InmuebleEsOpcionCompra', 'labelClass' => 'obligat'));
-  }
-
   echo $this->App->horizontalInput('Inmueble.precio_alquiler', '<span>[*]</span> Precio de alquiler:', array(
     'type' => 'number', 'required' => true, 'min' => 10, 'max' => 9999999, 'divClass' => 'oculto InmuebleEsAlquiler InmuebleEsOpcionCompra', 'labelClass' => 'obligat'));
-  echo $this->App->horizontalSelect('Inmueble.moneda_id', '<span>[*]</span> Moneda:', $monedas, array('labelClass' => 'obligat', 'style' => 'width:64px'));
   ?>
-	<hr>
+    <div class="oculto InmuebleEsAlquiler">
+        <div class="form-group">
+            <label class="control-label col-xs-5 col-lg-4 col-sm-4"></label>
+            <div class="controls col-xs-7 col-lg-8 col-sm-8">
+            <?php
+            echo $this->Form->checkbox('Inmueble.es_alquiler_nc', array('value' => 't', 'label' => 'alquiler no compartido con otras oficinas', 'labelClass' => 'oculto InmuebleEsAlquiler'));
+            ?>
+            </div>
+        </div>
+    </div>
+	<?php
+  echo $this->App->horizontalSelect('Inmueble.moneda_id', '<span>[*]</span> Moneda:', $monedas, array('labelClass' => 'obligat', 'style' => 'width:100px'));
+  ?>
+    <hr>
 	<?php
 	echo $this->App->horizontalInput('Inmueble.precio_venta_ini', 'Precio de venta inicial:', array('divClass' => 'oculto InmuebleEsVenta InmuebleEsOpcionCompra', 'disabled' => 'disabled'));
 	echo $this->App->horizontalInput('Inmueble.precio_alquiler_ini', 'Precio de alquiler inicial:', array('divClass' => 'oculto InmuebleEsAlquiler InmuebleEsOpcionCompra', 'disabled' => 'disabled'));
 	?>
 </div>
+<?php
+echo $this->App->horizontalInput('Inmueble.ibi', 'IBI (&euro; / a&ntilde;o):', ['type' => 'number', 'div' => false, 'max' => 99999]);

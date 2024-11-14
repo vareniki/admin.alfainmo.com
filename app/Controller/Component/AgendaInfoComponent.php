@@ -17,7 +17,16 @@ class AgendaInfoComponent extends SessionComponent {
 
     if (!empty($request['q'])) {
 	    $q = str_replace("'", "''", trim($request['q']));
-      $conditions['Evento.texto ILIKE'] = "%$q%";
+
+      $subcond_or['Evento.texto LIKE'] = "%$q%";
+      $subcond_or['Propietario.nombre_contacto LIKE'] = "%$q%";
+      $subcond_or['Propietario.telefono1_contacto LIKE'] = "%$q%";
+      $subcond_or['Demandante.nombre_contacto LIKE'] = "%$q%";
+      $subcond_or['Demandante.telefono1_contacto LIKE'] = "%$q%";
+
+      $conditions[] = ['OR' => $subcond_or];
+      //$subcond_or = ['OR' => $subcond_or];
+      //$conditions['Evento.texto ILIKE'] = "%$q%";
     }
 
 		if (!empty($request['tipo_evento_id'])) {

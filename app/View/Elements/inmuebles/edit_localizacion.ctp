@@ -1,8 +1,6 @@
 <?php
 $this->start('header');
 echo $this->Html->script(['//maps.google.com/maps/api/js?sensor=false&key=AIzaSyAr6xxQvPWvBslfoELkCuWznJ9Kw4j9-9c']);
-//AIzaSyCJQH_jasnyqs929Dk0MpzEC_2xTVTgWTw
-
 ?>
 <script type="text/javascript">
 
@@ -37,7 +35,7 @@ echo $this->Html->script(['//maps.google.com/maps/api/js?sensor=false&key=AIzaSy
                     break;
                 case 'postal_code':
                     item.cp = loc.address_components[j]['long_name'];
-                    item.provincia_id = item.cp.substr(0, 2);
+                    item.provincia_id = item.cp.substring(0, 2);
                     break;
                 case 'locality':
                     item.poblacion = loc.address_components[j]['long_name'];
@@ -59,8 +57,6 @@ echo $this->Html->script(['//maps.google.com/maps/api/js?sensor=false&key=AIzaSy
 
         return item;
     }
-
-
 
     /**
      *
@@ -91,7 +87,7 @@ echo $this->Html->script(['//maps.google.com/maps/api/js?sensor=false&key=AIzaSy
      * @param callback
      */
     var getMapAddressByPos = function (lat, lng, callback) {
-        if (geocoder == null) {
+        if (geocoder === null) {
             geocoder = new google.maps.Geocoder();
         }
 
@@ -99,7 +95,7 @@ echo $this->Html->script(['//maps.google.com/maps/api/js?sensor=false&key=AIzaSy
 
         geocoder.geocode({'latLng': latlng}, function (results, status) {
 
-            if (status != google.maps.GeocoderStatus.OK) {
+            if (status !== google.maps.GeocoderStatus.OK) {
                 return;
             }
 
@@ -148,7 +144,6 @@ echo $this->Html->script(['//maps.google.com/maps/api/js?sensor=false&key=AIzaSy
 
     }
 
-
     function maps_dialog(properties, callback) {
         var dialog_obj = bootbox.dialog({
             message: maps_get_html_dialog(properties.pais),
@@ -159,12 +154,12 @@ echo $this->Html->script(['//maps.google.com/maps/api/js?sensor=false&key=AIzaSy
 
 
         $("#buscarMapa_input").on("keyup", function (e) {
-            if (e.keyCode == 13) {
+            if (e.keyCode === 13) {
                 e.preventDefault();
                 maps_begin_search(this.value, properties.pais);
             }
         }).on("keypress", function (e) {
-            if (e.keyCode == 13) {
+            if (e.keyCode === 13) {
                 e.preventDefault();
             }
         });
@@ -188,94 +183,102 @@ echo $this->Html->script(['//maps.google.com/maps/api/js?sensor=false&key=AIzaSy
         return dialog_obj;
     }
 
+    var map;
+    function mapCallBack() {
+        map = new Microsoft.Maps.Map('#mapResult', {
+            disableScrollWheelZoom: true,
+            showLocateMeButton: false,
+            mapTypeId: Microsoft.Maps.MapTypeId.road, zoom: 15});
 
-    var getMap = function (opts, center) {
-        // Mapa
-        var src = "http://maps.googleapis.com/maps/api/staticmap?", params = $.extend({
-            center: 'Lisboa, Spain',
-            markers: 'Madrid, Spain',
-            zoom: 16,
-            size: '640x240',
-            maptype: 'roadmap',
-            sensor: true
-        }, opts), query = [];
+<?php if (!empty($info['Inmueble']['coord_x']) && !empty($info['Inmueble']['coord_y'])): ?>
+            var center = new Microsoft.Maps.Location(<?php echo $info['Inmueble']['coord_x'] ?>, <?php echo $info['Inmueble']['coord_y'] ?>);
+            map.setView({center: center});
 
-        $.each(params, function (k, v) {
-            query.push(k + '=' + encodeURIComponent(v));
-        });
-        src += query.join('&');
+            var pins = [];
+            pins.push(new Microsoft.Maps.Pushpin(center, {icon: 'https://maps.google.com/mapfiles/ms/icons/red-dot.png'}));
+            map.entities.push(pins);
 
-        var img = '<p style="width:100%;float:right"><img src="' + src + '" alt="" class="img-responsive"></p>';
-
-        // Ver mapa más grande
-        src = "http://maps.google.com/maps?hl=es&iwloc=A&ll=" + opts.markers + "&center=" + opts.center;
-
-        var link = '<br><p style="float:right"><a href="' + src + '" target="_blank">Ver mapa m&aacute;s grande</a></p>';
-
-        return img + link;
+            $("#mapResult").css('height', '250px');
+<?php endif; ?>
     }
 
 
-
-    $(document).ready(function() {
+    $(document).ready(function () {
         $("#mapResult").empty();
 
-      <?php if (!empty($info['Inmueble']['coord_x']) && !empty($info['Inmueble']['coord_y'])): ?>
-        var latLng = "<?php echo $info['Inmueble']['coord_x'] . ',' . $info['Inmueble']['coord_y']; ?>";
-        $("#mapResult").append(getMap({center: latLng, markers: latLng}));
-      <?php endif; ?>
-
-        $("#localizarInmueble").on("click", function() {
+        $("#localizarInmueble").on("click", function () {
             maps_dialog({
                 title: 'Geolocalizar propiedad',
                 pais: $("#InmueblePaisId option:selected").text()
-            }, function(item) {
+
+            }, function (item) {
                 /*
                  * Al pinchar aplicar se ejecuta esta función
                  */
-                $("#mapResult").empty();
-
-                if (item.lat != 0 && item.lng != 0) {
-                    var latLng = item.lat + "," + item.lng;
-                    $("#mapResult").append(getMap({center: latLng, markers: latLng}));
-                }
 
                 $("#InmuebleCoordX").val(item.lat);
                 $("#InmuebleCoordY").val(item.lng);
 
-                $("#InmueblePoblacion").val(item.poblacion);
-                $("#InmuebleProvincia").val(item.provincia);
+                $("#InmueblePoblacion").val(item.poblacion.replace("ń", "ñ"));
+                $("#InmuebleProvincia").val(item.provincia.replace("ń", "ñ"));
                 $("#InmuebleCodigoPostal").val(item.cp);
 
-                $("#InmuebleNombreCalle").val(item.calle);
+                $("#InmuebleNombreCalle").val(item.calle.replace("ń", "ñ"));
                 $("#InmuebleNumeroCalle").val(item.numero);
 
                 actualizarPoblaciones(); // Actualizar poblaciones
+
+                $("#alerta-cambio-direccion").text("Has seleccionado una dirección. Verifica que las coordenadas son correctas.");
+
+                if (item.lat !== 0 && item.lng !== 0) {
+
+                    var center = new Microsoft.Maps.Location(item.lat, item.lng);
+                    map.setView({center: center});
+
+                    var pins = [];
+                    pins.push(new Microsoft.Maps.Pushpin(center, {icon: 'https://maps.google.com/mapfiles/ms/icons/red-dot.png'}));
+                    map.entities.push(pins);
+
+                    $("#mapResult").css('height', '250px');
+                }
+
             });
         });
 
-        $("#InmuebleCodigoPostal").on("change", function() {
+        $("#InmuebleCodigoPostal").on("change", function () {
             actualizarPoblaciones();
         });
 
         function actualizarPoblaciones() {
 
+            // Actualiza las poblaciones
             $("#InmueblePoblacionId").html('<option value="">(seleccionar población)</option>');
 
             var provId = $("#InmuebleCodigoPostal").val();
             if (provId.length < 5) {
                 return;
             }
-            provId = provId.substr(0, 2);
+            provId = provId.substring(0, 2);
 
             $.ajax("<?php echo $this->base; ?>/ajax/getPoblacionesProvincia/" + provId, {
                 dataType: 'json',
-                success: function(data) {
-                    $.each(data, function(i, obj) {
+                success: function (data) {
+                    $.each(data, function (i, obj) {
                         $("#InmueblePoblacionId").append('<option value="' + obj.id + '">' + obj.description + '</option>');
                     });
                 }
             });
+
+            var limiteMax, limiteMin;
+            if (provId == '01' || provId == '20' || provId == '48' || provId == '31') {
+                limiteMin = 9;
+                limiteMax = 50;
+            } else {
+                limiteMin = 20;
+                limiteMax = 20;
+            }
+            $("#InmuebleRefCatastral").attr("minlength", limiteMin);
+            $("#InmuebleRefCatastral").attr("maxlength", limiteMax);
         }
 
         $("#buscarRC_btn").on("click", function () {
@@ -284,21 +287,25 @@ echo $this->Html->script(['//maps.google.com/maps/api/js?sensor=false&key=AIzaSy
 
         $("#refCatastral_form").ajaxForm({
             target: '#refCatastral_results',
-            success: function() {
+            success: function () {
 
             }
         });
 
-        $('#InmuebleSinRefCatastral[readonly=readonly]').click(function(){
+        $('#InmuebleSinRefCatastral[readonly=readonly]').click(function () {
             return false;
         });
-
 
     });
 </script>
 <?php
 $this->end();
 echo $this->App->horizontalSelect('Inmueble.pais_id', '<span>[*]</span> Pa&iacute;s:', $paises, array('required' => 'required', 'labelClass' => 'obligat'));
+if (isset($info['Inmueble']['pais_id']) && $info['Inmueble']['pais_id'] == 34) {
+    $cpObligat = 'obligat';
+} else {
+    $cpObligat = '';
+}
 ?>
 <div class="form-group" style="margin-bottom: 0;">
     <div class="col-xs-5 col-lg-4 col-sm-4 text-right">&nbsp;</div>
@@ -312,42 +319,59 @@ echo $this->App->horizontalSelect('Inmueble.pais_id', '<span>[*]</span> Pa&iacut
         <button class="btn btn-default btn-sm" type="button" id="localizarInmueble">Geolocalizar inmueble...</button>
     </div>
 </div>
+<div class="form-group">
+    <label class="col-xs-5 col-lg-4 col-sm-4"></label>
+    <div class="controls col-xs-7 col-lg-8 col-sm-8" id="alerta-cambio-direccion" style="color:red">
+    </div>
+</div>
 <?php
-$read_only = (empty($info['Inmueble']['coord_x']) || empty($info['Inmueble']['coord_y'])) ? array('readonly' => 'readonly') : array();
+$read_only = (empty($info['Inmueble']['coord_x']) || empty($info['Inmueble']['coord_y'])) ? array('readonly' => 'readonly') : [];
 
 echo $this->App->horizontalInput('Inmueble.provincia', 'Provincia:', array('labelClass' => 'obligat') + $read_only);
 echo $this->App->horizontalInput('Inmueble.poblacion', 'Poblaci&oacute;n:', array('labelClass' => 'obligat') + $read_only);
-echo $this->App->horizontalInput('Inmueble.codigo_postal', 'Código postal:', array('labelClass' => 'obligat') + $read_only);
-echo $this->App->horizontalInput('Inmueble.zona', 'Zona:', array('labelClass' => 'obligat'));
+echo $this->App->horizontalInput('Inmueble.codigo_postal', 'Código postal:', array('labelClass' => $cpObligat) + $read_only);
+echo $this->App->horizontalInput('Inmueble.zona', 'Zona:');
 
 echo $this->App->horizontalInput('Inmueble.nombre_calle', 'Calle:', array('labelClass' => 'obligat') + $read_only);
 echo $this->App->horizontalInput('Inmueble.numero_calle', 'Número:', array('min' => 0, 'labelClass' => 'obligat') + $read_only);
 
 if ($info['Inmueble']['estado_inmueble_id'] >= '02') {
-  $read_only =  array('readonly' => 'readonly');
-  $click_rc = array();
+    $read_only = ['readonly' => 'readonly'];
 } else {
-  $read_only =  array();
-  //$click_rc = array('click' => array('icon' => 'search', 'id' => 'buscarRC_btn'));
-  $click_rc = array();
+    $read_only = [];
 }
 ?>
 <hr>
 <div class="form-group">
     <label class="control-label col-md-5 col-lg-4 col-sm-4"></label>
     <div class="col-md-7 col-lg-8 col-sm-8">
-      <?php echo $this->Form->checkbox('Inmueble.sin_ref_catastral', array('value' => 't', 'label' => 'Sin referencia catastral') + $read_only); ?>
+        <?php echo $this->Form->checkbox('Inmueble.sin_ref_catastral', array('value' => 't', 'label' => 'Sin referencia catastral') + $read_only); ?>
     </div>
 </div>
 <div class="divReferenciaCat">
-  <?php echo $this->App->horizontalInput('Inmueble.ref_catastral', 'Referencia catastral:',
-      ['minlength' => 20, 'maxlength' => 20, 'labelClass' => 'obligat'] + $read_only + $click_rc); ?>
-  <?php if (empty($read_only)): ?>
-      <div class="form-group">
-          <label class="control-label col-xs-5 col-lg-4 col-sm-4 obligat">&nbsp;</label>
-          <div class="controls col-xs-7 col-lg-8 col-sm-8"><a href="https://www1.sedecatastro.gob.es/OVCFrames.aspx?TIPO=CONSULTA" target="_blank">obtener referencia catastral del inmueble</a></div>
-      </div>
-  <?php endif; ?>
+    <?php
+    $prov = substr($info['Inmueble']['codigo_postal'], 0, 2);
+    $provsPVasco = ['01', '20', '48', '31'];
+    if (in_array($prov, $provsPVasco)) {
+        $minLen = 9;
+        $maxLen = 50;
+    } else {
+        if ($info['Inmueble']['tipo_inmueble_id'] == '08') {
+            $minLen = 14;
+        } else {
+            $minLen = 20;
+        }
+
+        $maxLen = 20;
+    }
+
+    echo $this->App->horizontalInput('Inmueble.ref_catastral', 'Referencia catastral:',
+            ['minlength' => $minLen, 'maxlength' => $maxLen, 'labelClass' => 'obligat'] + $read_only);
+    ?>
+    <div class="form-group">
+        <label class="control-label col-xs-5 col-lg-4 col-sm-4">&nbsp;</label>
+        <div class="controls col-xs-7 col-lg-8 col-sm-8"><a href="https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCBusqueda.aspx" target="_blank">obtener referencia catastral del inmueble</a></div>
+    </div>
 </div>
 <div class="divNoReferenciaCat">
     <p class="text-danger">El campo &quot;referencia catastral&quot; es un campo obligatorio para poder detectar duplicidades.
@@ -359,58 +383,45 @@ if ($info['Inmueble']['estado_inmueble_id'] >= '02') {
 echo $this->App->horizontalInput('Inmueble.coord_x', 'Latitud:', array('labelClass' => 'obligat') + $read_only);
 echo $this->App->horizontalInput('Inmueble.coord_y', 'Longitud:', array('labelClass' => 'obligat') + $read_only);
 echo '<hr>';
-echo '<p><small>S&oacute;lo a efectos de la compatibilidad con la antigua Web</small></p>';
-echo $this->App->horizontalSelect('Inmueble.poblacion_id', '<span>[*]</span> Población:', $poblaciones_ids, array('labelClass' => 'text-danger'));
-echo '<hr>';
-
 ?>
 <div id="mapResult"></div>
 <br>
 <?php
 if (isset($tipoInmueble)) {
-  echo $this->element("inmuebles/edit_localizacion_$tipoInmueble");
+    echo $this->element("inmuebles/edit_localizacion_$tipoInmueble");
 }
 ?>
 <?php $this->start('dialogs'); ?>
-<?php if (empty($read_only)):
+<?php
+if (empty($read_only)):
 
-  $bloque = '';
-  $escalera = '';
-  $piso = '';
-  $puerta = '';
-  if (isset($info['Inmueble']['tipo_inmueble_id'])) {
+    $bloque = '';
+    $escalera = '';
+    $piso = '';
+    $puerta = '';
+    if (isset($info['Inmueble']['tipo_inmueble_id'])) {
 
-    switch ($info['Inmueble']['tipo_inmueble_id']) {
-      case '01':
-        $bloque = $info['Piso']['bloque'];
-        $escalera = $info['Piso']['escalera'];
-        $piso = $info['Piso']['piso'];
-        $puerta = $info['Piso']['puerta'];
-        break;
-      case '02':
-        break;
-      case '03':
-        $bloque = $info['Local']['bloque'];
-        break;
-      case '04':
-        $bloque = $info['Oficina']['bloque'];
-        $escalera = $info['Oficina']['escalera'];
-        $piso = $info['Oficina']['piso'];
-        $puerta = $info['Oficina']['puerta'];
-        break;
-      case '05':
-        break;
-      case '06':
-        break;
-      case '07':
-        break;
-      case '08':
-        break;
+        switch ($info['Inmueble']['tipo_inmueble_id']) {
+            case '01':
+                $bloque = $info['Piso']['bloque'];
+                $escalera = $info['Piso']['escalera'];
+                $piso = $info['Piso']['piso'];
+                $puerta = $info['Piso']['puerta'];
+                break;
+            case '02':
+                break;
+            case '03':
+                $bloque = $info['Local']['bloque'];
+                break;
+            case '04':
+                $bloque = $info['Oficina']['bloque'];
+                $escalera = $info['Oficina']['escalera'];
+                $piso = $info['Oficina']['piso'];
+                $puerta = $info['Oficina']['puerta'];
+                break;
+        }
     }
-
-  }
-
-  ?>
+    ?>
     <div class="modal fade" id="buscarRC_modal" tabindex="-1" role="dialog" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">

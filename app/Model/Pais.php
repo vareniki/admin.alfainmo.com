@@ -4,19 +4,19 @@
 
 class Pais extends AppModel {
 
-  public $name = 'Pais';
-  public $useTable = 'tgis_paises';
+	public $name = 'Pais';
+	public $useTable = 'tgis_paises';
 	public $displayField = 'description';
 
-	public $hasAndBelongsToMany = array(
-		'TipoMoneda' => array(
-			'className' => 'TipoMoneda',
-			'joinTable' => 'monedas_pais',
-			'foreignKey' => 'pais_id',
-			'associationForeignKey' => 'tipo_moneda_id',
-			'order' => 'orden',
-			'unique' => 'keepExisting',
-      'alias' => 'MonedaPais'
-		)
-	);
+	public $hasAndBelongsToMany = [
+			'TipoMoneda' => [
+					'className'             => 'TipoMoneda',
+					'joinTable'             => 'monedas_pais',
+					'foreignKey'            => 'pais_id',
+					'associationForeignKey' => 'tipo_moneda_id',
+					'order'                 => 'orden',
+					'unique'                => 'keepExisting',
+					'alias'                 => 'MonedaPais'
+			]
+	];
 }

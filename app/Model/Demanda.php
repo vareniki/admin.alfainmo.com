@@ -4,11 +4,12 @@
 
 class Demanda extends AppModel {
 
-	public $name = 'Demanda';
-	public $useTable = 'demandas';
-	public $hasOne = 'Demandante';
+    public $name = 'Demanda';
+    public $useTable = 'demandas';
+    public $hasOne = 'Demandante';
+    public $belongsTo = [
+        'TipoInmueble' => ['foreignKey' => 'tipo'],
+        'EstadoConservacion' => ['foreignKey' => 'estado_conservacion']
+    ];
 
-	public $belongsTo = array(
-		'TipoInmueble' => array('foreignKey' => 'tipo'),
-		'EstadoConservacion' => array('foreignKey' => 'estado_conservacion'));
 }

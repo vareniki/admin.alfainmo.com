@@ -8,22 +8,22 @@ class AgenciasInfoComponent extends SessionComponent {
     /**
      *  operacion, texto
      */
-    $conditions = array();
+    $conditions = [];
 
     if (!empty($request['q'])) {
       $qs = explode(' ', strtolower($request['q']));
       foreach ($qs as $q) {
         $q = str_replace("'", "''", trim($q));
 
-        $subcond = array();
+        $subcond = [];
 	      if ((int) $q > 0 && (int) $q < 99999) {
 		      $conditions['Agencia.numero_agencia'] = (int) $q;
 	      } else {
-		      $subcond[]['Agencia.nombre_agencia ILIKE'] = "%$q%";
-		      $subcond[]['Agencia.poblacion ILIKE'] = "%$q%";
-		      $subcond[]['Agencia.provincia ILIKE'] = "%$q%";
-		      $subcond[]['Agencia.telefono1_contacto ILIKE'] = "%$q%";
-		      $subcond[]["Agencia.observaciones ILIKE"] = "%$q%";
+		      $subcond[]['Agencia.nombre_agencia LIKE'] = "%$q%";
+		      $subcond[]['Agencia.poblacion LIKE'] = "%$q%";
+		      $subcond[]['Agencia.provincia LIKE'] = "%$q%";
+		      $subcond[]['Agencia.telefono1_contacto LIKE'] = "%$q%";
+		      $subcond[]["Agencia.observaciones LIKE"] = "%$q%";
 		      $conditions[]['OR'] = $subcond;
 	      }
 

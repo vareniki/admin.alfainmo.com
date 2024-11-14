@@ -5,11 +5,6 @@ $this->extend('/Common/view1');
 
 $title = "Avisos";
 $this->set('title_for_layout', $title);
-
-//$this->start('sidebar');
-//echo $this->element('common/main_left');
-//$this->end();
-
 $this->start('header');
 
 function getLabelRespuestaId($respuestaId) {
@@ -30,7 +25,7 @@ function getLabelRespuestaId($respuestaId) {
   return $estado;
 }
 ?>
-    <style type="text/css">
+    <style>
         input[type=text] { border: 1px solid #CCC; border-radius: 3px; padding: 2px 8px; width: 100% }
         select { border: 1px solid #CCC; border-radius: 3px; width: 100%; height: 23px; }
         ::placeholder { color: #CCC; }
@@ -38,7 +33,7 @@ function getLabelRespuestaId($respuestaId) {
     <script type='text/javascript'>
 
 	$(document).ready(function() {
-	    $(".pendienteDst").ajaxForm({
+	    $(".pendienteForm").ajaxForm({
 
             beforeSerialize: function($form, options) {
                 var $pendienteDst = $form.closest(".pendienteDst");
@@ -180,8 +175,5 @@ function getLabelRespuestaId($respuestaId) {
             <?php endforeach; ?>
             </tbody>
         </table>
-
-
-
     </div>
 </div>

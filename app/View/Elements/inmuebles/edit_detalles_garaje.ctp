@@ -3,7 +3,7 @@
   <div class="col-md-7 col-lg-8 col-sm-8">
     <?php
     echo $this->Form->checkbox('Garaje.plaza_cubierta', array('value' => 't', 'label' => 'plaza cubierta'));
-    echo $this->Form->checkbox('Garaje.plaza_doble', array('value' => 't', 'label' => 'plaza doble'));
+    //echo $this->Form->checkbox('Garaje.plaza_doble', array('value' => 't', 'label' => 'plaza doble'));
     ?>
   </div>
 </div>
@@ -20,4 +20,4 @@
   </div>
 </div>
 <?php
-echo $this->App->horizontalSelect('Inmueble.calidad_precio', 'Calidad / precio:', array('' => '') + $calidadPrecio, array('size' => '3'));
+echo $this->App->horizontalSelect('Inmueble.calidad_precio', 'Calidad / precio:', array('' => '') + $calidadPrecio, array('size' => '4'));

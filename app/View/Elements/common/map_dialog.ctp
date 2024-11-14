@@ -43,7 +43,6 @@ if (isset($lats_lng[$pais_id])) {
         echo "capitalLatLng[$key]=[$value1,$value2];";
     } ?>
 
-
     /**
      *
      * @param loc
@@ -72,7 +71,7 @@ if (isset($lats_lng[$pais_id])) {
                     break;
                 case 'postal_code':
                     item.cp = loc.address_components[j]['long_name'];
-                    item.provincia_id = item.cp.substr(0, 2);
+                    item.provincia_id = item.cp.substring(0, 2);
                     break;
                 case 'locality':
                     item.poblacion = loc.address_components[j]['long_name'];
@@ -94,8 +93,6 @@ if (isset($lats_lng[$pais_id])) {
 
         return item;
     }
-
-
 
     /**
      *
@@ -119,7 +116,7 @@ if (isset($lats_lng[$pais_id])) {
         });
     }
 
-    function maps_initializeDialog() {
+    function maps_initializeDialog(callback) {
 
         if (searchMap != null) {
             return;
@@ -153,6 +150,10 @@ if (isset($lats_lng[$pais_id])) {
                 });
 
                 maps_createShapes();
+
+				if (callback != undefined) {
+					callback();
+				}
             });
         });
 
@@ -191,12 +192,32 @@ if (isset($lats_lng[$pais_id])) {
                 var polygonsArray = linesArray[l].split(",");
                 var coordsArray = new Array();
                 var j=0;
-                for (var i=0; i<polygonsArray.length; i+=2) {
-                    coordsArray[j++] = new Microsoft.Maps.Location(polygonsArray[i], polygonsArray[i+1])
+                var init;
+                if (polygonsArray[0] == '') {
+                    init = 1;
+                } else {
+                    init = 0;
+                }
+                for (var i=init; i<polygonsArray.length; i+=2) {
+                    if (polygonsArray[i] != "" && polygonsArray[i+1] != "") {
+                        coordsArray[j++] = new Microsoft.Maps.Location(polygonsArray[i], polygonsArray[i+1]);
+                    }
                 }
                 newShape = new Microsoft.Maps.Polygon(coordsArray, null);
+
                 drawingManager.add(newShape);
             }
+
+            if (newShape != null) {
+                Microsoft.Maps.loadModule('Microsoft.Maps.SpatialMath', function () {
+                    var centroId = Microsoft.Maps.SpatialMath.Geometry.centroid(newShape);
+                    searchMap.setView({
+                        center: centroId,
+                        zoom: 14
+                    });
+                });
+            }
+
         }
         if (newShape != null) {
             $("#dataPolygons_assign").removeAttr("disabled");
@@ -221,19 +242,17 @@ if (isset($lats_lng[$pais_id])) {
 
                 searchMap.setView({
                     center: new Microsoft.Maps.Location(item.lat, item.lng),
-                    zoom: 15
+                    zoom: 14
                 });
 
                 return;
-                //var html = '<p><a class="bootbox-close-button" href="#" rel="' + localizaciones.length + '">' + item.direccion + '</a></p>';
-                //$("#buscarMapa_results").append(html);
             });
 
         });
     }
 
     function map_searchResults(item) {
-        if (drawingManager.getPrimitives()) {
+        if (drawingManager != null && drawingManager.getPrimitives()) {
             drawingManager.clear();
         }
 
@@ -266,6 +285,14 @@ if (isset($lats_lng[$pais_id])) {
 
     });
 </script>
+<style>
+	.w-polygon {
+		background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAMAAABF0y+mAAAAUVBMVEVHcEwkJSL197FCQkFUVlIwMTG+26VdXV2EhYUPEA/L47fk55jn8t7U6MTt9ebP5b201ph/gn5OVUd9gnqp0Ija68yDhYLh7tXF36/8/Mv8/MjKbSXAAAAAAXRSTlMAQObYZgAAAJdJREFUeF7F0ccOhDAMRVHcUuht6v9/6FgRkYMiFrPi7qKjF0A0d+W9l8uj/6AES48lIgqn1lRXomj96zG0bzfP+w4gitbyHFWnQ9fQlIWEw1RhntrFGeupS3g9NbTp2Ou0dc7QpgR5WmMgyJ9TY0Mxv1ONTARJW2YvJ9G+XSSiZdsY8YQAwNhFjTXDwsH+Q/VQNetfvL8fmSULNeX16fYAAAAASUVORK5CYII=);
+		background-repeat: no-repeat;
+		background-position: top left;
+		font-size: 1.6em;
+	}
+</style>
 <?php $this->end(); ?>
 <input id="dataPolygons_hidden" type="hidden" value="">
 <div class="modal fade" id="modalMap">
@@ -281,6 +308,10 @@ if (isset($lats_lng[$pais_id])) {
                     </div>
                 </div>
                 <div class="col-xs-6 text-right"><button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button></div>
+				<div class="col-xs-12" style="margin-top:10px;">Para establecer perímetro, pincha sobre <span class='w-polygon'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>,
+					clica sobre el primer punto de referencia y avanza para definir la zona,
+					clicando para definir cada esquina.<br>Haz doble clic, para finalizar el perímetro. Podrás establecer varios perímetros.
+					Finaliza la acción pulsando &quot;Asignar&quot;.</div>
 			</div>
 			<div class="modal-body">
 				<div id="map-search-canvas"></div>

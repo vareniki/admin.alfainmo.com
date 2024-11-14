@@ -57,8 +57,9 @@ if (isset($info)): ?>
         '<a href="#nombre_contacto">Nombre</a>',
         '<a href="#email_contacto">EMail</a>',
         '<a href="#telefono1_contacto">Tel&eacute;fonos</a>',
+        '<a href="#whatsapp2">Whatsapp</a>',  
         '<a href="#provincia">Provincia</a>',
-        '<a href="#created desc">Creado</a>', '', '')); ?>
+        '<a href="#created">Creado</a>', '', 'Acceso a Inmueble')); ?>
       </thead>
     <tbody>
       <?php
@@ -78,6 +79,7 @@ if (isset($info)): ?>
           $this->Html->link($item['Propietario']['nombre_contacto'], $link, array('escape' => false)),
           $this->Text->autoLinkEMails($item['Propietario']['email_contacto']),
           $this->Html->link($item['Propietario']['telefono1_contacto'], $link, array('escape' => false)),
+            $this->Html->link($item['Propietario']['whatsapp1'], $link, array('escape' => false)),
           $this->Html->link($item['Propietario']['provincia'], $link, array('escape' => false)),
           $this->Html->link(substr($item['Propietario']['created'], 0, 10), $link, array('escape' => false)),
           array($icons, array('class' => 'nowrap')),

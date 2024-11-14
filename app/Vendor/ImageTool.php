@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Image tool 1.4.0
+ * Image tool 1.4.2
  *
  * Different tools/functions to perform various tasks w/ images
  */
@@ -603,6 +603,10 @@ class ImageTool {
 				case 'gif':
 					return imagecreatefromgif($input);
 				break;
+
+				case 'webp':
+					return imagecreatefromwebp($input);
+				break;
 			}
 		}
 
@@ -632,6 +636,10 @@ class ImageTool {
 				case 'gif':
 					return 'gif';
 				break;
+
+				case 'webp':
+					return 'webp';
+				break;
 			}
 		} else if (is_string($input) && is_file($input)) {
 			$info = getimagesize($input);
@@ -650,6 +658,10 @@ class ImageTool {
 
 				case 'image/gif':
 					return 'gif';
+				break;
+
+				case 'image/webp':
+					return 'webp';
 				break;
 			}
 		}
@@ -740,7 +752,7 @@ class ImageTool {
 
 		unset($arr_output_path[count($arr_output_path)-1]);
 
-		$dir_path = implode($arr_output_path, DIRECTORY_SEPARATOR).DIRECTORY_SEPARATOR;
+		$dir_path = implode(DIRECTORY_SEPARATOR, $arr_output_path).DIRECTORY_SEPARATOR;
 
 		if (!file_exists($dir_path)) {
 			if (!mkdir($dir_path, $chmod, true)) {

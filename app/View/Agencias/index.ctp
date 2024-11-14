@@ -60,13 +60,15 @@ if (isset($info)): ?>
         '<a href="#web">Web</a>',
         '<a href="#telefono1_contacto">Tel&eacute;fonos</a>',
         '<a href="#provincia">Provincia</a>',
-        '<a href="#poblacion">Población</a>', '', '')); ?>
+        '<a href="#poblacion">Población</a>', 
+        '<a href="#ultima_conexion-desc">Conectada</a>',
+        '', '')); ?>
     </thead>
     <tbody>
       <?php foreach ($info as $item) {
 
         $icons = '';
-        if ($profile['is_central']) {
+        if ($profile['is_central'] && !$profile['is_consultor']) {
           $icons = $this->Html->link('<i class="glyphicon glyphicon-edit"></i> editar', 'edit/' . $item['Agencia']['id'], array('escape' => false));
         }
         $link = 'view/' . $item['Agencia']['id'];
@@ -83,6 +85,7 @@ if (isset($info)): ?>
 	        $this->Html->link($item['Agencia']['telefono1_contacto'], $link, array('escape' => false)),
           $this->Html->link($item['Agencia']['provincia'], $link, array('escape' => false)),
           $this->Html->link($item['Agencia']['poblacion'], $link, array('escape' => false)),
+          $this->Html->link($item['Agencia']['ultima_conexion'], $link, array('escape' => false)), 
           $this->Html->link($varios, $link, ['escape' => false]),
           array($icons, array('class' => 'nowrap'))), array('class' => "odd$baja", 'escape' => false), array('class' => "even$baja")
         );

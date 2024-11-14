@@ -10,7 +10,7 @@
 		?>
 		<dl class="gallery-item">
 			<dt class="gallery-icon">
-				<a href="http://admin.alfainmo.com<?php echo $src_g ?>" class="rollover rollover-zoom dt-mfp-item mfp-image this-ready" title="" data-dt-img-description=""><img src="http://admin.alfainmo.com<?php echo $image['src-m'] ?>" height="150" width="150" alt=""><i></i></a>
+				<a href="https://admin.alfainmo.com<?php echo $src_g ?>" class="rollover rollover-zoom dt-mfp-item mfp-image this-ready" title="" data-dt-img-description=""><img src="https://admin.alfainmo.com<?php echo $image['src-m'] ?>" height="150" width="150" alt=""><i></i></a>
 			</dt>
 		</dl>
 	<?php endforeach; ?>
@@ -50,7 +50,6 @@
               }
             }
           }
-
 		}
 
 	echo '[/vc_column_text]';
@@ -100,13 +99,13 @@
 	if ( $info['Inmueble']['es_opcion_compra'] == 't' ) {
 		echo '<p class="text-info">(el inmueble tiene opci&oacute;n a compra)</p>';
 	}
-	
-	if ( isset($tipoInmueble) ) {	
+
+	if ( isset($tipoInmueble) ) {
 		$tipoUC = ucfirst($tipoInmueble);
 		if ( isset($info[$tipoUC]['es_vpo']) && $info[$tipoUC]['es_vpo'] == 't' ) {
 			echo '<p class="text-info">(el inmueble es VPO)</p>';
 		}
-	}	
+	}
 	?>
 </ul>
 <?php

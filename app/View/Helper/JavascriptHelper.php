@@ -220,7 +220,7 @@ class JavascriptHelper extends AppHelper {
  * @param mixed $url String URL to JavaScript file, or an array of URLs.
  * @param boolean $inline If true, the <script> tag will be printed inline,
  *   otherwise it will be printed in the <head>, using $scripts_for_layout
- * @see JS_URL
+ * @see 
  * @return string
  */
 	function link($url, $inline = true) {

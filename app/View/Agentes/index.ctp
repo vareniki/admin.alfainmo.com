@@ -32,7 +32,7 @@ echo $this->Form->create(false, array('id' => 'searchForm', 'url' => '/agentes/i
 echo $this->Form->hidden('sortBy', array('name' => 'sortBy'));
 ?>
 <div class="input-group">
-  <input name="q" type="text" class="form-control" placeholder="población, provincia, nombre, teléfono..." 
+  <input name="q" type="text" class="form-control" placeholder="población, provincia, nombre, teléfono..."
          value="<?php echo (isset($this->request->data['q']) ? $this->request->data['q'] : ''); ?>">
   <span class="input-group-btn">
     <button class="btn btn-default" type="submit"><i class="glyphicon glyphicon-search"></i></button>
@@ -48,32 +48,44 @@ echo $this->Form->hidden('sortBy', array('name' => 'sortBy'));
 <?php echo $this->Form->end(); ?>
 <table class="table table-striped vertical-align-middle" id="listado">
   <thead>
-    <?php echo $this->Html->tableHeaders(array(
+    <?php 
+    if ($profile['is_central']) {
+       $cab[] = 'Agencia'; 
+    }  else {
+       $cab = []; 
+    }
+    
+    echo $this->Html->tableHeaders($cab + [
       '<a href="#nombre_contacto">Nombre</a>',
       '<a href="#email_contacto">EMail</a>',
       '<a href="#telefono1_contacto">Tel&eacute;fonos</a>',
       '<a href="#provincia">Provincia</a>',
-      '<a href="#created desc">Creado</a>', '')); ?>
+      '<a href="#created">Creado</a>', '']); ?>
     </thead>
   <tbody>
     <?php
     foreach ($info as $item) {
 
       $icons = '';
-      if ($profile['is_agencia'] || $profile['is_coordinador']) {
+      if ($profile['is_agencia']) {
         $icons = $this->Html->link('<i class="glyphicon glyphicon-edit"></i> editar', 'edit/' . $item['Agente']['id'], array('escape' => false));
       }
       $link = 'view/' . $item['Agente']['id'];
 
       $baja = ($item['User']['active'] != 't') ? ' baja' : '';
 
-      echo $this->Html->tableCells(array(
-	      $this->Html->link($item['Agente']['nombre_contacto'], $link, array('escape' => false)),
+      $infoItem = []; 
+      if ($profile['is_central']) {
+        $infoItem[] = $item['Agencia']['numero_agencia'] . ' - ' . $item['Agencia']['nombre_agencia']; 
+      }
+      
+      echo $this->Html->tableCells($infoItem + [
+	$this->Html->link($item['Agente']['nombre_contacto'], $link, array('escape' => false)),
         $this->Text->autoLinkEMails($item['Agente']['email_contacto']),
-	      $this->Html->link($item['Agente']['telefono1_contacto'], $link, array('escape' => false)),
-	      $this->Html->link($item['Agente']['provincia'], $link, array('escape' => false)),
+	$this->Html->link($item['Agente']['telefono1_contacto'], $link, array('escape' => false)),
+	$this->Html->link($item['Agente']['provincia'], $link, array('escape' => false)),
         array(substr($item['Agente']['created'], 0, 10), array('class' => 'nowrap')),
-        array($icons, array('class' => 'nowrap'))), array('class' => "odd$baja"), array('class' => "even$baja"));
+        array($icons, array('class' => 'nowrap'))], array('class' => "odd$baja"), array('class' => "even$baja"));
     }
     ?>
   </tbody>

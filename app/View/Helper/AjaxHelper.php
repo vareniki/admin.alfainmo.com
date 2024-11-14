@@ -624,14 +624,13 @@ class AjaxHelper extends AppHelper {
 	function isAjax() {
 		return (isset($this->params['isAjax']) && $this->params['isAjax'] === true);
 	}
-/**
- * Creates a draggable element.  For a reference on the options for this function,
- * check out http://docs.jquery.com/UI/Draggable
- *
- * @param unknown_type $id
- * @param array $options
- * @return unknown
- */
+
+	/**
+	 * 
+	 * @param $id
+	 * @param array $options
+	 * @return
+	 */
 	function drag($id, $options = array()) {
 		$var = '';
 		if (isset($options['var'])) {
@@ -663,14 +662,13 @@ class AjaxHelper extends AppHelper {
 		$options = $this->_buildOptions($options, $this->dragOptions);
 		return $this->Javascript->codeBlock("{$var}$('#$id').draggable( " .$options . ");");
 	}
-/**
- * For a reference on the options for this function, check out
- * http://docs.jquery.com/UI/Droppable
- *
- * @param unknown_type $id
- * @param array $options
- * @return string
- */
+
+	/**
+	 * 
+	 * @param $id
+	 * @param array $options
+	 * @return
+	 */
 	function drop($id, $options = array()) {
 		$var = '';
 		if (isset($options['var'])) {

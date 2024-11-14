@@ -53,7 +53,7 @@ class PropietariosController extends AppController {
 	}
 
   /**
-   * 
+   *
    */
   public function index() {
 
@@ -82,6 +82,11 @@ class PropietariosController extends AppController {
         case 'referencia':
           $this->paginate['order'] = array('Inmueble.numero_agencia' => 'asc', 'Inmueble.codigo' => 'asc');
           break;
+	      case 'created':
+		      $this->paginate['order'] = [
+				      'Propietario.created' => 'desc'
+		      ];
+		      break;
         default:
           if (strpos($sortBy[0], '.') === false) {
             $sortBy[0] = 'Propietario.' . $sortBy[0];
@@ -113,10 +118,9 @@ class PropietariosController extends AppController {
 
   /**
    * 
-   * @param type $id
-   * @param type $url_64
+   * @param $id
    */
-  public function edit($id = null, $url_64 = null) {
+  public function edit($id = null) {
     /*
      * Comprueba si se le pasa un parámetro ($id). En caso de que se le pase dicho parámetro reinicia y obtiene la última página.
      * Si no, entonces busca los parámetros por "post"
@@ -125,7 +129,6 @@ class PropietariosController extends AppController {
       $info = $this->request->data;
 
       $id = $info['Propietario']['id'];
-      $url_64 = $info['referer'];
 
       $this->Propietario->save($info['Propietario']);
 	    if (isset($info['Contacto'])) {
@@ -137,7 +140,6 @@ class PropietariosController extends AppController {
 		$info = $this->cargarPropietario($id);
 
     $this->request->data = $info;
-    $this->request->data['referer'] = $url_64;
 
     $this->set('info', $info);
 

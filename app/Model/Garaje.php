@@ -9,9 +9,10 @@
  */
 class Garaje extends AppModel {
 
-  public $name = 'Garaje';
-  public $useTable = 'garajes';
-  public $belongsTo = array(
-      'TipoGaraje' => array('foreignKey' => 'tipo_garaje_id'),
-      'EstadoConservacion' => array('foreignKey' => 'estado_conservacion_id'));
+	public $name = 'Garaje';
+	public $useTable = 'garajes';
+	public $belongsTo = [
+			'TipoGaraje' => [ 'foreignKey' => 'tipo_garaje_id' ],
+			'EstadoConservacion' => [ 'foreignKey' => 'estado_conservacion_id' ]
+	];
 }

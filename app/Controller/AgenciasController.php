@@ -8,18 +8,19 @@
 class AgenciasController extends AppController
 {
 
-	public $helpers = array(
+	public $helpers = [
 		'Html' => array('className' => 'TwitterBootstrap.BootstrapHtml'),
 		'Form' => array('className' => 'TwitterBootstrap.BootstrapForm'),
 		'Paginator' => array('className' => 'TwitterBootstrap.BootstrapPaginator'),
-		'Number', 'App', 'Text', 'Model');
-	public $components = array('AgenciasInfo', 'Paginator');
-	public $uses = array('Agencia', 'User', 'Pais', 'Poblacion', 'Portal');
-	public $paginate = array(
-		'limit' => 10,
+		'Number', 'App', 'Text', 'Model'];
+
+	public $components = ['AgenciasInfo', 'Paginator'];
+	public $uses = ['Agencia', 'User', 'Pais', 'Poblacion', 'Portal'];
+	public $paginate = [
+		'limit' => 25,
 		'recursive' => 0,
 		'fields' => array('Agencia.*', 'User.active'),
-		'order' => array('Agencia.id' => 'asc'));
+		'order' => array('Agencia.id' => 'asc')];
 
 	/**
 	 * @return mixed
@@ -34,8 +35,7 @@ class AgenciasController extends AppController
 	private function getPortales() {
 		$CI = $this;
 		return $this->Alfa->getTypologyInfo('Portal', function() use ($CI) {
-			//$conditions = array('OR' => array('central' => 't', 'excluir' => 't'));
-			return $CI->Portal->find('all', array('order' => 'description', 'callbacks' => false, 'conditions' => []));
+			return $CI->Portal->find('all', array('order' => 'description', 'callbacks' => false, 'conditions' => ['excluir' => 't']));
 		}, false);
 	}
 
@@ -49,6 +49,14 @@ class AgenciasController extends AppController
 		return $this->Alfa->getTypologyInfo('Poblacion', function() use ($CI, $provincia_id) {
 			return $CI->Poblacion->find('all', array('order' => 'Poblacion.description', 'callbacks' => false, 'conditions' => array('provincia_id' => $provincia_id)));
 		}, false);
+	}
+
+	public function getIdealistaExtra() {
+		return [
+			0 => 'Sin contratación extra',
+			5 => 'Pack +5',
+			10 => 'Pack +10',
+			15 => 'Pack +15'];
 	}
 
 	/**
@@ -76,7 +84,7 @@ class AgenciasController extends AppController
 		$search = $this->AgenciasInfo->crearBusqueda($args);
 
 		if (!empty($args['sortBy'])) {
-			$sortBy = explode(' ', $args['sortBy']);
+			$sortBy = explode('-', $args['sortBy']);
 			if (!isset($sortBy[1])) {
 				$sortBy[1] = 'asc';
 			}
@@ -125,7 +133,7 @@ class AgenciasController extends AppController
 
 				CakeLog::error($ex);
 				$str = 'La información no se ha guardado.';
-				if ($ex->getCode() == 23505) {
+				if ($ex->getCode() == 23000) {
 					$str .= ' Es probable el email o el número de agencia se encuentre duplicado.';
 				}
 				$this->setDangerFlash($str);
@@ -134,11 +142,12 @@ class AgenciasController extends AppController
 
 		$this->set('paises', $this->getPaises());
 		if (isset($info['Agencia']['codigo_postal'])) {
-			$this->set('poblaciones_ids', array('' => '(seleccionar población)') +  $this->getPoblaciones(substr($info['Agencia']['codigo_postal'], 0, 2)));
+			$this->set('poblaciones_ids', array('' => '(seleccionar población)') + $this->getPoblaciones((int)substr($info['Agencia']['codigo_postal'], 0, 2)));
 		} else {
 			$this->set('poblaciones_ids', array('' => '(seleccionar población)'));
 		}
 		$this->set('portales', $this->getPortales());
+		$this->set('idealistaExtra', $this->getIdealistaExtra());
 
 		$this->request->data['Agencia']['pais_id'] = 34; // España
 		$this->view = '/Agencias/edit';
@@ -175,7 +184,7 @@ class AgenciasController extends AppController
 
 				CakeLog::error($ex);
 				$str = 'La información no se ha guardado.';
-				if ($ex->getCode() == 23505) {
+				if ($ex->getCode() == 23000) {
 					$str .= ' Es probable que el email, usuario o número de agencia se encuentren duplicados.';
 				}
 				$this->setDangerFlash($str);
@@ -188,8 +197,9 @@ class AgenciasController extends AppController
         'recursive' => 1));
 
 		$this->set('paises', $this->getPaises());
-		$this->set('poblaciones_ids', array('' => '(seleccionar población)') + $this->getPoblaciones(substr($info['Agencia']['codigo_postal'], 0, 2)));
+		$this->set('poblaciones_ids', array('' => '(seleccionar población)') + $this->getPoblaciones((int)substr($info['Agencia']['codigo_postal'], 0, 2)));
 		$this->set('portales', $this->getPortales());
+		$this->set('idealistaExtra', $this->getIdealistaExtra());
 
 		$this->request->data = $info;
 

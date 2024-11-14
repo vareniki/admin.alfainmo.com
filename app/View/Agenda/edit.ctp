@@ -1,4 +1,5 @@
 <?php
+
 // app/View/Inmuebles/add.ctp
 $this->extend('/Common/view1');
 
@@ -10,26 +11,29 @@ if ($edit) {
 }
 
 if (isset($info['Propietario']['nombre_contacto'])) {
-	$propietario = $info['Propietario']['nombre_contacto'];
+    $propietario = $info['Propietario']['nombre_contacto'];
+    $link_propietario = '/propietarios/view/' . $info['Propietario']['id'];
 } else {
-	$propietario = '';
+    $propietario = '';
 }
 
 if (isset($info['Demandante']['nombre_contacto'])) {
-	$demandante = $info['Demandante']['nombre_contacto'];
+    $demandante = $info['Demandante']['nombre_contacto'];
+    $link_demandante = '/demandantes/view/' . $info['Demandante']['id'];
 } else {
-	$demandante = '';
+    $demandante = '';
 }
 
 if (isset($info['Inmueble']['id'])) {
-	$inmueble = 'Referencia ' . $info['Inmueble']['numero_agencia'] . '/' . $info['Inmueble']['codigo'];
+    $inmueble = 'Referencia ' . $info['Inmueble']['numero_agencia'] . '/' . $info['Inmueble']['codigo'];
+    $link_inmueble = '/inmuebles/view/' . $info['Inmueble']['id'];
 } else {
-	$inmueble = '';
+    $inmueble = '';
 }
 
 $valoraciones = array();
 for ($i=1; $i<=10; $i++) {
-	$valoraciones[$i] = $i;
+    $valoraciones[$i] = $i;
 }
 $valoraciones = array('' => ' ') + $valoraciones;
 
@@ -41,155 +45,174 @@ echo $this->Html->css(['//ajax.aspnetcdn.com/ajax/jquery.ui/1.12.1/themes/base/j
 echo $this->Html->script(['//cdnjs.cloudflare.com/ajax/libs/bootbox.js/4.4.0/bootbox.min.js', '//ajax.aspnetcdn.com/ajax/jquery.ui/1.12.1/jquery-ui.min.js', 'alfainmo.ajax.js?ver=1.1.0']);
 ?>
 <script type="text/javascript">
-	$(document).ready(function() {
+    $(document).ready(function () {
 
-		$("#buscarPropietario_btn").on("click", function() {
+        $("#buscarPropietario_btn").on("click", function () {
 
-			buscador_ajax({
-				action: '<?php echo $this->base; ?>/ajax/getPropietariosOficina/',
-				help: 'Nombre, apellidos o tel&eacute;fono del propietario',
-				title: 'Buscar propietarios'}, function(info) {
+            buscador_ajax({
+                action: '<?php echo $this->base; ?>/ajax/getPropietariosOficina/',
+                help: 'Nombre, apellidos o tel&eacute;fono del propietario',
+                title: 'Buscar propietarios'}, function (info) {
+                // Propietario
+                $("#nombrePropietario").val(info.Propietario.nombre_contacto);
+                $("#EventoPropietarioId").val(info.Propietario.id);
 
-				$("#nombrePropietario").val(info.Propietario.nombre_contacto);
-				$("#EventoPropietarioId").val(info.Propietario.id);
-				$("#delPropietario_btn").prop("disabled", "");
-			});
+                $("#delPropietario_btn").prop("disabled", "");
 
-		});
+                // Inmueble
+                $("#nombreInmueble").val('Referencia ' + info.Inmueble.numero_agencia + '/' + info.Inmueble.codigo);
+                $("#EventoInmuebleId").val(info.Inmueble.id);
+            });
 
-		$("#buscarDemandante_btn").on("click", function() {
+        });
 
-			buscador_ajax({
-				action: '<?php echo $this->base; ?>/ajax/getDemandantesOficina/',
-				help: 'Nombre, apellidos o tel&eacute;fono del demandante',
-				title: 'Buscar demandantes'}, function(info) {
+        $("#buscarDemandante_btn").on("click", function () {
 
-				$("#nombreDemandante").val(info.nombre_contacto);
-				$("#EventoDemandanteId").val(info.id);
+            buscador_ajax({
+                action: '<?php echo $this->base; ?>/ajax/getDemandantesOficina/',
+                help: 'Nombre, apellidos o tel&eacute;fono del demandante',
+                title: 'Buscar demandantes'}, function (info) {
 
-				$("#delDemandante_btn").prop("disabled", "");
-			});
+                $("#nombreDemandante").val(info.nombre_contacto);
+                $("#EventoDemandanteId").val(info.id);
 
-		});
+                $("#delDemandante_btn").prop("disabled", "");
+            });
 
-		$("#buscarInmueble_btn").on("click", function() {
+        });
 
-			buscador_ajax({
-				action: '<?php echo $this->base; ?>/ajax/getInmueblesAlta/',
-				help: 'Escriba algún dato representativo del inmueble',
-				title: 'Buscar inmuebles'}, function(info) {
+        $("#buscarInmueble_btn").on("click", function () {
 
-				$("#nombreInmueble").val('Referencia ' + info.numero_agencia + ' / ' + info.codigo);
-				$("#EventoInmuebleId").val(info.id);
+            buscador_ajax({
+                action: '<?php echo $this->base; ?>/ajax/getInmueblesAlta/',
+                help: 'Escriba algún dato representativo del inmueble',
+                title: 'Buscar inmuebles'}, function (info) {
 
-				$("#delInmueble_btn").prop("disabled", "");
-			});
+                $("#nombreInmueble").val('Referencia ' + info.numero_agencia + '/' + info.codigo);
+                $("#EventoInmuebleId").val(info.id);
 
-		});
+                $("#delInmueble_btn").prop("disabled", "");
+            });
 
-		$("#delPropietario_btn").on("click", function() {
-			$("#nombrePropietario").val('');
-			$("#EventoPropietarioId").val('');
+        });
 
-			$(this).prop("disabled", "disabled");
-		});
+        $("#delPropietario_btn").on("click", function () {
+            $("#nombrePropietario").val('');
+            $("#EventoPropietarioId").val('');
 
-		$("#delDemandante_btn").on("click", function() {
-			$("#nombreDemandante").val('');
-			$("#EventoDemandanteId").val('');
+            $(this).prop("disabled", "disabled");
+        });
 
-			$(this).prop("disabled", "disabled");
-		});
+        $("#delDemandante_btn").on("click", function () {
+            $("#nombreDemandante").val('');
+            $("#EventoDemandanteId").val('');
 
-		$("#delInmueble_btn").on("click", function() {
-			$("#nombreInmueble").val('');
-			$("#EventoInmuebleId").val('');
+            $(this).prop("disabled", "disabled");
+        });
 
-			$(this).prop("disabled", "disabled");
-		});
+        $("#delInmueble_btn").on("click", function () {
+            $("#nombreInmueble").val('');
+            $("#EventoInmuebleId").val('');
 
-		if ($("#EventoPropietarioId").val() == '') {
-			$("#delPropietario_btn").prop("disabled", "disabled");
-		}
+            $(this).prop("disabled", "disabled");
+        });
 
-		if ($("#EventoDemandanteId").val() == '') {
-			$("#delDemandante_btn").prop("disabled", "disabled");
-		}
+        if ($("#EventoPropietarioId").val() == '') {
+            $("#delPropietario_btn").prop("disabled", "disabled");
+        }
 
-		if ($("#EventoInmuebleId").val() == '') {
-			$("#delInmueble_btn").prop("disabled", "disabled");
-		}
+        if ($("#EventoDemandanteId").val() == '') {
+            $("#delDemandante_btn").prop("disabled", "disabled");
+        }
 
-		$("#editForm").validate({
-			errorClass: 'text-danger',
-			errorPlacement: function(error, element) {
-				error.appendTo(element.closest('div'));
-			},
-			rules: {
-				acciones: {
-					required: function(element) {
-						return $("#tareas").val() == '';
-					}
-				},
-				tareas: {
-					required: function(element) {
-						return $("#acciones").val() == '';
-					}
-				}
-			}
+        if ($("#EventoInmuebleId").val() == '') {
+            $("#delInmueble_btn").prop("disabled", "disabled");
+        }
 
-		});
+        $("#editForm").validate({
+            errorClass: 'text-danger',
+            errorPlacement: function (error, element) {
+                error.appendTo(element.closest('div'));
+            },
+            rules: {
+                acciones: {
+                    required: function (element) {
+                        return $("#tareas").val() == '';
+                    }
+                },
+                tareas: {
+                    required: function (element) {
+                        return $("#acciones").val() == '';
+                    }
+                }
+            }
 
-		$("#editForm").submit(function() {
-			$("div[class*='fld_type_']").is(":hidden").html("");
-		});
+        });
 
-		$("#EventoFecha").datetimepicker({
-			format: "yyyy-mm-dd hh:ii",
-			autoclose: true,
-			todayBtn: true,
-			pickerPosition: "bottom-right",
-			language: 'es',
-			weekStart: 1
-		});
+        $("#editForm").submit(function () {
+            $("div[class*='fld_type_']").is(":hidden").html("");
+        });
 
-		$("#EventoTipoEventoId").on("change", function() {
+        $("#EventoFecha").datetimepicker({
+            format: "yyyy-mm-dd hh:ii",
+            autoclose: true,
+            todayBtn: true,
+            pickerPosition: "bottom-right",
+            language: 'es',
+            weekStart: 1
+        });
 
-			var selected = $(this).find('option:selected');
-			var type = selected.data('type2');
+        $("#EventoTipoEventoId").on("change", function () {
 
-			$("div[class*='fld_type_']").hide();
-			if (type != null) {
-				$("div[class*='fld_type_" + type + "']").show();
-			}
+            var selected = $(this).find('option:selected');
+            var type = selected.data('type2');
 
-		});
+            $("div[class*='fld_type_']").hide();
+            if (type != null) {
+                $("div[class*='fld_type_" + type + "']").show();
+            }
 
-		$("#eliminarBtn").on("click", function() {
-			if (confirm("¿Desea eliminar el evento?")) {
-				$("#delete").val("1");
-			}
+        });
 
-		});
+        $("#EventoEstado").on("change", function () {
 
-		$("div[class*='fld_type_']").hide();
+            if ($(this).val() == 1) {
+                $("div.esVisible").show();
+            } else {
+                $("div.esVisible").hide();
+            }
 
-		var selected = $("#EventoTipoEventoId").find('option:selected');
-		var type = selected.data('type2');
+        });
 
-		if (type != null) {
-			$("div[class*='fld_type_" + type + "']").show();
-		}
+        $("#eliminarBtn").on("click", function () {
+            if (confirm("¿Desea eliminar el evento?")) {
+                $("#delete").val("1");
+            }
 
-	});
+        });
+
+        $("div[class*='fld_type_']").hide();
+
+        var selected = $("#EventoTipoEventoId").find('option:selected');
+        var type = selected.data('type2');
+
+        if (type != null) {
+            $("div[class*='fld_type_" + type + "']").show();
+        }
+
+        <?php if (!isset($info['Evento']) || $info['Evento'] == null || $info['Evento']['estado'] != 1) { ?>
+        $("div.esVisible").hide();
+        <?php } ?>
+    });
 </script>
+
 <?php
 $this->end();
 ?>
 <datalist id="medios">
-	<?php foreach ($medios as $medio) { ?>
-	<option value="<?php echo $medio ?>">
-	<?php } ?>
+    <?php foreach ($medios as $medio) { ?>
+    <option value="<?php echo $medio ?>">
+    <?php } ?>
 </datalist>
 <?php
 echo $this->Form->create(false, array('id' => 'editForm', 'url' => '/agenda/index', 'class' => 'form-horizontal'));
@@ -223,16 +246,16 @@ if (isset($user_id)) {
 
 echo $this->Form->hidden('delete', array('name' => 'delete'));
 ?>
-	<div class="text-right">
-		<?php if ($edit):
-			echo $this->Html->link('<i class="glyphicon glyphicon-calendar"></i> calendario', '/agenda/index', array('class' => 'btn btn-sm btn-default', 'escape' => false)) . ' ';
-			echo $this->Form->submit('eliminar (-)', array('class' => 'btn btn-sm btn-danger', 'div' => false, 'id' => 'eliminarBtn')) . ' ';
-		endif;
-			echo $this->Form->submit('grabar', array('class' => 'btn btn-sm btn-primary', 'div' => false));
-		?>
-	</div>
+<div class="text-right">
+    <?php if ($edit):
+        echo $this->Html->link('<i class="glyphicon glyphicon-calendar"></i> calendario', '/agenda/index', array('class' => 'btn btn-sm btn-default', 'escape' => false)) . ' ';
+        echo $this->Form->submit('eliminar (-)', array('class' => 'btn btn-sm btn-danger', 'div' => false, 'id' => 'eliminarBtn')) . ' ';
+    endif;
+        echo $this->Form->submit('grabar', array('class' => 'btn btn-sm btn-primary', 'div' => false));
+    ?>
+</div>
 <hr>
-  <div class="row">
+<div class="row">
     <aside id="aside-left" class="col-xs-2">
       <?php echo $this->element('agenda_left'); ?>
     </aside>
@@ -249,26 +272,27 @@ echo $this->Form->hidden('delete', array('name' => 'delete'));
 	    }
 
 	    echo $this->App->horizontalInput('Evento.fecha', '<span>[*]</span> Fecha:', $fecha);
+        echo $this->App->horizontalSelect('Evento.duracion', '<span>[*]</span> Duraci&oacute;n:', $duraciones);
 
 	    if ($profile['is_agencia'] || $profile['is_coordinador']) {
-		    echo $this->App->horizontalSelect('Evento.agente_id', '<span>[*]</span> Agente:', array('' => '(seleccionar agente)') + $agentes, array('required' => 'required'));
-		    echo '<br>';
+            echo $this->App->horizontalSelect('Evento.agente_id', '<span>[*]</span> Agente:', array('' => '(seleccionar agente)') + $agentes, array('required' => 'required'));
+            echo '<br>';
 	    } else if (!empty($agente)) {
-		    $params = array('required' => 'required');
+            $params = array('required' => 'required');
 
-		    if (!$edit) {
-			    $params['value'] = $agente['Agente']['id'];
-		    }
-		    echo $this->App->horizontalSelect('Evento.agente_id', '<span>[*]</span> Agente:', $agentes, $params);
+            if (!$edit) {
+               $params['value'] = $agente['Agente']['id'];
+            }
+            echo $this->App->horizontalSelect('Evento.agente_id', '<span>[*]</span> Agente:', $agentes, $params);
 
-		    echo '<br>';
+            echo '<br>';
 	    }
 	    if (!empty($user_name)) {
 	    ?>
-	    <div class="form-group">
-		    <label class="control-label col-xs-5 col-lg-4 col-sm-4">Creado por:</label>
-		    <div class="col-xs-7 col-lg-8 col-sm-8"><blockquote><?php echo $user_name;  ?></blockquote></div>
-	    </div>
+        <div class="form-group">
+            <label class="control-label col-xs-5 col-lg-4 col-sm-4">Creado por:</label>
+            <div class="col-xs-7 col-lg-8 col-sm-8"><blockquote><?php echo $user_name;  ?></blockquote></div>
+        </div>
 	    <?php
 	    }
 
@@ -292,20 +316,38 @@ echo $this->Form->hidden('delete', array('name' => 'delete'));
 			      array('icon' => 'remove', 'id' => 'delPropietario_btn'),
 			      array('icon' => 'search', 'id' => 'buscarPropietario_btn'))));
 
+		if (isset($link_propietario)) {
+			echo '<label class="control-label col-xs-5 col-lg-4 col-sm-4"></label><div class="col-xs-7 col-lg-8 col-sm-8" style="margin:-10px 0 10px">';
+			echo $this->Html->link("Visualizar datos de $propietario.", $link_propietario, ['target' => '_blank',  'escape' => false]);
+			echo '</div>';
+		}
+
 	    echo $this->App->horizontalInput('nombreDemandante', 'Demandante:', array('value' => $demandante,
 		    'maxlength' => 50, 'readonly' => 'readonly', 'click' => array(
 				    array('icon' => 'remove', 'id' => 'delDemandante_btn'),
 				    array('icon' => 'search', 'id' => 'buscarDemandante_btn'))));
+
+		if (isset($link_demandante)) {
+			echo '<label class="control-label col-xs-5 col-lg-4 col-sm-4"></label><div class="col-xs-7 col-lg-8 col-sm-8" style="margin:-10px 0 10px">';
+			echo $this->Html->link("Visualizar datos de $demandante.", $link_demandante, ['target' => '_blank',  'escape' => false]);
+			echo '</div>';
+		}
 
 	    echo $this->App->horizontalInput('nombreInmueble', 'Inmueble:', array('value' => $inmueble,
 		    'maxlength' => 50, 'readonly' => 'readonly', 'click' => array(
 			    array('icon' => 'remove', 'id' => 'delInmueble_btn'),
 			    array('icon' => 'search', 'id' => 'buscarInmueble_btn'))));
 
+	    if (isset($link_inmueble)) {
+	    	echo '<label class="control-label col-xs-5 col-lg-4 col-sm-4"></label><div class="col-xs-7 col-lg-8 col-sm-8" style="margin:-10px 0 10px">';
+			echo $this->Html->link("Visualizar $inmueble.", $link_inmueble, ['target' => '_blank',  'escape' => false]);
+			echo '</div>';
+		}
 	    echo $this->App->horizontalSelect('Evento.estado', '<span>[*]</span> Estado:', $estados, array('required' => 'required'));
+        echo $this->App->horizontalInput('Evento.observaciones', 'Observaciones tarea/acci&oacute;n realizada:', ['maxlength' => 256, 'autofocus' => 'autofocus',
+        'divClass' => 'esVisible']);
 	    ?>
     </article>
-  </div>
+</div>
 <?php
 echo $this->Form->end();
-?>

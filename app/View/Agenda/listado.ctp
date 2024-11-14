@@ -38,11 +38,14 @@ $this->start( 'sidebar' );
 echo $this->element( 'agenda_top' );
 $this->end();
 
+$agenteId = ($profile['is_agente']) ? $agente['Agente']['id'] : 'null';
+$isCoordinador = (($profile['is_coordinador'] == 1)?'true':'false');
+$userId = $user['id'];
+
 echo $this->Form->create( false, array( 'id' => 'searchForm', 'url' => '/agenda/listado', 'class' => 'busqueda inline-form') );
 echo $this->Form->hidden( 'sortBy', array( 'name' => 'sortBy' ) );
 ?>
 <div class="row">
-
 	<div class="col-xs-4 col-sm-3">
 		<label>Acci&oacute;n / tarea</label>
 		<?php echo $this->Form->select( 'tipo_evento_id', $tiposEvento, array( 'name' => 'tipo_evento_id', 'class' => 'form-control' ) ); ?>
@@ -64,7 +67,8 @@ echo $this->Form->hidden( 'sortBy', array( 'name' => 'sortBy' ) );
 </div>
 <br>
 <div class="input-group">
-	<input name="q" class="form-control no-prevent" id="search_q" placeholder="+ Info" type="text">
+  <?php echo $this->Form->input('q', array('label' => false, 'div' => false, 'maxlength' => 32,
+       'class' => 'form-control no-prevent', 'id' => 'search_q', 'name' => 'q', 'placeholder' => '+ Info', 'escape' => false)); ?>
 	<span class="input-group-btn">
     <button type="submit" class="btn btn-primary"><i class="glyphicon glyphicon-search"></i> buscar</button>
 	</span>
@@ -78,8 +82,8 @@ echo $this->Form->hidden( 'sortBy', array( 'name' => 'sortBy' ) );
 		<th nowrap>Fecha</th>
 		<th>Tipo</th>
 		<th>Inmueble</th>
-		<th>Propietario</th>
-		<th>Demandante</th>
+		<th>Propietario / tfno.</th>
+		<th>Demandante / tfno.</th>
 		<th>Agente</th>
 		<th>+ Info</th>
 		<th></th>
@@ -105,7 +109,16 @@ echo $this->Form->hidden( 'sortBy', array( 'name' => 'sortBy' ) );
 					echo '<i class="glyphicon glyphicon-tag"></i>';
 				}
 				?></td>
-			<td nowrap><?php echo substr($evento['Evento']['fecha'], 0, 16); ?></td>
+			<td nowrap><?php
+
+              if ($agenteId == null || $isCoordinador || $agenteId == $evento['Evento']['agente_id'] || $userId == $evento['Evento']['user_id']) {
+                $link = '/agenda/edit/' . $evento['Evento']['id'];
+                echo $this->Html->link( substr( $evento['Evento']['fecha'], 0, 16 ), $link, array('escape' => false));
+
+              } else {
+                echo substr( $evento['Evento']['fecha'], 0, 16 );
+              }
+              ?></td>
 			<td><?php echo $evento['TipoEvento']['description']; ?></td>
 			<td><?php
 				if (isset($evento['Inmueble']['numero_agencia'])) {
@@ -118,13 +131,13 @@ echo $this->Form->hidden( 'sortBy', array( 'name' => 'sortBy' ) );
 			<td><?php
 				if (isset($evento['Propietario']['nombre_contacto'])) {
 					$link = '/propietarios/view/' . $evento['Propietario']['id'];
-					echo $this->Html->link($evento['Propietario']['nombre_contacto'], $link, array('escape' => false, 'target' => '_blank'));
+					echo $this->Html->link($evento['Propietario']['nombre_contacto'] . ' / ' . $evento['Propietario']['telefono1_contacto'], $link, array('escape' => false, 'target' => '_blank'));
 				}
 				?></td>
 			<td><?php
 				if (isset($evento['Demandante']['nombre_contacto'])) {
 					$link = '/demandantes/view/' . $evento['Demandante']['id'];
-					echo $this->Html->link($evento['Demandante']['nombre_contacto'], $link, array('escape' => false, 'target' => '_blank'));
+					echo $this->Html->link($evento['Demandante']['nombre_contacto'] . ' / ' . $evento['Demandante']['telefono1_contacto'], $link, array('escape' => false, 'target' => '_blank'));
 				}
 				?></td>
 			<td><?php
@@ -147,4 +160,4 @@ echo $this->Form->hidden( 'sortBy', array( 'name' => 'sortBy' ) );
 		?>
 	</ul>
 </div>
-<?php } ?>
+<?php }

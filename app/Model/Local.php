@@ -4,37 +4,15 @@
 
 class Local extends AppModel {
 
-  public $name = 'Local';
-  public $useTable = 'locales';
-  public $belongsTo = array(
-      'EstadoConservacion' => array('foreignKey' => 'estado_conservacion_id'),
-      'TipoCalefaccion' => array('foreignKey' => 'tipo_calefaccion_id'),
-      'TipoAguaCaliente' => array('foreignKey' => 'tipo_agua_caliente_id'),
-      'TipoAA' => array('foreignKey' => 'tipo_aa_id'),
-      'LocalizacionLocal' => array('foreignKey' => 'localizacion_local_id'),
-      'CalificacionEnergetica' => array('foreignKey' => 'calificacion_energetica_id'));
-  public $hasAndBelongsToMany = array(
-      'TipoPuerta' => array(
-          'className' => 'TipoPuerta',
-          'joinTable' => 'locales_tipo_puerta',
-          'foreignKey' => 'local_id',
-          'associationForeignKey' => 'tipo_puerta_id',
-          'unique' => 'keepExisting',
-      ),
-      'TipoVentana' => array(
-          'className' => 'TipoVentana',
-          'joinTable' => 'locales_tipo_ventana',
-          'foreignKey' => 'local_id',
-          'associationForeignKey' => 'tipo_ventana_id',
-          'unique' => 'keepExisting',
-      ),
-      'TipoSuelo' => array(
-          'className' => 'TipoSuelo',
-          'joinTable' => 'locales_tipo_suelo',
-          'foreignKey' => 'local_id',
-          'associationForeignKey' => 'tipo_suelo_id',
-          'unique' => 'keepExisting',
-      )
-  );
-
+	public $name = 'Local';
+	public $useTable = 'locales';
+	public $belongsTo = [
+			'EstadoConservacion' => [ 'foreignKey' => 'estado_conservacion_id' ],
+			'TipoCalefaccion' => [ 'foreignKey' => 'tipo_calefaccion_id' ],
+			'TipoAguaCaliente' => [ 'foreignKey' => 'tipo_agua_caliente_id' ],
+			'TipoAA' => [ 'foreignKey' => 'tipo_aa_id' ],
+			'LocalizacionLocal' => [ 'foreignKey' => 'localizacion_local_id' ],
+			'CalificacionEnergetica' => [ 'foreignKey' => 'calificacion_energetica_id' ],
+			'CalificacionEmisiones' => [ 'foreignKey' => 'calificacion_emisiones_id' ]
+	];
 }

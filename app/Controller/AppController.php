@@ -23,6 +23,14 @@
  */
 App::uses('Controller', 'Controller');
 
+App::import('Vendor', 'PHPMailer', array('file' => 'PHPMailer/src/PHPMailer.php'));
+App::import('Vendor', 'Exception', array('file' => 'PHPMailer/src/Exception.php'));
+App::import('Vendor', 'SMTP', array('file' => 'PHPMailer/src/SMTP.php'));
+
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\Exception;
+use PHPMailer\PHPMailer\SMTP;
+
 /**
  * Application Controller
  *
@@ -34,201 +42,211 @@ App::uses('Controller', 'Controller');
  */
 class AppController extends Controller {
 
-	public $helpers = [
-			'Html' => array('className' => 'TwitterBootstrap.BootstrapHtml'),
-			'Form' => array('className' => 'TwitterBootstrap.BootstrapForm'),
-			'Paginator' => array('className' => 'TwitterBootstrap.BootstrapPaginator'),
-			'Js', 'Number', 'App'];
+    public $helpers = [
+        'Html' => array('className' => 'TwitterBootstrap.BootstrapHtml'),
+        'Form' => array('className' => 'TwitterBootstrap.BootstrapForm'),
+        'Paginator' => array('className' => 'TwitterBootstrap.BootstrapPaginator'),
+        'Js', 'Number', 'App'];
+    public $components = ['Session', 'Auth', 'Alfa'];
+    public $uses = ['TipoMoneda', 'SolicitudVisita'];
+    private $flashed = array();
 
-	public $components = ['Session', 'Auth', 'Alfa'];
-	public $uses = ['TipoMoneda', 'SolicitudVisita'];
+    /**
+     *
+     */
+    function beforeFilter() {
 
-  private $flashed = array();
+        Configure::load('alfainmo');
+        $this->set('config', Configure::read('alfainmo'));
 
-	/**
-	 * 
-	 */
-	function beforeFilter() {
+        $user = $this->Session->read('user');
+        if (isset($user['agencia_id']) && !is_null($user['agencia_id'])) {
+            $this->set('agencia', $this->Session->read('agencia'));
+        } else {
+            $this->set('agencia', []);
+        }
+        if (isset($user['agente_id']) && !is_null($user['agente_id'])) {
+            $this->set('agente', $this->Session->read('agente'));
+        } else {
+            $this->set('agente', []);
+        }
+        $this->set('user', $user);
 
-		Configure::load('alfainmo');
-		$this->set('config', Configure::read('alfainmo'));
+        $monedas = [];
 
-		$user = $this->Session->read('user');
-		if (!is_null($user['agencia_id']) ) {
-			$this->set('agencia', $this->Session->read('agencia'));
-		} else {
-			$this->set('agencia', []);
-		}
-		if (!is_null($user['agente_id'])) {
-			$this->set('agente', $this->Session->read('agente'));
-		} else {
-			$this->set('agente', []);
-		}
-		$this->set('user', $user);
-
-		$monedas = [];
-
-		// Para una agencia normal carga los tipos de moneda
-		$agencia = $this->Session->read('agencia');
-		if (!empty($agencia)) {
-			if (isset($agencia['Pais']['TipoMoneda'])) {
-				foreach ($agencia['Pais']['TipoMoneda'] as $moneda) {
-          if (isset($moneda['id'])) {
-            $id = $moneda['id'];
-            $symbol = $moneda['symbol'];
-          } else {
+        // Carga todas las monedas
+        $all_monedas = $this->TipoMoneda->find('all', array('order' => 'id', 'callbacks' => false));
+        foreach ($all_monedas as $moneda) {
             $id = $moneda['TipoMoneda']['id'];
-            $symbol = $moneda['TipoMoneda']['symbol'];
-          }
+            if (!in_array($id, ['01', '02', '05', '06', '08', '09'])) {
+                continue;
+            }
 
-					$monedas[$id] = $symbol;
-				}
-			}
-		}
+            if (!isset($monedas[$id])) {
+                $symbol = $moneda['TipoMoneda']['symbol'];
+                $monedas[$id] = $symbol;
+            }
+        }
 
-		if ($this->isCentral()) {
+        $this->set('agentes', $this->Session->read('agentes'));
 
-			// Carga todas las monedas
-			$all_monedas = $this->TipoMoneda->find('all', array('order' => 'id', 'callbacks' => false));
-			foreach ($all_monedas as $moneda) {
-				$id = $moneda['TipoMoneda']['id'];
+        $this->set('monedas', $monedas);
+        $this->set('profile', array(
+            'is_central' => $this->isCentral(),
+            'is_agencia' => $this->isAgencia(),
+            'is_agente' => $this->isAgente(),
+            'is_coordinador' => $this->isCoordinador(),
+            'is_consultor' => $this->isConsultor(),
+            'is_editor' => $this->isEditor()));
 
-				if (!isset($monedas[$id])) {
-					$symbol = $moneda['TipoMoneda']['symbol'];
-					$monedas[$id] = $symbol;
-				}
-			}
-		}
-
-		$this->set('agentes', $this->Session->read('agentes'));
-
-		$this->set('monedas', $monedas);
-		$this->set('profile', array(
-				'is_central' => $this->isCentral(),
-				'is_agencia' => $this->isAgencia(),
-				'is_agente' => $this->isAgente(),
-				'is_coordinador' => $this->isCoordinador(),
-				'is_consultor' => $this->isConsultor(),
-				'is_editor' => $this->isEditor()));
-
-		// Comprueba si hay mensajes pendientes
-    if ($user != null) {
-      $solicitudes = $this->SolicitudVisita->find('count', [
-          'fields' => 'SolicitudVisita.id',
-          'conditions' => [
-              'SolicitudVisita.dst_respuesta_id = 0',
-              'SolicitudVisita.dst_agencia_id = ' . $user['agencia_id']]
-      ]);
-      $this->set('solicitudes', $solicitudes);
-    } else {
-      $this->set('solicitudes', []);
+        // Comprueba si hay mensajes pendientes
+        if ($user != null) {
+            $solicitudes = $this->SolicitudVisita->find('count', [
+                'fields' => 'SolicitudVisita.id',
+                'conditions' => [
+                    'SolicitudVisita.dst_respuesta_id = 0',
+                    'SolicitudVisita.dst_agencia_id = ' . $user['agencia_id']]
+            ]);
+            $this->set('solicitudes', $solicitudes);
+        } else {
+            $this->set('solicitudes', []);
+        }
     }
 
-	}
+    /*
+     *
+     */
+    public function afterFilter() {
+        parent::afterFilter();
 
-	/*
-	 * 
-	 */
-	public function afterFilter() {
-		parent::afterFilter();
-
-		if (empty($this->request->query['callback']) || $this->response->type() != 'application/json') {
-			return;
-		}
-		$callbackFnc = strip_tags($this->request->query['callback']);
-		$out = sprintf("%s(%s)", $callbackFnc, $this->response->body());
-		$this->response->body($out);
-	}
-
-	/**
-	 * @return array
-	 */
-	protected function getAllAgentesAgencia() {
-		$agentes = $this->viewVars['agentes'];
-
-		$result = array();
-		foreach ($agentes as $agente) {
-		  if ($agente['User']['active'] != 't') {
-		    continue;
-      }
-			$result[$agente['Agente']['id']] = $agente['Agente']['nombre_contacto'];
-		}
-
-		return $result;
-	}
-
-	/**
-	 * 
-	 * @param type $msg
-	 */
-	protected function setSuccessFlash($msg) {
-    if (in_array('info', $this->flashed) || in_array('warning', $this->flashed) || in_array('danger', $this->flashed)) {
-      return;
+        if (empty($this->request->query['callback']) || $this->response->type() != 'application/json') {
+            return;
+        }
+        $callbackFnc = strip_tags($this->request->query['callback']);
+        $out = sprintf("%s(%s)", $callbackFnc, $this->response->body());
+        $this->response->body($out);
     }
-    $this->flashed[] = 'success';
-		$this->Session->setFlash($msg, 'default', array('class' => 'alert alert-success text-center'));
-	}
 
-	/**
-	 * 
-	 * @param type $msg
-	 */
-	protected function setInfoFlash($msg) {
-    if (in_array('warning', $this->flashed) || in_array('danger', $this->flashed)) {
-      return;
+    /**
+     * @return array
+     */
+    protected function getAllAgentesAgencia() {
+        $agentes = $this->viewVars['agentes'];
+
+        $result = [];
+        foreach ($agentes as $agente) {
+            if (!isset($agente['User']['active']) || $agente['User']['active'] != 't') {
+                continue;
+            }
+            $result[$agente['Agente']['id']] = $agente['Agente']['nombre_contacto'];
+        }
+
+        return $result;
     }
-    $this->flashed[] = 'info';
-		$this->Session->setFlash($msg, 'default', array('class' => 'alert alert-info text-center'));
-	}
 
-	/**
-	 * 
-	 * @param type $msg
-	 */
-	protected function setWarningFlash($msg) {
-    if (in_array('danger', $this->flashed)) {
-      return;
+    /**
+     *
+     * @param type $msg
+     */
+    protected function setSuccessFlash($msg) {
+        if (in_array('info', $this->flashed) || in_array('warning', $this->flashed) || in_array('danger', $this->flashed)) {
+            return;
+        }
+        $this->flashed[] = 'success';
+        $this->Session->setFlash($msg, 'default', array('class' => 'alert alert-success text-center'));
     }
-		$this->Session->setFlash($msg, 'default', array('class' => 'alert alert-warning text-center'));
-	}
 
-	/**
-	 * 
-	 * @param type $msg
-	 */
-	protected function setDangerFlash($msg) {
-    $this->flashed[] = 'danger';
-		$this->Session->setFlash($msg, 'default', array('class' => 'alert alert-danger text-center'));
-	}
+    /**
+     *
+     * @param type $msg
+     */
+    protected function setInfoFlash($msg) {
+        if (in_array('warning', $this->flashed) || in_array('danger', $this->flashed)) {
+            return;
+        }
+        $this->flashed[] = 'info';
+        $this->Session->setFlash($msg, 'default', array('class' => 'alert alert-info text-center'));
+    }
 
-	protected function isCentral() {
-		$user = $this->Session->read('user');
-		return ($user['agencia_id'] == 1);
-	}
+    /**
+     *
+     * @param type $msg
+     */
+    protected function setWarningFlash($msg) {
+        if (in_array('danger', $this->flashed)) {
+            return;
+        }
+        $this->Session->setFlash($msg, 'default', array('class' => 'alert alert-warning text-center'));
+    }
 
-	protected function isAgencia() {
-		$user = $this->Session->read('user');
-		return (is_null($user['agente_id']));
-	}
+    /**
+     *
+     * @param type $msg
+     */
+    protected function setDangerFlash($msg) {
+        $this->flashed[] = 'danger';
+        $this->Session->setFlash($msg, 'default', array('class' => 'alert alert-danger text-center'));
+    }
 
-	protected function isAgente() {
-		$user = $this->Session->read('user');
-		return !is_null($user['agente_id']);
-	}
+    protected function isCentral() {
+        $user = $this->Session->read('user');
+        return (isset($user['agencia_id']) && $user['agencia_id'] == 1);
+    }
 
-	protected function isConsultor() {
-		$user = $this->Session->read('user');
-		return !is_null($user['agente_id'])	&& $user['Agente']['tipo'] == 'c';
-	}
+    protected function isAgencia() {
+        $user = $this->Session->read('user');
+        return !isset($user['agente_id']) || is_null($user['agente_id']);
+    }
 
-	protected function isCoordinador() {
-		$user = $this->Session->read('user');
-		return !is_null($user['agente_id'])	&& $user['Agente']['tipo'] == 'o';
-	}
+    protected function isAgente() {
+        $user = $this->Session->read('user');
+        return isset($user['agente_id']) && !is_null($user['agente_id']);
+    }
 
-	protected function isEditor() {
-		$user = $this->Session->read('user');
-		return !is_null($user['agente_id'])	&& $user['Agente']['tipo'] == 'e';
-	}
+    protected function isConsultor() {
+        $user = $this->Session->read('user');
+        return isset($user['agente_id']) && !is_null($user['agente_id']) && $user['Agente']['tipo'] == 'c';
+    }
 
+    protected function isCoordinador() {
+        $user = $this->Session->read('user');
+        return isset($user['agente_id']) && !is_null($user['agente_id']) && $user['Agente']['tipo'] == 'o';
+    }
+
+    protected function isEditor() {
+        $user = $this->Session->read('user');
+        return isset($user['agente_id']) && !is_null($user['agente_id']) && $user['Agente']['tipo'] == 'e';
+    }
+
+    public function webroot() {
+
+        $this->layout = null;
+        $this->autoRender = false;
+
+        return '';
+    }
+
+	protected function enviarEmail($info) {
+		$mail = new PHPMailer(true); // Crea una nueva instancia de PHPMailer
+
+		// Configuración del servidor SMTP
+		$mail->isSMTP();
+		$mail->Host = 'smtp.stackmail.com'; // Reemplaza con tu servidor SMTP
+		$mail->SMTPAuth = true;
+		$mail->Username = 'web@franquicia-alfa.com'; // Reemplaza con tu dirección de correo
+		$mail->Password = 'Fermin_4915'; // Reemplaza con tu contraseña
+		$mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS; // Habilita TLS
+		$mail->Port = 587; // Puerto SMTP (generalmente 587 para TLS)
+
+		// Destinatario y remitente
+		$mail->setFrom($info['fromAddress'], $info['fromName']); // Remitente
+		$mail->addAddress($info['toAddress'], $info['toName']); // Destinatario
+
+		// Contenido del correo
+		$mail->isHTML(true); // Habilita contenido HTML en el correo
+		$mail->Subject = $info['subject'];
+		$mail->Body = $info['content'];
+
+		$mail->send();
+	}
 }

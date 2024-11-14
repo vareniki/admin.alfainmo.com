@@ -6,40 +6,50 @@
  * @author dmonje
  */
 class IndexController extends AppController {
-/*
-	public function getUrlDomibus() {
-		$this->layout = null;
-		$this->autoRender = false;
-		if ($this->request->is('ajax')) {
 
-			$client="alfa"; //identificador de cliente
-			$shared_secret = 'sdjduvn9731$SDfsa087124ljkgas7gs87fg8g737g878js9kwk01&(%7(lsooÇ'; // Clave privada compartida. No ha de ser mandado por la URL del API
-			$userid = str_pad($this->viewVars['agencia']['Agencia']['numero_agencia'], 4, '0', STR_PAD_LEFT);
-			$timestamp = time(); //Toma la hora de vuestro servidor para dar una validez temporal al token
-			$token = md5($userid.$shared_secret.$timestamp); //Genera el token encriptado
+    public $uses = ['Inmueble', 'Demandante'];
 
-			$url="https://www.domibus.com/?s2_remote_auto_login=yes&c=".$client."&u=".$userid."&id=".$token."&t=".$timestamp;
+    /**
+     * @return void
+     */
+    public function index() {
+        $agentes = $this->viewVars['agentes'];
+        $this->set('agentes', $agentes);
+        $numero_agencia = $this->viewVars['agencia']['Agencia']['numero_agencia'];
 
-			return $url;
-		}
-	}
-*/
+        $sql = "SELECT count(*) AS total FROM inmuebles WHERE estado_inmueble_id='02' AND numero_agencia=$numero_agencia";
+        $result = $this->Inmueble->query($sql);
+        $this->set('total_captados', $result[0][0]['total']);
 
-	function index() {
+        $sql = "SELECT count(*) AS total FROM inmuebles WHERE estado_inmueble_id='01' AND numero_agencia=$numero_agencia";
+        $result = $this->Inmueble->query($sql);
+        $this->set('total_por_captar', $result[0][0]['total']);
 
-		/*
-		 *  Domibus
-		 */
-		/*
-		$client="alfa"; //identificador de cliente
-		$shared_secret = 'sdjduvn9731$SDfsa087124ljkgas7gs87fg8g737g878js9kwk01&(%7(lsooÇ'; // Clave privada compartida. No ha de ser mandado por la URL del API
-		$userid = str_pad($this->viewVars['agencia']['Agencia']['numero_agencia'], 4, '0', STR_PAD_LEFT);
-		$timestamp = time(); //Toma la hora de vuestro servidor para dar una validez temporal al token
-		$token = md5($userid.$shared_secret.$timestamp); //Genera el token encriptado
+        $sql = "SELECT count(*) AS total FROM inmuebles WHERE estado_inmueble_id='05' AND numero_agencia=$numero_agencia";
+        $result = $this->Inmueble->query($sql);
+        $this->set('total_bajas', $result[0][0]['total']);
 
-		$url="https://www.domibus.com/?s2_remote_auto_login=yes&c=".$client."&u=".$userid."&id=".$token."&t=".$timestamp;
+        $sql = "SELECT count(*) AS total FROM demandantes WHERE fecha_baja IS NULL AND numero_agencia=$numero_agencia";
+        $result = $this->Demandante->query($sql);
+        $demandantes_alta = $result[0][0]['total'];
 
-		$this->set('url_domibus', $url);*/
-	}
+        $sql = "SELECT COUNT(*) AS total FROM demandantes d1 JOIN demandas d2 ON d1.demanda_id = d2.id"
+                . " WHERE d1.fecha_baja IS NULL AND numero_agencia=$numero_agencia"
+                . " AND d2.tipo IS NOT NULL AND d2.tipo <> ''"
+                . " AND d2.data_polygons IS NOT NULL AND d2.data_polygons <> ''"
+                . " AND d2.operacion IS NOT NULL AND d2.operacion <> ''"
+                . " AND (d2.habitaciones IS NOT NULL OR d2.tipo IN ('05', '06'))"
+                . " AND (d2.banos IS NOT NULL OR d2.tipo IN ('05', '06'))"
+                . " AND d2.precio IS NOT NULL";
 
+        $result = $this->Demandante->query($sql);
+        $demandantes_activos = $result[0][0]['total'];
+
+        $this->set('demandantes_activos', $demandantes_activos);
+        $this->set('demandantes_inactivos', $demandantes_alta - $demandantes_activos);
+
+        $sql = "SELECT count(*) AS total FROM demandantes WHERE fecha_baja IS NOT NULL AND numero_agencia=$numero_agencia";
+        $result = $this->Demandante->query($sql);
+        $this->set('demandantes_baja', $result[0][0]['total']);
+    }
 }
