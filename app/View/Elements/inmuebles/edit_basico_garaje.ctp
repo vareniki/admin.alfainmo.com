@@ -6,9 +6,19 @@ echo $this->App->horizontalRadio('Garaje.tipo_garaje_id', '<span>[*]</span> Tipo
 ?>
 <div class="form-group">
     <label class="control-label col-xs-5 col-lg-4 col-sm-4"><span>[*]</span> Operaci&oacute;n:</label>
-    <div class="controls col-xs-7 col-lg-8 col-sm-8" id="tipoOperacion">
+    <div class="controls col-xs-7 col-lg-8 col-sm-8" id="tipoOperacion" style="display: inline-block">
     <?php
     echo $this->Form->checkbox('Inmueble.es_venta', array('value' => 't', 'label' => 'venta'));
+
+	echo '<div class="oculto InmuebleEsVenta">';
+	echo $this->Form->checkbox('Inmueble.es_nuda_propiedad', array('value' => 't', 'label' => 'venta - nuda propiedad'));
+	echo $this->Form->checkbox('Inmueble.es_proindiviso', array('value' => 't', 'label' => 'venta - proindiviso'));
+	echo '</div>';
+	?>
+		<div class="oculto InmuebleEsNudaPropiedad InmuebleEsProindiviso" style="color: #777; font-style: italic; margin: 5px 0">
+			Informa en el campo de «Descripción detallada» las condiciones de la Nuda Propiedad / Proindiviso
+		</div>
+		<?php
     echo $this->Form->checkbox('Inmueble.es_alquiler', array('value' => 't', 'label' => 'alquiler'));
     echo $this->Form->checkbox('Inmueble.es_opcion_compra', array('value' => 't', 'label' => 'opción a compra'));
 	echo '<div class="oculto InmuebleEsVenta">';
@@ -63,4 +73,4 @@ echo $this->App->horizontalInput('Inmueble.entrega_promocion', 'Entrega aproxima
 <?php
 echo $this->App->horizontalInput('Garaje.gastos_comunidad', 'Gastos de comunidad:', array('type' => 'number', 'div' => false, 'min' => 5, 'max' => 10000));
 echo $this->App->horizontalInput('Inmueble.ibi', 'IBI (&euro; / a&ntilde;o):', ['type' => 'number', 'div' => false, 'max' => 99999]);
-
+echo $this->App->horizontalInput('Inmueble.basuras', 'Tasa de basuras (&euro; / a&ntilde;o):', ['type' => 'number', 'div' => false, 'max' => 99999]);

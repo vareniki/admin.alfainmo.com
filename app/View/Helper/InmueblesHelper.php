@@ -125,18 +125,15 @@ class InmueblesHelper extends Helper {
      */
     public function canEdit($profile, $inmueble, $agencia, $agente = null) {
 
-        if ($profile['is_consultor']) {
-            return false;
-        }
-
         if ($profile['is_central']) {
             return true;
         }
-
+		if ($profile['is_consultor']) {
+			return false;
+		}
         if (($profile['is_agencia'] || $profile['is_coordinador'] || $agente == null) && $agencia['Agencia']['id'] == $inmueble['Inmueble']['agencia_id']) {
             return true;
         }
-
         if ($profile['is_agente'] && $agente['Agente']['id'] == $inmueble['Inmueble']['agente_id']) {
             return true;
         }

@@ -46,11 +46,27 @@ $this->start('header');
             }
         });
 
+		$("#InmuebleEsTraspaso").on("click", function () {
+			if ($(this).is(":checked")) {
+
+				if (!$("#InmuebleEsVenta").is(":checked") && !$("#InmuebleEsAlquiler").is(":checked")) {
+					alert("Solo aquellos inmuebles en venta o alquiler pueden establecerse como traspaso.");
+					$("#InmuebleEsTraspaso").prop("checked", false);
+				}
+			}
+		});
+
         $("#PisoEsVpo, #ChaletEsVpo").on("click", function () {
             if ($(this).is(":checked")) {
                 alert("Este inmueble es de VPO, para que se publicite en Web, es necesario que nos enviéis la autorización de venta y el precio del módulo.");
             }
         });
+
+		$("#GarajeTipoGarajeId06").on("click", function () {
+			if ($(this).is(":checked")) {
+				alert("No olvides detallar las dimensiones de cada propiedad en el campo Descripción detallada.");
+			}
+		});
 
         $("#tipoOperacion").on("click", "input[type=checkbox]", function () {
             $("div[class*=InmuebleEs]").hide();
@@ -63,6 +79,10 @@ $this->start('header');
                 visibles += ",.InmuebleEsTraspaso";
             if ($("#InmuebleEsOpcionCompra").is(":checked"))
                 visibles += ",.InmuebleEsOpcionCompra";
+			if ($("#InmuebleEsNudaPropiedad").is(":checked"))
+				visibles += ",.InmuebleEsNudaPropiedad";
+			if ($("#InmuebleEsProindiviso").is(":checked"))
+				visibles += ",.InmuebleEsProindiviso";
 
             if (visibles != "") {
                 visibles = visibles.substring(1);
@@ -135,9 +155,10 @@ $this->start('header');
             }
             return confirm("La propiedad se dará de alta como \"" + tipoDesc + "\". ¿Deseas continuar? La tipología de inmueble no se podrá modificar en un futuro.");
         });
-
     });
+
 </script>
+
 <?php
 $this->end();
 echo $this->Form->create(false, array('id' => 'addForm', 'url' => 'edit', 'class' => 'form-horizontal aviso'));
@@ -155,7 +176,7 @@ echo $this->Form->hidden('Inmueble.numero_agencia', array('value' => $agencia['A
 
 echo $this->App->horizontalRadio('Inmueble.tipo_inmueble_id', '<span>[*]</span> Tipo de inmueble:', $tiposInmueble, array('required' => 'true'));
 echo $this->App->horizontalRadio('Piso.tipo_piso_id', '<span>[*]</span> Tipo de piso:', $tiposPiso, array('required' => 'true', 'divClass' => 'oculto InmuebleTipoInmuebleId01'));
-echo $this->App->horizontalRadio('Chalet.tipo_chalet_id', '<span>[*]</span> Tipo de chalet:', $tiposChalet, array('required' => 'true', 'divClass' => 'oculto InmuebleTipoInmuebleId02'));
+echo $this->App->horizontalRadio('Chalet.tipo_chalet_id', '<span>[*]</span> Tipo de chalet/casa rústica:', $tiposChalet, array('required' => 'true', 'divClass' => 'oculto InmuebleTipoInmuebleId02'));
 echo $this->App->horizontalRadio('Oficina.tipo_oficina_id', '<span>[*]</span> Tipo de oficina:', $tiposOficina, array('required' => 'true', 'divClass' => 'oculto InmuebleTipoInmuebleId04'));
 echo $this->App->horizontalRadio('Garaje.tipo_garaje_id', '<span>[*]</span> Tipo de garaje:', $tiposGaraje, array('required' => 'true', 'divClass' => 'oculto InmuebleTipoInmuebleId05'));
 echo $this->App->horizontalRadio('Terreno.tipo_terreno_id', '<span>[*]</span> Tipo de terreno:', $tiposTerreno, array('required' => 'true', 'divClass' => 'oculto InmuebleTipoInmuebleId06'));
@@ -164,11 +185,21 @@ echo $this->App->horizontalRadio('Otro.tipo_otro_id', '<span>[*]</span> Subtipo:
 <hr>
 <div class="form-group">
     <label class="control-label col-xs-5 col-lg-4 col-sm-4"><span>[*]</span> Operaci&oacute;n:</label>
-    <div class="col-xs-7 col-lg-8 col-sm-8" id="tipoOperacion">
+    <div class="col-xs-7 col-lg-8 col-sm-8" id="tipoOperacion" style="display: inline-block">
         <?php
         echo '<div class="noHabitacion">';
         echo $this->Form->checkbox('Inmueble.es_venta', array('value' => 't', 'label' => 'venta'));
         echo '</div>';
+
+		echo '<div class="oculto InmuebleEsVenta">';
+		echo $this->Form->checkbox('Inmueble.es_nuda_propiedad', array('value' => 't', 'label' => 'venta - nuda propiedad'));
+		echo $this->Form->checkbox('Inmueble.es_proindiviso', array('value' => 't', 'label' => 'venta - proindiviso'));
+		echo '</div>';
+		?>
+		<div class="oculto InmuebleEsNudaPropiedad InmuebleEsProindiviso" style="color: #777; font-style: italic; margin: 5px 0">
+			Informa en el campo de «Descripción detallada» las condiciones de la Nuda Propiedad / Proindiviso
+		</div>
+		<?php
         echo $this->Form->checkbox('Inmueble.es_alquiler', array('value' => 't', 'label' => 'alquiler'));
         echo '<div class="noHabitacion">';
         echo $this->Form->checkbox('Inmueble.es_traspaso', array('value' => 't', 'label' => 'traspaso'));
@@ -320,6 +351,10 @@ echo $this->App->horizontalInput('Inmueble.entrega_promocion', 'Entrega aproxima
             </div>
         </div>
     </div>
+	<?php
+	echo $this->App->horizontalInput('Inmueble.ibi', 'IBI (&euro; / a&ntilde;o):', ['type' => 'number', 'div' => false, 'max' => 99999]);
+	echo $this->App->horizontalInput('Inmueble.basuras', 'Tasa de basuras (&euro; / a&ntilde;o):', ['type' => 'number', 'div' => false, 'max' => 99999]);
+	?>
 </div>
 <hr>
 <div class="text-right">

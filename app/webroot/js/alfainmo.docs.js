@@ -1,4 +1,5 @@
 var ultimo_tamano = 'p';
+var confirmarEliminar = true;
 
 function initGalleryButtons() {
 
@@ -43,14 +44,16 @@ function getGalleryOrderedIds() {
 function initGalleryDelFoto(ajaxUrl, inmuebleId) {
 
     $('ul.image-gallery').on("click", "a.delfoto", function () {
-        if (confirm("¿Desea eliminar la foto seleccionada?")) {
+        if (!confirmarEliminar || confirm("¿Desea eliminar la foto seleccionada? (no se pedirá confirmación para las posteriores)")) {
             var id = $(this).attr("itemid");
             var $panel = $(this).closest('li.panel');
             $panel.remove();
+			confirmarEliminar = false;
             $.ajax({
                 type: "GET",
                 url: ajaxUrl + id + '/' + inmuebleId
             });
+
         }
     });
 }
@@ -64,8 +67,6 @@ function initGalleryRotarFoto(ajaxUrl, inmuebleId) {
             url: ajaxUrl + id + '/' + inmuebleId,
             success: function (response) {
                 window.location.reload();
-
-
             }
         });
     });

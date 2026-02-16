@@ -88,7 +88,7 @@ if ($profile['is_central'] && !$profile['is_consultor']) {
 
     echo $this->App->horizontalSelect('Agencia.pais_id', '<span>[*]</span> Pa&iacute;s:', $paises);
     echo $this->App->horizontalInput('Agencia.web', '<span>[*]</span> Web', array('maxlength' => 64, 'required' => true));
-	echo $this->App->horizontalInput('Agencia.url_video', 'URL Vídeo:', array('maxlength' => 96));
+	echo $this->App->horizontalInput('Agencia.url_video', 'URL Vídeo:', array('maxlength' => 96, 'placeholder' => 'URL de Youtube o Vimeo'));
 
     echo $this->App->horizontalInput('Agencia.telefono1_contacto', '<span>[*]</span> Teléfono principal:', array('maxlength' => 15, 'required' => true));
     echo $this->App->horizontalInput('Agencia.telefono2_contacto', 'Teléfono 2:', array('maxlength' => 15));
@@ -107,7 +107,7 @@ if ($profile['is_central'] && !$profile['is_consultor']) {
     echo $this->App->horizontalInput('Agencia.url_solar', 'URL Solar Profit:', array('maxlength' => 96));
 	echo $this->App->horizontalInput('Agencia.url_captacion', 'URL Login Software Captación / Valoración:',
 		array('maxlength' => 96, 'placeholder' => 'https://statefox.com/public/login'));
-	echo $this->App->horizontalInput('Agencia.url_etico', 'URL Canal Ético / Canal Denuncias:', array('maxlength' => 96));
+	echo $this->App->horizontalInput('Agencia.url_etico', 'URL Canal Ético / Canal Denuncias:', array('maxlength' => 255));
 	echo $this->App->horizontalInput('Agencia.email_trabaja', 'EMail "Trabaja en una oficina" - Recursos humanos:',
             ['type' => 'email', 'maxlength' => 50, 'placeholder' => $info['Agencia']['email_contacto']]);
 
@@ -207,6 +207,8 @@ if ($profile['is_central'] && !$profile['is_consultor']) {
     </div>
     <?php
     echo $this->App->horizontalInput('Agencia.codigo_idealista', 'C&oacute;digo Idealista:', ['maxlength' => 64]);
+	echo $this->App->horizontalSelect('Agencia.exp_fotocasa', 'Exportación a Fotocasa', $exp_fotocasa);
+	echo $this->App->horizontalSelect('Agencia.exp_facilitea', 'Exportación a Facilitea', $exp_facilitea);
     ?>
     <div class="row">
         <div class="col-xs-5 col-lg-4 col-sm-4"></div>

@@ -146,6 +146,14 @@ $moneda = '&euro;';
                         <?php
                         if ($info['Inmueble']['es_venta'] == 't') {
                         	$this->Model->printIfExists($info, 'precio_venta', array('label' => 'Precio de venta', 'format' => 'currency'));
+
+							if ($info['Inmueble']['es_nuda_propiedad'] == 't') {
+								echo '<p class="text-info">(nuda propiedad)</p>';
+							}
+							if ($info['Inmueble']['es_proindiviso'] == 't') {
+								echo '<p class="text-info">(proindiviso)</p>';
+							}
+
                         }
                         if ($info['Inmueble']['es_alquiler'] == 't' || $info['Inmueble']['es_opcion_compra'] == 't') {
                         	$this->Model->printIfExists($info, 'precio_alquiler', array('label' => 'Precio de alquiler', 'format' => 'currency'));

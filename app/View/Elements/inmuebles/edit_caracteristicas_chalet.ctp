@@ -22,6 +22,14 @@ echo $this->App->horizontalInput('Chalet.area_salon', 'Área salón (m&sup2;):',
 </div>
 <?php
 echo $this->App->horizontalInput('Chalet.area_terraza', 'Área terraza (m&sup2;):', array('min' => 0, 'max' => 9999, 'maxlength' => 3, 'labelClass' => 'areaTerraza'));
+?>
+	<div class="form-group">
+		<label class="control-label col-xs-5 col-lg-4 col-sm-4"></label>
+		<div class="controls col-xs-7 col-lg-8 col-sm-8" style="padding-left: 35px">
+			<?php echo $this->Form->checkbox('Chalet.con_balcon', array('value' => 't', 'label' => 'con balcón', 'labelClass' => 'obligat')); ?>
+		</div>
+	</div>
+<?php
 echo $this->App->horizontalInput('Chalet.area_parcela', 'Área parcela (m&sup2;):', array('min' => 0, 'max' => 9999999999, 'maxlength' => 10));
 echo $this->App->horizontalInput('Chalet.area_no_construida', 'Área no construída (m&sup2;):', array('min' => 0, 'max' => 9999999999, 'maxlength' => 10));
 echo $this->App->horizontalInput('Chalet.numero_habitaciones', 'Habitaciones:', array('min' => 0, 'max' => 99, 'maxlength' => 2, 'labelClass' => 'obligat'));

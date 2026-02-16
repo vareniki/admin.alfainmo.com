@@ -4,7 +4,15 @@ App::uses('SessionComponent', 'Controller');
 
 class PersonasInfoComponent extends SessionComponent {
 
-    /**
+	/**
+	 * @param $texto
+	 * @return array|string|string[]|null
+	 */
+	private static function filtrarCaracteresNoLatinos($texto) {
+		return preg_replace('/[^\p{Latin}\p{N}\p{P}\p{Z}]/u', '', $texto);
+	}
+
+	/**
      * @param $request
      * @param $modelo
      * @return array
@@ -17,6 +25,7 @@ class PersonasInfoComponent extends SessionComponent {
 
         if (!empty($request['q'])) {
             $qs = explode(' ', strtolower($request['q']));
+			$qs = self::filtrarCaracteresNoLatinos($qs);
             foreach ($qs as $q) {
                 $q = trim($q);
                 if (strlen($q) < 3) {

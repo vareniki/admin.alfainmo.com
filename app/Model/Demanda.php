@@ -9,7 +9,9 @@ class Demanda extends AppModel {
     public $hasOne = 'Demandante';
     public $belongsTo = [
         'TipoInmueble' => ['foreignKey' => 'tipo'],
-        'EstadoConservacion' => ['foreignKey' => 'estado_conservacion']
+        'EstadoConservacion' => ['foreignKey' => 'estado_conservacion'],
+		'TipoEquipamiento' => ['foreignKey' => 'tipo_equipamiento'],
+		'TipoCalefaccion' => ['foreignKey' => 'tipo_calefaccion']
     ];
 
 }

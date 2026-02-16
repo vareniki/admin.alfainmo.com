@@ -31,11 +31,6 @@ $sect->writeText('Referencia ' . $info['Inmueble']['referencia'], new PHPRtfLite
 $paragraph = new PHPRtfLite_ParFormat();
 $paragraph->setTextAlignment('center');
 
-$sect->writeText('<hr><br>Hoja informativa. No incluidos gastos de Escrituración, Registro e Impuestos.'
-                 . ' El comprador solo pagará honorarios si figura así expresamente en el apartado descripción. Los arrendadores tienen la obligación legal'
-                 . ' de efectuar el depósito de la fianza legal ante el organismo autonómico que corresponda.'
-                 . ' Para estas y otras informaciones ver aviso legal.', new PHPRtfLite_Font(7, 'Arial'), $paragraph);
-
 /**
  * TABLA DE IMÁGENES
  */
@@ -145,5 +140,11 @@ if (file_exists($certificado)) {
 $url = $urlWeb = 'https://' . $agencia['Agencia']['web'] . '/referencia/?id=' . $info['Inmueble']['id'] . '&amp;ref=' . $info['Inmueble']['numero_agencia'] . 'I' . $info['Inmueble']['codigo'];
 $img = $sect->addImage($this->Inmuebles->getQRImageFile($url));
 $img->setWidth(2);
+
+$sect->writeText('<hr><br>Hoja informativa. No incluidos gastos de Escrituración, Registro e Impuestos.'
+	. ' El comprador solo pagará honorarios si figura así expresamente en el apartado descripción. Los arrendadores tienen la obligación legal'
+	. ' de efectuar el depósito de la fianza legal ante el organismo autonómico que corresponda.'
+	. ' Para estas y otras informaciones ver aviso legal.', new PHPRtfLite_Font(7, 'Arial'), $paragraph);
+
 
 $rtf->sendRtf($rtf_file);

@@ -16,7 +16,7 @@ class AgendaController extends AppController {
     public $uses = array('Inmueble', 'Evento', 'Pais', 'Contacto', 'HorarioContacto',
         'TipoImagen', 'TipoEvento', 'MedioPublicidad', 'Demandante', 'Propietario', 'User');
     public $paginate = array(
-        'recursive' => 2,
+        'recursive' => 1,
         'order' => 'fecha DESC',
         'fields' => array('Evento.*',
             'Agencia.id',
@@ -37,8 +37,7 @@ class AgendaController extends AppController {
             'Inmueble.id',
             'Inmueble.numero_agencia',
             'Inmueble.codigo',
-            'TipoEvento.*'),
-        'order' => array('Evento.id' => 'desc')
+            'TipoEvento.*')
     );
     private static $estados = array(
         '0' => 'por realizar',

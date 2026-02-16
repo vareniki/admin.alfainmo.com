@@ -112,6 +112,7 @@ class AgenciasController extends AppController
 	/**
 	 *
 	 */
+
 	public function add()	{
 
 		if ($this->request->is('post')) {
@@ -200,6 +201,16 @@ class AgenciasController extends AppController
 		$this->set('poblaciones_ids', array('' => '(seleccionar población)') + $this->getPoblaciones((int)substr($info['Agencia']['codigo_postal'], 0, 2)));
 		$this->set('portales', $this->getPortales());
 		$this->set('idealistaExtra', $this->getIdealistaExtra());
+
+		$this->set('exp_fotocasa', [
+			'0' => 'No exportar',
+			'1' => 'Exportar seleccionados',
+			'2' => 'Exportar todos']);
+
+		$this->set('exp_facilitea', [
+			'0' => 'No exportar',
+			'1' => 'Exportar seleccionados',
+			'2' => 'Exportar todos']);
 
 		$this->request->data = $info;
 

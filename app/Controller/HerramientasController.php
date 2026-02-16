@@ -14,9 +14,10 @@ class HerramientasController extends AppController {
         'Number',
         'App',
         'Inmuebles'];
+
     public $components = ['Herramientas'];
     public $uses = ['Inmueble', 'Demandante', 'TipoPiso', 'TipoChalet', 'TipoOficina', 'TipoGaraje',
-        'TipoTerreno', 'TipoContrato', 'Evento', 'TipoEvento', 'EstadoInmueble', 'Propietario', 'Agencia'];
+        'TipoTerreno', 'TipoContrato', 'Evento', 'TipoEvento', 'EstadoInmueble', 'Propietario', 'Agencia', 'VImgInmuebleDestacado', 'InmuebleDestacado'];
     private static $estados_conservacion = ['01' => 'a reformar', '02' => 'buen estado', '03' => 'promoción obra nueva'];
     private static $interior_exterior = ['01' => 'exterior', '02' => 'interior', '03' => 'mixto'];
 
@@ -460,34 +461,7 @@ class HerramientasController extends AppController {
     /**
      *
      */
-    public function cre_captacion() {
-        $this->set('title', 'CRE de Captaci&oacute;n');
-
-        $agencia = $this->viewVars['agencia']['Agencia'];
-        $sql = $this->Herramientas->getCreCaptacionSQL($agencia);
-        $this->set('captacion', $this->Inmueble->query($sql));
-
-        $this->view = 'cre';
-    }
-
-    /**
-     *
-     */
-    public function cre_venta() {
-        $this->set('title', 'CRE de Venta');
-
-        //$agencia = $this->viewVars['agencia']['Agencia'];
-        //$sql = $this->Herramientas->getCreVentaSQL($agencia);
-        $this->set('venta', array());
-
-        $this->view = 'cre';
-    }
-
-    /**
-     *
-     */
     public function index() {
-
     }
 
     /**
@@ -525,13 +499,42 @@ class HerramientasController extends AppController {
             'recursive' => 1]);
         $this->request->data = $info;
 
+		$this->set('exp_fotocasa', [
+			'0' => 'No exportar',
+			'1' => 'Exportar seleccionados',
+			'2' => 'Exportar todos']);
+
+		$this->set('exp_facilitea', [
+			'0' => 'No exportar',
+			'1' => 'Exportar seleccionados',
+			'2' => 'Exportar todos']);
+
         $this->set('info', $info);
+
+		$inmueblesDestacados = $this->VImgInmuebleDestacado->find('all',
+			['conditions' => ['VImgInmuebleDestacado.agencia_id' => $agencia['Agencia']['id']], 'order' => 'VImgInmuebleDestacado.orden ASC']);
+
+		$imgs = [];
+		foreach ($inmueblesDestacados as $destacado) {
+			$destacado = $destacado['VImgInmuebleDestacado'];
+			$image_file = str_replace('/', '|', $destacado['path']) . '|' . $destacado['fichero'];
+			$imgs[] = [
+				'inmueble_id' =>  $destacado['inmueble_id'],
+				'agencia_id' =>  $destacado['agencia_id'],
+				'orden' => $destacado['orden'],
+				'referencia' => $destacado['referencia'],
+				'url' => "/noauth/image/m/$image_file",
+			];
+		}
+		$this->set('destacados', $imgs);
     }
 
     /**
      *
      */
     public function lst_inmuebles() {
+
+		$param = (isset($this->request->params['pass'][0])) ? $this->request->params['pass'][0] : '';
 
         $agencia = $this->viewVars['agencia']['Agencia'];
 
@@ -552,6 +555,7 @@ class HerramientasController extends AppController {
             'Inmueble.codigo_postal',
             'Inmueble.poblacion',
             'Inmueble.provincia',
+			'Inmueble.created',
             'Inmueble.fecha_baja',
             'Inmueble.fecha_captacion',
             'Inmueble.agencia_id',
@@ -561,6 +565,7 @@ class HerramientasController extends AppController {
             'Inmueble.llaves',
             'Inmueble.estado_inmueble_id',
             'Inmueble.tipo_contrato_id',
+			'Inmueble.motivo_baja_id',
             'Piso.area_total_construida',
             'Piso.numero_habitaciones',
             'Piso.numero_banos',
@@ -622,10 +627,19 @@ class HerramientasController extends AppController {
             'Agente.nombre_contacto'
         ];
 
-        $conditions = [
-            'Inmueble.agencia_id' => $agencia['id'],
-            'Inmueble.fecha_baja' => null
-        ];
+		$conditions = [
+			'Inmueble.agencia_id' => $agencia['id']
+		];
+
+		if ($param == 'bajas') {
+			$conditions[] = 'Inmueble.fecha_baja IS NOT NULL';
+		} else {
+			$conditions[] = 'Inmueble.fecha_baja IS NULL';
+		}
+
+		if ($param == 'captados') {
+			$conditions[] = 'Inmueble.fecha_captacion IS NOT NULL';
+		}
 
         if ($this->isAgente() && !$this->isCoordinador()) {
             $agente = $this->viewVars['agente']['Agente'];
@@ -671,7 +685,36 @@ class HerramientasController extends AppController {
             $getInmuebleInfo = 'getInmueble_' . strtolower($subtipoClass);
             $info = $this->{$getInmuebleInfo}($inm);
 
-            $info = array(
+			switch ($inm['Inmueble']['motivo_baja_id']) {
+				case 'BT':
+					$motivoBaja = 'Baja temporal';
+					break;
+				case 'FE':
+					$motivoBaja = 'Fin de encargo';
+					break;
+				case 'OB':
+					$motivoBaja = 'Obsolescencia / Error';
+					break;
+				case 'RA':
+					$motivoBaja = 'Retirado Alfa';
+					break;
+				case 'RP':
+					$motivoBaja = 'Retirado Propietario';
+					break;
+				case 'VA':
+					$motivoBaja = 'V/A Alfa Inmobiliaria';
+					break;
+				case 'VC':
+					$motivoBaja = 'V/A Competencia';
+					break;
+				case 'VP':
+					$motivoBaja = 'V/A Propietario';
+					break;
+				default:
+					$motivoBaja = '';
+			}
+
+            $info = [
                 $inm['Inmueble']['numero_agencia'] . '/' . $inm['Inmueble']['codigo'],
                 $inm['TipoInmueble']['description'],
                 $this->getInmSubtipoInmueble($inm),
@@ -679,6 +722,9 @@ class HerramientasController extends AppController {
                 $precio_alq,
                 $direccion,
                 $inm['Inmueble']['zona'],
+				$inm['EstadoInmueble']['description'],
+				$inm['Inmueble']['created'],
+				$inm['Inmueble']['fecha_captacion'],
                 $info['metros'],
                 $info['habitaciones'],
                 $info['bannos'],
@@ -691,15 +737,14 @@ class HerramientasController extends AppController {
                 $inm['Propietario']['nombre_contacto'],
                 $inm['Propietario']['telefono1_contacto'],
                 (isset($inm['Agente']['nombre_contacto'])) ? $inm['Agente']['nombre_contacto'] : '',
-                $inm['EstadoInmueble']['description'],
-                $inm['Inmueble']['fecha_captacion'],
-                $inm['Inmueble']['fecha_baja'],
                 (isset($inm['TipoContrato']['description'])) ? $inm['TipoContrato']['description'] : '',
                 $inm['Inmueble']['honor_agencia'],
                 $inm['Inmueble']['numero_agencia'],
                 $inm['Inmueble']['llaves'],
-                $portales
-            );
+                $portales,
+				$inm['Inmueble']['fecha_baja'],
+				$motivoBaja
+            ];
 
             foreach ($info as $key => $value) {
                 $info[$key] = $value;
@@ -708,11 +753,20 @@ class HerramientasController extends AppController {
             $data[] = $info;
         }
 
+		if ($param == 'bajas') {
+			$lblBajas = 'F. Baja';
+			$lblMotivo = 'Motivo de Baja';
+		} else {
+			$lblBajas = '';
+			$lblMotivo = '';
+		}
+
         $_serialize = 'data';
-        $_header = array('Referencia', 'Tipo', 'Subtipo', 'Precio venta', 'Precio alquiler', 'Dirección', 'Zona', 'M Construidos',
+        $_header = ['Referencia', 'Tipo', 'Subtipo', 'Precio venta', 'Precio alquiler', 'Dirección', 'Zona', 'Estado',
+			'F. Alta', 'F. Captación', 'M Construidos',
             'Habitaciones', 'Baños', 'Parking', 'Año de construcción', 'Estado de conservación', 'Interior/exterior',
-            'Ascensor', 'Certificado energetico', 'Propietario', 'móvil', 'Agente', 'Estado', 'Fecha de captacion',
-            'Fecha de baja', 'Tipo de encargo', 'Honorarios', 'Oficina', 'Llaves', 'Portales');
+            'Ascensor', 'Certificado energetico', 'Propietario', 'móvil', 'Agente', 'Tipo de encargo', 'Honorarios',
+			'Oficina', 'Llaves', 'Portales', $lblBajas, $lblMotivo];
 
         $this->viewClass = 'CsvView.Csv';
         $this->response->download('listado de inmuebles.csv');
@@ -723,10 +777,38 @@ class HerramientasController extends AppController {
      *
      */
     public function lst_demandantes() {
+
+		$param = (isset($this->request->params['pass'][0])) ? $this->request->params['pass'][0] : '';
+
         $agencia = $this->viewVars['agencia']['Agencia'];
         $conditions = [
             'Demandante.agencia_id' => $agencia['id']
         ];
+
+		switch ($param) {
+			case 'bajas':
+				$conditions[] = 'Demandante.fecha_baja IS NOT NULL';
+				break;
+			case 'noactivos':
+				$conditions[] = 'Demandante.fecha_baja IS NULL';
+
+				$conditions[] = '(Demanda.data_polygons IS NULL OR TRIM(Demanda.data_polygons) = \'\''
+					. ' OR Demanda.tipo IS NULL OR TRIM(Demanda.tipo) = \'\''
+					. ' OR Demanda.operacion IS NULL OR TRIM(Demanda.operacion) = \'\''
+					. ' OR (Demanda.habitaciones IS NULL AND Demanda.tipo NOT IN (\'05\', \'06\'))'
+					. ' OR (Demanda.banos IS NULL AND Demanda.tipo NOT IN (\'05\', \'06\'))'
+					. ' OR Demanda.precio IS NULL)';
+				break;
+			case 'activos':
+				$conditions[] = 'Demandante.fecha_baja IS NULL';
+				$conditions[] = 'Demanda.data_polygons IS NOT NULL AND TRIM(Demanda.data_polygons) <> \'\'';
+				$conditions[] = 'Demanda.tipo IS NOT NULL AND TRIM(Demanda.tipo) <> \'\'';
+				$conditions[] = 'Demanda.operacion IS NOT NULL AND TRIM(Demanda.operacion) <> \'\'';
+				$conditions[] = '(Demanda.habitaciones IS NOT NULL OR Demanda.tipo IN (\'05\', \'06\'))';
+				$conditions[] = '(Demanda.banos IS NOT NULL OR Demanda.tipo IN (\'05\', \'06\'))';
+				$conditions[] = 'Demanda.precio IS NOT NULL';
+				break;
+		}
 
         if ($this->isAgente() && !$this->isCoordinador()) {
             $agente = $this->viewVars['agente']['Agente'];
@@ -734,40 +816,69 @@ class HerramientasController extends AppController {
         }
 
         $demandantes = $this->Demandante->find('all', [
-            'conditions' => $conditions,
-            'recursive' => 2
-        ]);
+            'conditions' => $conditions, 'recursive' => 2 ]);
 
         $data = [];
 
         foreach ($demandantes as $dem) {
-            $info = array(
+
+            $info = [
                 $dem['Demandante']['referencia'],
                 $dem['Demandante']['nombre_contacto'],
                 $dem['Demandante']['telefono1_contacto'] . ((!empty($dem['Demandante']['telefono2_contacto'])) ? ' / ' . $dem['Demandante']['telefono2_contacto'] : ''),
+				$dem['Demandante']['whatsapp1'] . ((!empty($dem['Demandante']['whatsapp2'])) ? ' / ' . $dem['Demandante']['whatsapp2'] : ''),
                 $dem['Demandante']['email_contacto'],
+				$dem['Demanda']['zona'],
                 ($dem['Agente']['nombre_contacto'] != null) ? $dem['Agente']['nombre_contacto'] : '',
                 (!empty($dem['Demanda']['TipoInmueble'])) ? $dem['Demanda']['TipoInmueble']['description'] : '',
                 (!empty($dem['Demanda']['subtipo'])) ? $this->getDemSubtipoInmueble($dem['Demanda']['tipo'], $dem['Demanda']['subtipo']) : '',
+
+				(!empty($dem['ClasificacionDemandante']['description'])) ? $dem['ClasificacionDemandante']['description'] : '',
+
                 (!empty($dem['Demanda']['operacion'])) ? $dem['Demanda']['operacion'] : '',
-                (!empty($dem['Demanda']['precio'])) ? $dem['Demanda']['precio'] : '',
+                (!empty($dem['Demanda']['precio_min'])) ? $dem['Demanda']['precio_min'] : '',
+				(!empty($dem['Demanda']['precio_max'])) ? $dem['Demanda']['precio_max'] : '',
                 (!empty($dem['Demanda']['habitaciones'])) ? $dem['Demanda']['habitaciones'] : '',
                 (!empty($dem['Demanda']['banos'])) ? $dem['Demanda']['banos'] : '',
+
+				(isset($dem['Demanda']['EstadoConservacion']['description'])) ? $dem['Demanda']['EstadoConservacion']['description'] : '',
+				(isset($dem['Demanda']['TipoEquipamiento']['description'])) ? $dem['Demanda']['TipoEquipamiento']['description'] : '',
+				(isset($dem['Demanda']['TipoCalefaccion']['description'])) ? $dem['Demanda']['TipoCalefaccion']['description'] : '',
+
                 ($dem['Demanda']['con_garaje'] == 't') ? 'S' : '',
                 ($dem['Demanda']['con_ascensor'] == 't') ? 'S' : '',
-                $dem['Demanda']['zona']
-            );
+				($dem['Demanda']['con_piscina'] == 't') ? 'S' : '',
+				($dem['Demanda']['no_bajo'] == 't') ? 'S' : '',
+				($dem['Demanda']['no_ultimo'] == 't') ? 'S' : '',
+				($dem['Demanda']['con_trastero'] == 't') ? 'S' : '',
+				($dem['Demanda']['con_terraza'] == 't') ? 'S' : '',
+				($dem['Demanda']['mascotas'] == 't') ? 'S' : '',
+				$dem['Demandante']['dni'],
+				$dem['Demandante']['created'],
+				$dem['Demandante']['fecha_baja'],
+				(!empty($dem['MotivoBaja']['description'])) ? $dem['MotivoBaja']['description'] : ''
+            ];
 
             foreach ($info as $key => $value) {
-                $info[$key] = $value; //utf8_decode($value);
+                $info[$key] = $value;
             }
 
             $data[] = $info;
         }
 
         $_serialize = 'data';
-        $_header = ['Referencia', 'Demandante', 'Móvil', 'Email', 'Agente', 'Tipo', 'Subtipo',
-            'Operación', 'Precio mínimo', 'Habitaciones min', 'Baños Min', 'Parking', 'Ascensor', 'Zona'];
+
+		if ($param == 'activos' || $param == 'noactivos') {
+			$_header = ['Referencia', 'Demandante', 'Móvil', 'WhatsApp', 'Email', 'Zona', 'Agente', 'Tipo', 'Subtipo',
+				'Clasificación', 'Operación', 'Precio mínimo', 'Precio máximo', 'Habitaciones min', 'Baños Min',
+				'Conservación', 'Equipamiento', 'Calefacción', 'Parking', 'Ascensor', 'Piscina', 'No bajo',
+				'No último', 'Trastero', 'Terraza', 'Mascotas', 'DNI', 'F. Alta', '', ''];
+		} else {
+			$_header = ['Referencia', 'Demandante', 'Móvil', 'WhatsApp', 'Email', 'Zona', 'Agente', 'Tipo', 'Subtipo',
+				'Clasificación', 'Operación', 'Precio mínimo', 'Precio máximo', 'Habitaciones min', 'Baños Min',
+				'Conservación', 'Equipamiento', 'Calefacción', 'Parking', 'Ascensor', 'Piscina', 'No bajo',
+				'No último', 'Trastero', 'Terraza', 'Mascotas', 'DNI', 'F. Alta', 'F. Baja', 'Motivo'];
+		}
 
         $this->viewClass = 'CsvView.Csv';
         $this->response->download('listado de demandantes.csv');
@@ -802,9 +913,11 @@ class HerramientasController extends AppController {
             $info = [
                 $prop['Inmueble']['referencia'],
                 $prop['Propietario']['nombre_contacto'],
+				$prop['Propietario']['created'],
                 $prop['Propietario']['email_contacto'],
                 $prop['Propietario']['telefono1_contacto'] . ((!empty($prop['Propietario']['telefono2_contacto'])) ? ' / ' . $prop['Propietario']['telefono2_contacto'] : ''),
-                $prop['Propietario']['provincia'],
+				$prop['Propietario']['whatsapp1'],
+				$prop['Propietario']['provincia'],
                 $prop['Propietario']['poblacion'],
                 $prop['Propietario']['codigo_postal'],
                 $prop['Propietario']['direccion']
@@ -818,7 +931,7 @@ class HerramientasController extends AppController {
         }
 
         $_serialize = 'data';
-        $_header = ['Referencia', 'Propietario', 'Email', 'Teléfonos', 'Provincia', 'Población', 'C. Postal', 'Dirección'];
+        $_header = ['Referencia', 'Propietario', 'F. Alta', 'Email', 'Teléfonos', 'Whatsapp', 'Provincia', 'Población', 'C. Postal', 'Dirección'];
 
         $this->viewClass = 'CsvView.Csv';
         $this->response->download('listado de propietarios.csv');
@@ -868,4 +981,23 @@ class HerramientasController extends AppController {
         $this->response->download('Demandas.csv');
         $this->set(compact('data', '_serialize', '_header'));
     }
+
+	public function sortDestacados($ids) {
+		$this->layout = null;
+		$this->autoRender = false;
+		if ($this->request->is('ajax')) {
+
+			$agencia = $this->viewVars['agencia']['Agencia'];
+			$agenciaId = $agencia['id'];
+
+			$i = 1;
+			foreach (explode(',', $ids) as $id) {
+				$this->InmuebleDestacado->query("UPDATE inmuebles_destacados SET orden=$i WHERE inmueble_id=$id AND agencia_id=$agenciaId");
+				$i++;
+			}
+			$this->InmuebleDestacado->query('COMMIT');
+		}
+	}
+
+
 }

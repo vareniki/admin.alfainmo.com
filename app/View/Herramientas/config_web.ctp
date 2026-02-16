@@ -13,6 +13,11 @@ echo $this->Form->hidden('Agencia.imagen2', [ 'id' => 'imagen2_fld']);
 echo $this->Form->hidden('Agencia.imagen3', [ 'id' => 'imagen3_fld']);
 echo $this->Form->hidden('Agencia.imagen4', [ 'id' => 'imagen4_fld']);
 echo $this->Form->hidden('Agencia.imagen_oficina', [ 'id' => 'imagen_oficina_fld']);
+
+$this->start('header');
+
+echo $this->Html->css(['//ajax.aspnetcdn.com/ajax/jquery.ui/1.12.1/themes/base/jquery-ui.min.css'], null, ['inline' => false]);
+echo $this->Html->script(['//ajax.aspnetcdn.com/ajax/jquery.ui/1.12.1/jquery-ui.min.js']);
 ?>
 <style>
 	.my-box {
@@ -23,6 +28,34 @@ echo $this->Form->hidden('Agencia.imagen_oficina', [ 'id' => 'imagen_oficina_fld
 	}
 </style>
 <script type="text/javascript">
+
+	function getGalleryOrderedIds() {
+		var j = 0;
+		var ids = new Array();
+		var elements = $('ul.image-gallery li.panel');
+		for (var i = 0; i < elements.length; i++) {
+			var itemprop = elements[i].getAttribute("itemprop");
+			if (itemprop != null) {
+				ids[j++] = itemprop;
+			}
+		}
+		return ids.toString();
+	}
+
+	function initGallerySort(ajaxUrl) {
+
+		$("ul.image-gallery").sortable({
+			revert: true,
+			update: function () {
+				$.ajax({
+					type: "GET",
+					url: ajaxUrl + getGalleryOrderedIds()
+				});
+
+			}
+		});
+	}
+
 	$(document).ready(function() {
 		const imagen1 = document.getElementById('imagen1');
 		const imagen1_fld = document.getElementById('imagen1_fld');
@@ -48,6 +81,9 @@ echo $this->Form->hidden('Agencia.imagen_oficina', [ 'id' => 'imagen_oficina_fld
 		const imagen_oficina_fld = document.getElementById('imagen_oficina_fld');
 		imagen_oficina.src = imagen_oficina_fld.value;
 		imagen_oficina.style.display = 'block';
+
+		initGallerySort('<?php echo $this->Html->assetUrl('/herramientas/sortDestacados/') ?>');
+
 	});
 
 	function eliminarImagenOficina() {
@@ -73,6 +109,11 @@ echo $this->Form->hidden('Agencia.imagen_oficina', [ 'id' => 'imagen_oficina_fld
                 + " activa esta opción.");
     }
 
+	function info_expFotocasa() {
+		alert("Antes de activar el volcado, tendrás que solicitar a tu gestor comercial de Fotocasa, esta posibilidad, para que lo habiliten internamente."
+		+ "\n\nDespués podrás optar por exportar todo, o solamente lo que hayas seleccionado. En la ficha del inmueble quedaría habilitada la opción de publicidad Fotocasa.");
+	}
+
     function info_textoHonorarios() {
         alert("Este espacio se puede utilizar para poner mensajes en tu web,"
                 + " como NO COBRAMOS HONORARIOS AL COMPRADOR o HONORARIOS AGENCIA INCLUIDOS EN EL PRECIO.");
@@ -86,6 +127,9 @@ echo $this->Form->hidden('Agencia.imagen_oficina', [ 'id' => 'imagen_oficina_fld
         text-align: left;
     }
 </style>
+<?php
+$this->end();
+?>
 <div style="text-align: center; margin-bottom: 20px">
     <h2>Configuración Web Alfa - Personalización de Enlaces</h2>
 </div>
@@ -98,9 +142,10 @@ echo $this->Form->hidden('Agencia.imagen_oficina', [ 'id' => 'imagen_oficina_fld
 
 <div class="tabbable ficha">
     <ul class="nav nav-tabs">
-        <li class="active"><a href="#tab1" data-toggle="tab">Exportaci&oacute;n a mi Web / Idealista</a></li>
+        <li class="active"><a href="#tab1" data-toggle="tab">Exportaci&oacute;n a mi Web / Portales</a></li>
         <li><a href="#tab2" data-toggle="tab">LINKs externos</a></li>
 		<li><a href="#tab3" data-toggle="tab">Colaboradores</a></li>
+		<li><a href="#tab4" data-toggle="tab">Ordenar destacados</a></li>
     </ul>
     <div class="tab-content">
         <div id="tab1" class="tab-pane active" style="padding-top: 20px">
@@ -124,6 +169,9 @@ echo $this->Form->hidden('Agencia.imagen_oficina', [ 'id' => 'imagen_oficina_fld
             echo '<hr>';
             $txt = ' (para publicidad externa)';
             echo $this->App->horizontalInput('Agencia.codigo_idealista', "C&oacute;digo Idealista: <span style='color:#BBB'>$txt</span>", ['maxlength' => 64]);
+
+			echo $this->App->horizontalSelect('Agencia.exp_fotocasa', 'Volcado de exportación a Fotocasa: <a href="javascript:info_expFotocasa()">M&aacute;s&nbsp;info...</a>', $exp_fotocasa);
+			echo $this->App->horizontalSelect('Agencia.exp_facilitea', 'Volcado de exportación a Facilitea:', $exp_facilitea);
             ?>
 			<hr style="margin: 5px 0">
 			<div class="form-group">
@@ -137,7 +185,7 @@ echo $this->Form->hidden('Agencia.imagen_oficina', [ 'id' => 'imagen_oficina_fld
 				</div>
 				<div class="controls col-md-6">
 					<?php
-					echo $this->Form->input('Agencia.url_video', ['type' => 'text', 'label' => 'Link video de presentación de la oficina', 'class' => 'form-control']);
+					echo $this->Form->input('Agencia.url_video', ['type' => 'text', 'label' => 'Link video de presentación de la oficina', 'class' => 'form-control', 'placeholder' => 'URL de Youtube o Vimeo']);
 					?>
 				</div>
 			</div>
@@ -158,7 +206,7 @@ echo $this->Form->hidden('Agencia.imagen_oficina', [ 'id' => 'imagen_oficina_fld
 			echo $this->App->horizontalInput('Agencia.url_estudio', 'URL Estudio de Mercado:', array('maxlength' => 96, 'placeholder' => 'Link facilitado por el proveedor'));
             echo $this->App->horizontalInput('Agencia.url_solar', 'URL Solar Profit:', array('maxlength' => 96, 'placeholder' => 'Link facilitado por el proveedor'));
 			echo $this->App->horizontalInput('Agencia.url_captacion', 'URL Login Software Captación / Valoración:', array('maxlength' => 96, 'placeholder' => 'https://statefox.com/public/login'));
-			echo $this->App->horizontalInput('Agencia.url_etico', 'URL Canal Ético / Canal Denuncias:', array('maxlength' => 96));
+			echo $this->App->horizontalInput('Agencia.url_etico', 'URL Canal Ético / Canal Denuncias:', array('maxlength' => 255));
             echo $this->App->horizontalInput('Agencia.email_trabaja', 'EMail "Trabaja en una oficina" - Recursos humanos:',
                     [ 'type' => 'email', 'maxlength' => 50, 'placeholder' => $info['Agencia']['email_contacto'] ]);
             ?>
@@ -213,6 +261,35 @@ echo $this->Form->hidden('Agencia.imagen_oficina', [ 'id' => 'imagen_oficina_fld
 						<p style="margin-top: 10px"><a href="javascript:eliminarInfoFoto(4)">Eliminar...</a></p>
 					</div>
 				</div>
+			</div>
+		</div>
+
+		<div id="tab4" class="tab-pane" style="padding-top: 20px">
+			<p style="color:#888"><b>Organizar Destacados</b>: Ordénalos para modificar el orden</p>
+
+			<div class="image-gallery-panel">
+				<ul class='image-gallery tam-p'>
+					<?php
+					foreach ($destacados as $image):
+						?>
+						<li class="panel panel-default" itemprop="<?php echo $image['inmueble_id'] ?>">
+							<div class="panel-heading" style="text-align: center">
+								REF. <?php echo $image['referencia']; ?>
+							</div>
+							<div class="panel-body">
+								<?php echo $this->Html->image($image['url']); ?>
+							</div>
+							<div class="panel-footer">
+								<p style="text-align: center">
+								<?php
+								$link = '/inmuebles/view/' . $image['inmueble_id'];
+								echo $this->Html->link("Ver Propiedad", $link, ['target' => '_blank',  'escape' => false]);
+								?>
+								</p>
+							</div>
+						</li>
+					<?php endforeach; ?>
+				</ul>
 			</div>
 		</div>
     </div>
@@ -285,5 +362,4 @@ echo $this->Form->end();
 			});
 		}
 	});
-
 </script>

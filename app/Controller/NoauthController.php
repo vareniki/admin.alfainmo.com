@@ -201,7 +201,7 @@ class NoauthController extends Controller {
                 }
 
                 return $result;
-                
+
             } else {
 
                 header('Content-Type: image/png');
@@ -258,6 +258,16 @@ class NoauthController extends Controller {
         ]);
         $this->downloadDocument($doc);
     }
+
+	public function documentPropietario($id, $propietarioId) {
+		$doc = $this->Documento->find('first', [
+			'conditions' => [
+				'Documento.id' => $id,
+				'Documento.propietario_id' => $propietarioId
+			]
+		]);
+		$this->downloadDocument($doc);
+	}
 
     /**
      * @param $id

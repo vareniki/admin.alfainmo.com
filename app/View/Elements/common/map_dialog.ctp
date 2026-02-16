@@ -1,6 +1,6 @@
 <?php $this->start('header');
 
-echo $this->Html->script(['//maps.google.com/maps/api/js?sensor=false&key=AIzaSyAr6xxQvPWvBslfoELkCuWznJ9Kw4j9-9c']);
+echo $this->Html->script(['//maps.google.com/maps/api/js?sensor=false&key=AIzaSyAzdFRkmvurehNfDIn70QBYvgDeyb-YzzY']);
 
 if (!empty($this->request->data['pais_id'])) {
 	$pais_id = $this->request->data['pais_id'];

@@ -14,6 +14,12 @@
         });
 
     });
+
+	function info_idealistaOnline() {
+		alert ("Idealista habilita una microsite, denominada “oficina online”, donde se puede ver todos los inmuebles que comercialice tu inmobiliaria,"
+		+ "estén o no publicados. De esta forma, podrás tener una cartera de 15 inmuebles, y publicar sólo 9, pero los otros 6 podrán aparecer"
+		+ "en este apartado online.\n\nPara ello, deberás de marcar la opción \"Idealista *** on line ***\".");
+	}
 </script>
 <?php
 if ($profile['is_agencia'] || $profile['is_coordinador']) {
@@ -310,6 +316,10 @@ echo $this->App->horizontalInput('Inmueble.llaves', 'Observaciones llaves:', arr
     </div>
     <?php
     $adicional = '<br><small><strong>Puede seleccionar hasta:<br>25 en Pisos.com.<br>1 Pisos.com exclusivo.<br>1 Pisos.com destacado.</strong></small>';
+	if (!isset($noMsgIdealista)) {
+		$adicional .= '<br><small><strong>Idealista Online:</strong> <a href="javascript:info_idealistaOnline()">M&aacute;s&nbsp;info...</a></small>';
+	}
+
     echo $this->App->horizontalSelect('Inmueble.Portal', "Portales inmobiliarios:$adicional", $portales, array('multiple' => 'multiple', 'size' => 11));
     echo $this->App->horizontalSelect('Inmueble.NoPortal', '', $noPortales, array('multiple' => 'multiple'));
 } else {
@@ -319,7 +329,7 @@ echo $this->App->horizontalInput('Inmueble.llaves', 'Observaciones llaves:', arr
         <div class="controls col-xs-7 col-lg-8 col-sm-8">
 
             <div class="alert alert-warning" style="margin-top:5px">
-                Grabar para verificar que se han cumplimentado los datos registrales y habilitar las opciones de publicación.
+                Grabar para verificar que se han cumplimentado los datos registrales / CRU y habilitar las opciones de publicación.
             </div>
         </div>
     </div>

@@ -66,15 +66,6 @@ $this->start('header'); ?>
             $("#dataPolygons").val("");
             $("#busqueda-mapBtn_clear").addClass("disabled");
 
-            if (drawingManager !== null && drawingManager.getPrimitives()) {
-                drawingManager.clear();
-            } else {
-                maps_initializeDialog((function () {
-                    drawingManager.clear();
-                })
-                        );
-            }
-
             return false;
         });
 
@@ -202,14 +193,14 @@ echo $this->Form->hidden('sortBy', array('name' => 'sortBy'));
     <thead>
     <?php echo $this->Html->tableHeaders(array(
       '<a href="#referencia">Ref.</a>',
-      '<a href="#nombre_contacto">Nombre</a>',
+      '<a href="#nombre_contacto">Nombre / RGPD</a>',
       '<a href="#email_contacto">Email</a>',
       'Precio&nbsp;max.',
       '<a href="#telefono1_contacto">Teléfonos</a>',
       '<a href="#whatsapp1">Whatsapp</a>',
       '<a href="#provincia">Provincia</a>',
       '<a href="#poblacion">Poblaci&oacute;n</a>',
-      '<a href="#clasificacion_demandante_id">Clasificación</a>',
+      '<a href="#clasificacion_demandante_id">Clasific.</a>',
 	    'Inmueble',
 	    'V/A',
 	  'Activa',
@@ -267,7 +258,7 @@ echo $this->Form->hidden('sortBy', array('name' => 'sortBy'));
           break;
       }
 
-    // Comprobart si la demanda es activa
+    // Comprobar si la demanda es activa
           $activa = '';
           if ( $item['Demanda']['data_polygons'] <> ''
                    && $item['Demanda']['tipo'] <> ''
@@ -279,9 +270,15 @@ echo $this->Form->hidden('sortBy', array('name' => 'sortBy'));
                   $activa = '<i class="glyphicon glyphicon-ok" style="color:green"></i>';
           }
 
+		if ($item['Demandante']['proteccion_datos'] == 't') {
+			$rgpd = '<i class="glyphicon glyphicon-ok" style="color:green"></i>';
+		} else {
+			$rgpd = '<i class="glyphicon glyphicon-remove" style="color:red"></i>';
+		}
+
 	echo $this->Html->tableCells(array(
         $this->Html->link($item['Demandante']['referencia'], $link, array('escape' => false)),
-        $this->Html->link($item['Demandante']['nombre_contacto'], $link, array('escape' => false)),
+		$this->Html->link($item['Demandante']['nombre_contacto'], $link, array('escape' => false)) . '<br>' . $rgpd,
             $this->Html->link($item['Demandante']['email_contacto'], $link, array('escape' => false)),
 		(!empty($item['Demanda']['precio']) ? number_format($item['Demanda']['precio'], 0, ',', ' ') . ' &euro;' : ''),
         $this->Html->link($item['Demandante']['telefono1_contacto'], $link, array('escape' => false)),

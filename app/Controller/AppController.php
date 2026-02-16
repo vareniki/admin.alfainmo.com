@@ -231,10 +231,10 @@ class AppController extends Controller {
 
 		// Configuración del servidor SMTP
 		$mail->isSMTP();
-		$mail->Host = 'smtp.stackmail.com'; // Reemplaza con tu servidor SMTP
+		$mail->Host = 'smtp.gmail.com'; // Reemplaza con tu servidor SMTP
 		$mail->SMTPAuth = true;
-		$mail->Username = 'web@franquicia-alfa.com'; // Reemplaza con tu dirección de correo
-		$mail->Password = 'Fermin_4915'; // Reemplaza con tu contraseña
+		$mail->Username = 'alfainmo.david@gmail.com'; // Reemplaza con tu dirección de correo
+		$mail->Password = 'nbdxpxldrvkivipn'; // Reemplaza con tu contraseña
 		$mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS; // Habilita TLS
 		$mail->Port = 587; // Puerto SMTP (generalmente 587 para TLS)
 

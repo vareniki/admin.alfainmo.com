@@ -23,6 +23,7 @@
   <?php
   $this->Model->printIfExists($info, 'gastos_comunidad', [ 'label' => 'Gastos de comunidad', 'model' => 'Garaje', 'format' => 'currency', 'places' => 2 ] );
   $this->Model->printIfExists($info, 'ibi', array('label' => 'IBI', 'format' => 'currency'));
+  $this->Model->printIfExists($info, 'basuras', array('label' => 'Tasa de basuras', 'format' => 'currency'));
 
   $this->Model->printBooleans($info, [
     '["Garaje"]["EstadoConservacion"]["description"]' => ''

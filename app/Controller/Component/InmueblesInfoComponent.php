@@ -2,7 +2,7 @@
 
 App::uses('SessionComponent', 'Controller');
 
-const IMAGEN_X = 1500;
+const IMAGEN_X = 1640;
 const IMAGEN_G = 800;
 const IMAGEN_M = 296;
 const IMAGEN_P = 148;
@@ -11,6 +11,10 @@ class InmueblesInfoComponent extends SessionComponent {
 
     private static $aliases = [
         'Chalet', 'Garaje', 'Inmueble', 'Oficina', 'Piso', 'Terreno', 'Local', 'Nave', 'Otro', 'Contacto', 'Propietario'];
+
+	private static function filtrarCaracteresNoLatinos($texto) {
+		return preg_replace('/[^\p{Latin}\p{N}\p{P}\p{Z}]/u', '', $texto);
+	}
 
     /**
      * @param $image
@@ -103,7 +107,6 @@ class InmueblesInfoComponent extends SessionComponent {
             mkdir($path, 0777, true);
         }
 
-        //$fichero = null;
         $nombre_base = str_pad((int) $inmuebleId, 7, '0', STR_PAD_LEFT);
 
         do {
@@ -117,11 +120,11 @@ class InmueblesInfoComponent extends SessionComponent {
         unset($src_img);
         unset($dst_img);
 
-        // Crea las miniaturas
-        $this->createThumb($path . $fichero, $path . 'x_' . $fichero, IMAGEN_X);
-        $this->createThumb($path . $fichero, $path . 'g_' . $fichero, IMAGEN_G);
-        $this->createThumb($path . $fichero, $path . 'm_' . $fichero, IMAGEN_M);
-        $this->createThumb($path . $fichero, $path . 'p_' . $fichero, IMAGEN_P);
+		copy($path . $fichero, $path . 'x_' . $fichero);
+		//$this->createThumb($path . $fichero, $path . 'x_' . $fichero, IMAGEN_X);
+		$this->createThumb($path . $fichero, $path . 'g_' . $fichero, IMAGEN_G);
+		$this->createThumb($path . $fichero, $path . 'm_' . $fichero, IMAGEN_M);
+		$this->createThumb($path . $fichero, $path . 'p_' . $fichero, IMAGEN_P);
 
         $result = [];
         $result['Imagen']['path'] = date('Y/m');
@@ -258,10 +261,14 @@ class InmueblesInfoComponent extends SessionComponent {
             $path = $folder . str_replace('/', DIRECTORY_SEPARATOR, $imagen['path'] . '/');
 
             $fichero = $path . $imagen['fichero'];
+			$fichero_x = $path . 'x_' . $imagen['fichero'];
             $fichero_g = $path . 'g_' . $imagen['fichero'];
             $fichero_m = $path . 'm_' . $imagen['fichero'];
             $fichero_p = $path . 'p_' . $imagen['fichero'];
 
+			if (!file_exists($fichero_x)) {
+				$this->createThumb($fichero, $fichero_x, IMAGEN_X);
+			}
             if (!file_exists($fichero_g)) {
                 $this->createThumb($fichero, $fichero_g, IMAGEN_G);
             }
@@ -1034,7 +1041,8 @@ class InmueblesInfoComponent extends SessionComponent {
         $subconds_or = [];
 
         if (!empty($request['q'])) {
-            $or_array = explode(',', strtolower($request['q']));
+			$q = self::filtrarCaracteresNoLatinos($request['q']);
+            $or_array = explode(',', strtolower($q));
             foreach ($or_array as $or_tags) {
 
                 $subconds_and = [];
@@ -1061,6 +1069,7 @@ class InmueblesInfoComponent extends SessionComponent {
                     $subcond[]["Inmueble.codigo_postal LIKE"] = "%$tag%";
                     $subcond[]["Inmueble.zona LIKE"] = "%$tag%";
                     $subcond[]["Inmueble.nombre_calle LIKE"] = "%$tag%";
+					$subcond[]["Inmueble.ref_catastral LIKE"] = "%$tag%";
                     $subcond[]["Contacto.nombre_contacto LIKE"] = "%$tag%";
                     $subcond[]["Contacto.telefono1_contacto LIKE"] = "%$tag%";
                     $subcond[]["Contacto.telefono2_contacto LIKE"] = "%$tag%";
@@ -1103,13 +1112,16 @@ class InmueblesInfoComponent extends SessionComponent {
         $result = true;
         if ($info['Inmueble']['pais_id'] == 34 && $info['Inmueble']['es_promocion'] != 't' && $info['Inmueble']['es_alquiler'] != 't') {
 
-            $fields = ['registro_de', 'registro_finca', 'registro_folio', 'registro_libro', 'registro_numero', 'registro_tomo'];
-            foreach ($fields as $field) {
-                if (empty($info['Inmueble'][$field])) {
-                    $result = false;
-                    break;
-                }
-            }
+			if (empty($info['Inmueble']['cod_registro_unico'])) {
+				$fields = ['registro_de', 'registro_finca', 'registro_folio', 'registro_libro', 'registro_numero', 'registro_tomo'];
+				foreach ($fields as $field) {
+					if (empty($info['Inmueble'][$field])) {
+						$result = false;
+						break;
+					}
+				}
+			}
+
         }
         return $result;
     }
@@ -1123,13 +1135,16 @@ class InmueblesInfoComponent extends SessionComponent {
         $result = null;
         if ($info['Inmueble']['pais_id'] == 34 && $info['Inmueble']['es_promocion'] != 't' && $info['Inmueble']['es_alquiler'] != 't') {
 
-            $fields = ['registro_de', 'registro_finca', 'registro_folio', 'registro_libro', 'registro_numero', 'registro_tomo'];
-            foreach ($fields as $field) {
-                if (empty($info['Inmueble'][$field])) {
-                    $result = 'Faltan datos registrales.';
-                    break;
-                }
-            }
+			if (empty($info['Inmueble']['cod_registro_unico'])) {
+				$fields = ['registro_de', 'registro_finca', 'registro_folio', 'registro_libro', 'registro_numero', 'registro_tomo'];
+				foreach ($fields as $field) {
+					if (empty($info['Inmueble'][$field])) {
+						$result = 'Faltan datos registrales.';
+						break;
+					}
+				}
+			}
+
         }
 
         if ($result != null) {
@@ -1185,10 +1200,17 @@ class InmueblesInfoComponent extends SessionComponent {
             $result = false;
         }
 
+		if ($info['Inmueble']['es_traspaso'] == 't' && $info['Inmueble']['es_venta'] != 't' && $info['Inmueble']['es_alquiler'] != 't') {
+			$campos .= ', venta o alquiler';
+			$result = false;
+		}
+
         if (isset($info['Inmueble']['agente_id']) && empty($info['Inmueble']['agente_id'])) {
             $campos .= ', agente comercial';
             $result = false;
         }
+
+
 
         $datos = [
             'pais_id' => 'país',

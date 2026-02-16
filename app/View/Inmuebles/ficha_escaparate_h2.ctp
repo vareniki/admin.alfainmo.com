@@ -152,9 +152,9 @@ $url = $urlWeb = 'https://' . $agencia['Agencia']['web'] . '/referencia/?id=' . 
 $img = $left_cell->addImage($this->Inmuebles->getQRImageFile($url));
 $img->setWidth(2);
 
-$right_cell->writeText('<hr><br>Hoja informativa. No incluidos gastos de Escrituración, Registro e Impuestos.'
+$right_cell->writeText('Hoja informativa. No incluidos gastos de Escrituración, Registro e Impuestos.'
                  . ' El comprador solo pagará honorarios si figura así expresamente en el apartado descripción. Los arrendadores tienen la obligación legal'
                  . ' de efectuar el depósito de la fianza legal ante el organismo autonómico que corresponda.'
-                 . ' Para estas y otras informaciones ver aviso legal.', new PHPRtfLite_Font(7, 'Arial'), $paragraph);
+                 . ' Para estas y otras informaciones ver aviso legal.', new PHPRtfLite_Font(7, 'Arial'));
 
 $rtf->sendRtf($rtf_file);

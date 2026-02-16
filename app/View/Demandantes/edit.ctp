@@ -140,8 +140,45 @@ $moneda = '€';
         });
 
         $("#eventsForm").ajaxSubmit({target: "#eventsForm_results"});
+
+		$("#DemandanteBaseLegitimacion").on("change", function() {
+			if ($(this).val() != '') {
+				$("#DemandanteProteccionDatos").prop("checked", "checked");
+			} else {
+				$("#DemandanteProteccionDatos").prop("checked", "");
+			}
+		});
+
     });
 </script>
+<script>
+	// Esperar a que el DOM esté completamente cargado
+	document.addEventListener('DOMContentLoaded', function() {
+		// Teléfonos
+		let phoneInputs = document.querySelectorAll('.telefono');
+
+		phoneInputs.forEach(function(input) {
+
+			let phoneNumber = input.value.replace(/\D+/g, ''); // Elimina caracteres no numéricos
+			if (phoneNumber.length === 9) { // Ajusta según el largo esperado
+				input.value = `${phoneNumber.substring(0, 3)} ${phoneNumber.substring(3, 6)} ${phoneNumber.substring(6, 9)}`;
+			}
+
+			input.addEventListener('blur', function() {
+				let phoneNumber = this.value.replace(/\D+/g, ''); // Elimina caracteres no numéricos
+				if (phoneNumber.length === 9) { // Ajusta según el largo esperado
+					this.value = `${phoneNumber.substring(0, 3)} ${phoneNumber.substring(3, 6)} ${phoneNumber.substring(6, 9)}`;
+				}
+			});
+
+			input.addEventListener('focus', function() {
+				this.value = this.value.replace(/\D+/g, ''); // Elimina caracteres no numéricos
+			});
+		});
+
+	});
+</script>
+
 <?php
 $this->end();
 
@@ -188,14 +225,48 @@ echo $this->Html->link('<i class="glyphicon glyphicon-list"></i> volver al lista
     } else if (!empty($agente)) {
         echo $this->Form->hidden('Demandante.agente_id', array('value' => $agente['Agente']['id']));
     }
-    echo $this->App->horizontalSelect('Demandante.medio_captacion_id', 'Medio de captación:', $mediosCaptacion, array('size' => 11));
 
+    echo $this->App->horizontalSelect('Demandante.medio_captacion_id', 'Medio de captación:', $mediosCaptacion, array('size' => 11));
+	?>
+		<div class="form-group">
+			<div class="col-xs-5 col-lg-4 col-sm-4" style="text-align: right;">
+				<div class="checkbox">
+					<?php
+					echo $this->Form->checkbox('Demandante.proteccion_datos',
+						['value' => 't', 'label' => '<b>protecci&oacute;n datos cliente</b>. <a data-toggle="collapse" href="#collapseExample" aria-expanded="false" aria-controls="collapseExample">+ INFO</a>']);
+					?>
+					<div class="collapse" id="collapseExample">
+						<div class="well">
+							La Normativa de Protección de Datos establece que el registro (tratamiento) de datos del cliente,
+							debe estar expresamente autorizado. Marcar esta opción en caso de disponer de dicha autorización.
+						</div>
+					</div>
+				</div>
+
+			</div>
+			<div class="controls col-xs-4 col-lg-4 col-sm-4" style="display: flex;">
+				<p style="padding: 10px 20px 0 0;"><b>Base&nbsp;de&nbsp;legitimación:</b></p>
+				<?php echo $this->Form->select('Demandante.base_legitimacion', $basesLegitimacion, array('class' => 'form-control')); ?>
+			</div>
+
+		</div>
+
+		<div class="form-group">
+			<label class="control-label col-xs-5 col-lg-4 col-sm-4">Adjuntar documentos:</label>
+			<div class="controls col-xs-3 col-lg-4 col-sm-4">
+				<div class="input-group">
+					<input type="file" id="Documentos" name="documentos[]" multiple="true" class="form-control" value="Enviar" accept="">
+				</div>
+			</div>
+
+		</div>
+		<?php
     echo $this->App->horizontalInput('Demandante.nombre_contacto', '<span>[*]</span> Nombre:', array('maxlength' => 50, 'required' => 'required'));
     echo $this->App->horizontalInput('Demandante.email_contacto', 'EMail:', array('type' => 'email', 'maxlength' => 50));
     echo $this->App->horizontalInput('Demandante.telefono1_contacto', '<span>[*]</span> Teléfono principal:',
-            ['maxlength' => 15, 'required' => 'required', 'placeholder' => 'Número de teléfono con 9 dígitos, sin espacios, guiones o puntos']);
+            ['maxlength' => 15, 'class' => 'telefono', 'required' => 'required', 'placeholder' => 'Número de teléfono con 9 dígitos, sin espacios, guiones o puntos']);
     echo $this->App->horizontalInput('Demandante.telefono2_contacto', 'Teléfono 2:',
-            ['maxlength' => 15, 'placeholder' => 'Número de teléfono con 9 dígitos, sin espacios, guiones o puntos']);
+            ['maxlength' => 15, 'class' => 'telefono', 'placeholder' => 'Número de teléfono con 9 dígitos, sin espacios, guiones o puntos']);
     echo $this->App->horizontalInput('Demandante.whatsapp1', 'WhatsApp 1:',
             ['maxlength' => 15, 'placeholder' => 'Número de Whatsapp en formato internacional (ej. +34666123456), sin espacios, guiones o puntos']);
     echo $this->App->horizontalInput('Demandante.whatsapp2', 'WhatsApp 2:',
@@ -240,37 +311,11 @@ echo $this->Html->link('<i class="glyphicon glyphicon-list"></i> volver al lista
                             array('type' => 'text', 'placeholder' => 'fecha de baja', 'click' => array('text' => 'Baja', 'text' => 'Dar de baja', 'icon' => 'ok', 'id' => 'crearBaja_btn')));
                     echo $this->App->horizontalSelect('Demandante.motivo_baja_id', 'Motivo de baja:',
                             $motivosBaja, ['size' => 1, 'empty' => true, 'labelClass' => 'labelMotivoBaja']);
-                    ?>
-            <div class="form-group">
-                <label class="control-label col-xs-5 col-lg-4 col-sm-4">Adjuntar documentos:</label>
-                <div class="controls col-xs-3 col-lg-4 col-sm-4">
-                    <div class="input-group">
-                        <input type="file" id="Documentos" name="documentos[]" multiple="true" class="form-control" value="Enviar" accept="">
-                    </div>
-                </div>
-                <div class="form-group col-xs-3 col-lg-4 col-sm-4">
-                    <div class="checkbox">
-                        <label>
-    <?php
-    echo $this->Form->checkbox('Demandante.proteccion_datos',
-            ['value' => 't', 'label' => 'protecci&oacute;n datos cliente. <a data-toggle="collapse" href="#collapseExample" aria-expanded="false" aria-controls="collapseExample">+ INFO</a>']);
-    ?>
-                        </label>
-                        <div class="collapse" id="collapseExample">
-                            <div class="well">
-                                La Normativa de Protección de Datos establece que el registro (tratamiento) de datos del cliente,
-                                debe estar expresamente autorizado. Marcar esta opción en caso de disponer de dicha autorización.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-<?php
 }
 if ($demandaActiva) {
     echo '<hr><p class="text-center" style="font-size: 20px; color: green">DEMANDA ACTIVA</p><hr style="padding-bottom:10px">';
 }
-echo $this->App->horizontalInput('Demanda.zona', 'Búsqueda:', array('maxlength' => 256, 'placeholder' => 'defina la zona de búsqueda'));
+echo $this->App->horizontalInput('Demanda.zona', 'Población/Zona de Búsqueda:', array('maxlength' => 256, 'placeholder' => 'defina la población o zona de búsqueda'));
 ?>
         <p style="color:darkgreen">Rellena los campos de color verde para que se grabe como &quot;Demanda Activa&quot;, y puedan hacerse cruces con propiedades.</p>
         <div class="row">

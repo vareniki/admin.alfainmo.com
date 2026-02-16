@@ -168,6 +168,7 @@ class InmueblesController extends AppController {
 			'Inmueble.motivo_baja_id',
             'Inmueble.fecha_captacion',
 			'Inmueble.ibi',
+			'Inmueble.basuras',
             'Inmueble.created',
             'Inmueble.updated',
             'Inmueble.modified',
@@ -1019,7 +1020,7 @@ class InmueblesController extends AppController {
 					}
 
 					$this->enviarEmail([
-						'fromAddress' => 'web@franquicia-alfa.com',
+						'fromAddress' => 'central@alfainmobiliaria.com',
 						'fromName' => $agencia['numero_agencia'] . ' - ' . $agencia['nombre_agencia'],
 						'toAddress' => 'expansion@alfainmo.com',
 						'toName' => 'Central Alfa Inmobiliaria',
@@ -1399,6 +1400,7 @@ class InmueblesController extends AppController {
             }
 
             $this->Paginator->settings = $this->paginate;
+
             $info = $this->Paginator->paginate('Inmueble', $search);
             $this->set('info', $info);
         } else {
@@ -1473,7 +1475,7 @@ class InmueblesController extends AppController {
          * y obtiene la última página. Si no, entonces busca los parámetros por "post"
          */
 
-        $selectedTab = 'tab1';
+        $selectedTab = (isset($_REQUEST['selectedTab']))  ? $_REQUEST['selectedTab'] : 'tab1';
         $nuevoInmueble = false;
         if ($id == null && $this->request->is('post')) {
             $info = $this->request->data;
@@ -1488,6 +1490,7 @@ class InmueblesController extends AppController {
                     $nuevoInmueble = true;
                     $lastInfo = $this->Session->read('Inmueble.info');
                     $id = $this->salvarInmueble($info, $lastInfo);
+
                 } else {
 
                     /*
@@ -1627,7 +1630,7 @@ class InmueblesController extends AppController {
         $this->set('tiposImagen', $this->getTiposImagen());
         $this->set('paises', $this->getPaises());
         $this->set('horariosContacto', $this->getHorariosContacto());
-        $this->set('tiposContrato', $this->getTiposContrato());
+
         if ($info['TipoContrato']['id'] == 'LC') {
             $this->set('tiposParvenca', $this->getTiposParvenca());
         }
@@ -1636,6 +1639,15 @@ class InmueblesController extends AppController {
         $this->set('estadosInmueble', $this->getEstadosInmueble());
 
         $this->set('calidadPrecio', self::$calidadPrecio);
+
+		$tiposContrato = $this->getTiposContrato();
+		if ($info['Inmueble']['es_venta'] !== 't') {
+			unset($tiposContrato['AI']);
+			unset($tiposContrato['LC']);
+			unset($tiposContrato['PV']);
+		}
+
+		$this->set('tiposContrato', $tiposContrato);
 
         $portales = $this->getPortales();
         $noPortales = $this->getNoPortales();
@@ -1665,6 +1677,14 @@ class InmueblesController extends AppController {
             }
         }
 
+		if (isset($agencia['exp_fotocasa']) && (int) $agencia['exp_fotocasa'] != 1) {
+			unset($portales['23']);
+		}
+
+		if (isset($agencia['exp_facilitea']) && (int) $agencia['exp_facilitea'] != 1) {
+			unset($portales['25']);
+		}
+
         if ($info['TipoInmueble']['id'] == '08' && $info['Otro']['tipo_otro_id'] != '01') {
             unset($portales['11']);
         }
@@ -1690,19 +1710,22 @@ class InmueblesController extends AppController {
             unset($portales['13']);
             unset($portales['16']);
             unset($portales['19']);
+			unset($portales['24']);
 
             if (isset($portales['05'])) {
                 unset($portales['05']);
                 unset($noPortales['05']);
             }
+			$this->set('noMsgIdealista', true);
         }
 
         if (empty($agencia['codigo_idealista']) && $agencia['numero_agencia'] > 1) {
             unset($portales['13']);
-            unset($portales['14']);
-            unset($portales['15']);
             unset($portales['16']);
             unset($portales['19']);
+			unset($portales['24']);
+
+			$this->set('noMsgIdealista', true);
         }
 
         if ($info['TipoInmueble']['id'] == '08' && $info['Otro']['tipo_otro_id'] != '01' && $info['Otro']['tipo_otro_id'] != '03') {
@@ -1812,6 +1835,7 @@ class InmueblesController extends AppController {
         }
     }
 
+
     /**
      *
      * @param type $info
@@ -1915,11 +1939,22 @@ class InmueblesController extends AppController {
         }
     }
 
+	/**
+	 * Subir una foto (nueva)
+	 */
+
+	public function addFoto2($inmuebleId) {
+		$this->layout = null;
+		$this->autoRender = false;
+		if ($this->request->is('ajax')) {
+
+		}
+	}
+
     /**
      * Subir una imagen
      *
-     * @param
-     *            $inmuebleId
+     * @param $inmuebleId
      */
     public function addFoto($inmuebleId) {
         $this->layout = null;

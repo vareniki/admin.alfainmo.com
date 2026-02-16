@@ -8,6 +8,10 @@ class Propietario extends AppModel {
 	public $useTable = 'propietarios';
 	public $belongsTo = array( 'Inmueble', 'Pais' );
 
+	public $hasMany = [
+		'Documento' => ['className' => 'Documento', 'order' => 'Documento.descripcion']
+	];
+
 	public function beforeSave( $options = [] ) {
 
 		$info = &$this->data[ $this->alias ];

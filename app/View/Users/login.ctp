@@ -2,7 +2,7 @@
 
 $title = __d('alfainmo_es', 'Alfa Inmobiliaria');
 
-$this->Html->script(['//code.jquery.com/jquery-3.5.1.min.js', '//netdna.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js'], ['inline' => false]);
+$this->Html->script(['//code.jquery.com/jquery-3.7.1.min.js', '//netdna.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js'], ['inline' => false]);
 $this->Html->css('//netdna.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css', null, array('inline' => false));
 ?>
 <!DOCTYPE html>

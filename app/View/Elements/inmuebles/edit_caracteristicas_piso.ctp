@@ -20,7 +20,14 @@ echo $this->App->horizontalInput('Piso.area_salon', 'Área salón (m&sup2;):', a
 </div>
 <?php
 echo $this->App->horizontalInput('Piso.area_terraza', 'Área terraza (m&sup2;):', array('min' => 0, 'max' => 999, 'maxlength' => 3, 'labelClass' => 'areaTerraza'));
-echo '<br>';
+?>
+	<div class="form-group">
+		<label class="control-label col-xs-5 col-lg-4 col-sm-4"></label>
+		<div class="controls col-xs-7 col-lg-8 col-sm-8" style="padding-left: 35px">
+			<?php echo $this->Form->checkbox('Piso.con_balcon', array('value' => 't', 'label' => 'con balcón', 'labelClass' => 'obligat')); ?>
+		</div>
+	</div>
+<?php
 echo $this->App->horizontalInput('Piso.numero_habitaciones', 'Habitaciones:', array('min' => 0, 'max' => 50, 'maxlength' => 2, 'labelClass' => 'obligat'));
 echo $this->App->horizontalInput('Piso.numero_armarios', 'Armarios empotrados:', array('min' => 0, 'max' => 20, 'maxlength' => 2));
 echo $this->App->horizontalInput('Piso.numero_banos', 'Baños:', array('min' => 0, 'max' => 20, 'maxlength' => 2, 'labelClass' => 'obligat'));

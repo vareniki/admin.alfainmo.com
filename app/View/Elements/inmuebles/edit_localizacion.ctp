@@ -1,6 +1,6 @@
 <?php
 $this->start('header');
-echo $this->Html->script(['//maps.google.com/maps/api/js?sensor=false&key=AIzaSyAr6xxQvPWvBslfoELkCuWznJ9Kw4j9-9c']);
+echo $this->Html->script(['//maps.google.com/maps/api/js?sensor=false&key=AIzaSyAzdFRkmvurehNfDIn70QBYvgDeyb-YzzY']);
 ?>
 <script type="text/javascript">
 
@@ -313,6 +313,7 @@ if (isset($info['Inmueble']['pais_id']) && $info['Inmueble']['pais_id'] == 34) {
         <p class="text-info">Geolocaliza el inmueble y los datos se rellenan autom&aacute;ticamente</p>
     </div>
 </div>
+<?php if (!$profile['is_consultor']) { ?>
 <div class="form-group">
     <label class="col-xs-5 col-lg-4 col-sm-4"></label>
     <div class="controls col-xs-7 col-lg-8 col-sm-8">
@@ -324,6 +325,7 @@ if (isset($info['Inmueble']['pais_id']) && $info['Inmueble']['pais_id'] == 34) {
     <div class="controls col-xs-7 col-lg-8 col-sm-8" id="alerta-cambio-direccion" style="color:red">
     </div>
 </div>
+<?php } ?>
 <?php
 $read_only = (empty($info['Inmueble']['coord_x']) || empty($info['Inmueble']['coord_y'])) ? array('readonly' => 'readonly') : [];
 

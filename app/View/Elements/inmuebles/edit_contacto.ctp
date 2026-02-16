@@ -46,8 +46,8 @@ echo $this->Form->hidden('Contacto.id');
 
 echo '<h3 class="section">Datos de propietario</h3>';
 echo $this->App->horizontalInput('Propietario.nombre_contacto', 'Propietario/s:', array('maxlength' => 50, 'click' => array('icon' => 'search', 'id' => 'buscarPropietario_btn'), 'labelClass' => 'obligat'));
-echo $this->App->horizontalInput('Propietario.telefono1_contacto', 'Teléfono principal:', array('maxlength' => 30, 'click' => array('icon' => 'search', 'id' => 'buscarPropietario2_btn'), 'labelClass' => 'obligat'));
-echo $this->App->horizontalInput('Propietario.telefono2_contacto', 'Teléfono 2:', array('maxlength' => 30));
+echo $this->App->horizontalInput('Propietario.telefono1_contacto', 'Teléfono principal:', array('class' => 'telefono', 'maxlength' => 30, 'click' => array('icon' => 'search', 'id' => 'buscarPropietario2_btn'), 'labelClass' => 'obligat'));
+echo $this->App->horizontalInput('Propietario.telefono2_contacto', 'Teléfono 2:', array('class' => 'telefono', 'maxlength' => 30));
 echo $this->App->horizontalInput('Propietario.whatsapp1', 'WhatsApp 1:',
           ['maxlength' => 15, 'placeholder' => 'Número de WhatsApp en formato internacional (ej. +34666123456), sin espacios, guiones o puntos']);
 echo $this->App->horizontalInput('Propietario.whatsapp2', 'WhatsApp 2:',

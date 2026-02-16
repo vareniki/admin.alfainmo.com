@@ -76,6 +76,7 @@
   <?php
   $this->Model->printIfExists($info, 'gastos_comunidad', array('label' => 'Gastos de comunidad', 'model' => 'Piso', 'format' => 'currency', 'places' => 2));
   $this->Model->printIfExists($info, 'ibi', array('label' => 'IBI', 'format' => 'currency'));
+  $this->Model->printIfExists($info, 'basuras', array('label' => 'Tasa de basuras', 'format' => 'currency'));
   $this->Model->printIfExists($info, '["Piso"]["CalificacionEnergetica"]["description"]', array('label' => 'Calificaci&oacute;n consumo de energ&iacute;a', 'model' => 'expression'));
   $this->Model->printIfExists($info, 'consumo_energia', array('label' => 'Consumo de energ&iacute;a', 'model' => 'Piso', 'format' => 'number', 'places' => 2, 'adicional' => 'Kw h/m2 a&ntilde;o'));
   $this->Model->printIfExists($info, '["Piso"]["CalificacionEmisiones"]["description"]', array('label' => 'Calificación emisiones', 'model' => 'expression'));

@@ -85,7 +85,7 @@ class AppHelper extends Helper
 
     /**
      *
-     * @return 
+     * @return
      */
     public static function getBrowser()
     {
@@ -176,7 +176,7 @@ class AppHelper extends Helper
      * @param array $options
      * @return string
      */
-    public function horizontalInput($field, $label, $options = array())
+    public function horizontalInput($field, $label, $options = [])
     {
         $result = '';
 
@@ -192,7 +192,12 @@ class AppHelper extends Helper
             unset($options['datalist']);
         }
 
-        $options['class'] = 'form-control';
+		if (isset($options['class'])) {
+			$options['class'] .= ' form-control';
+		} else {
+			$options['class'] = 'form-control';
+		}
+
         $options['label'] = false;
         $options['div'] = false;
         $divClass = isset($options['divClass']) ? ' ' . $options['divClass'] : '';
@@ -250,7 +255,7 @@ class AppHelper extends Helper
      *            $label
      * @param
      *            $options
-     *            
+     *
      * @return string
      */
     public function horizontalTextarea($field, $label, $options = [])
@@ -308,10 +313,8 @@ class AppHelper extends Helper
      * @param array $options
      * @return string
      */
-    public function horizontalRadio($field, $label, $items, $options = array())
+    public function horizontalRadio($field, $label, $items, $options = [])
     {
-        // $options['label'] = false;
-        // $options['div'] = false;
         $divClass = isset($options['divClass']) ? ' ' . $options['divClass'] : '';
         unset($options['divClass']);
 

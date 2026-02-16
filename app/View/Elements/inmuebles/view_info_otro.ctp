@@ -1,6 +1,7 @@
 <ul>
   <?php
   	$this->Model->printIfExists($info, 'ibi', array('label' => 'IBI', 'format' => 'currency'));
+    $this->Model->printIfExists($info, 'basuras', array('label' => 'Tasa de basuras', 'format' => 'currency'));
 
     if (!empty($info['Otro']['tipologia_inmueble']) && !empty($tipologiasOtro[$info['Otro']['tipologia_inmueble']])) {
        echo '<li><span>Tipología</span>' . $tipologiasOtro[$info['Otro']['tipologia_inmueble']] . '.</li>';

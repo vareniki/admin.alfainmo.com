@@ -39,7 +39,7 @@ $this->end();
 
             $this->Model->printIfExists($info, ['telefono1_contacto', 'telefono2_contacto'], ['label' => 'Teléfonos', 'format' => 'tel', 'model' => 'Demandante']);
             $this->Model->printIfExists($info, ['whatsapp1', 'whatsapp2'], ['label' => 'Whatsapp', 'format' => 'whatsapp', 'model' => 'Demandante']);
-            
+
             $this->Model->printIfExists($info, 'description', array('label' => 'País', 'model' => 'Pais'));
             $this->Model->printIfExists($info, ['codigo_postal', 'poblacion', 'provincia'], ['label' => 'Población', 'model' => 'Demandante']);
             $this->Model->printIfExists($info, 'direccion', array('label' => 'Direcci&oacute;n', 'model' => 'Demandante'));
@@ -51,11 +51,11 @@ $this->end();
             $this->Model->printBooleans($info,
                             ['necesita_financiacion' => 'necesita financiaci&oacute;n'],
                             ['model' => 'Demandante', 'label' => 'Condiciones']);
-            
-            $this->Model->printIfExists($info, [ 'honor_comprador', 'honor_comprador_unid' ], 
+
+            $this->Model->printIfExists($info, [ 'honor_comprador', 'honor_comprador_unid' ],
                     [ 'label' => 'Honorarios comprador', 'separator' => '', 'format' => 'ud_moneda', 'model' => 'Demandante' ] );
             $this->Model->printIfExists($info, 'ref_inmueble', array('label' => 'Ref. Inmueble', 'model' => 'Demandante'));
-            
+
             $this->Model->printIfExists($info, 'observaciones', array('label' => 'Observaciones', 'model' => 'Demandante', 'format' => 'links_html'));
 
             if (!empty($info['Demandante']['fecha_baja'])) {
@@ -106,7 +106,7 @@ if ($info['Demanda']['data_polygons'] <> ''
 }
 ?>
 <hr>
-<p>BUSCO EN:&nbsp;&nbsp;<strong><?php if (!empty($info['Demanda']['zona'])) echo $info['Demanda']['zona'] ?></strong>
+<p>Población/Zona de Búsqueda:&nbsp;&nbsp;<strong><?php if (!empty($info['Demanda']['zona'])) echo $info['Demanda']['zona'] ?></strong>
 </p>
 <?php
 echo $this->Form->create(false, array('id' => 'searchForm', 'url' => array('action' => '/index', 'controller' => 'inmuebles'), 'class' => 'compressed'));

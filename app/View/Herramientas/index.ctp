@@ -69,7 +69,7 @@ $this->end(); ?>
                 <ul class="list-unstyled">
                     <li><i class="glyphicon glyphicon-list"></i> <a href="#" class="acceso_domibus" role="button" target="domibus">Acceso a Domibus</a></li>
                     <li><i class="glyphicon glyphicon-list"></i> <a href="https://statefox.com/public/login" role="button" target="_blank">Acceso a StateFox</a></li>
-                    <li><i class="glyphicon glyphicon-list"></i> <a href="https://valoracioninmobiliaria.registradores.org/mvi/login-cert" role="button" target="_blank">Acceso a Valoraciones MVI-Registro</a></li>
+                    <li><i class="glyphicon glyphicon-list"></i> <a href="https://mvi.registradores.org/web/mvi-compraventas/login" role="button" target="_blank">Acceso a Valoraciones MVI-Registro</a></li>
                 </ul>
             </div>
         </div>
@@ -112,7 +112,7 @@ $this->end(); ?>
             </div>
             <div class="panel-body">
                 <ul class="list-unstyled">
-                    <li><i class="glyphicon glyphicon-list"></i> <a href="https://qlipmaster.com/#/login" role="button" target="_blank">Acceso a Qlip</a></li>
+                    <li><i class="glyphicon glyphicon-list"></i> <a href="https://qlipmaster.com/#/login" role="button" target="_blank">Acceso a Zenova (Qlip)</a></li>
                     <li><i class="glyphicon glyphicon-list"></i> <a href="https://app.papernest.es/home/" role="button" target="_blank">Acceso a Papernest</a></li>
                 </ul>
             </div>
@@ -134,8 +134,17 @@ $this->end(); ?>
 							['escape' => false, 'target' => '_blank']); ?></li>
         </ul>
         <ul class="list-unstyled">
-            <li><i class="glyphicon glyphicon-list"></i> <?php echo $this->Html->link('Listado de inmuebles', 'lst_inmuebles/', array('escape' => false)); ?></li>
-            <li><i class="glyphicon glyphicon-list"></i> <?php echo $this->Html->link('Listado de demandantes', 'lst_demandantes/', array('escape' => false)); ?></li>
+            <li><i class="glyphicon glyphicon-list"></i>
+				<?php echo $this->Html->link('Listado de inmuebles', 'lst_inmuebles/', array('escape' => false)); ?>
+				| <?php echo $this->Html->link('Inmuebles captados', 'lst_inmuebles/captados', array('escape' => false)); ?>
+				| <?php echo $this->Html->link('Inmuebles de baja', 'lst_inmuebles/bajas', array('escape' => false)); ?>
+			</li>
+            <li><i class="glyphicon glyphicon-list"></i>
+				<?php echo $this->Html->link('Listado de demandantes', 'lst_demandantes/', array('escape' => false)); ?>
+				| <?php echo $this->Html->link('Demandantes activos', 'lst_demandantes/activos', array('escape' => false)); ?>
+				| <?php echo $this->Html->link('Demandantes no activos', 'lst_demandantes/noactivos', array('escape' => false)); ?>
+				| <?php echo $this->Html->link('Demandantes de baja', 'lst_demandantes/bajas', array('escape' => false)); ?>
+			</li>
             <li><i class="glyphicon glyphicon-list"></i> <?php echo $this->Html->link('Listado de propietarios', 'lst_propietarios/', array('escape' => false)); ?></li>
         </ul>
 

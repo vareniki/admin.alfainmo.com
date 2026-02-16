@@ -75,8 +75,10 @@ $this->start('header'); ?>
         $("#con-direcciones").on("click", function () {
             if ($(this).hasClass("active")) {
                 $("div.addr-inmueble").addClass("hidden");
+				$("#mostrarDireccion").val(0);
             } else {
                 $("div.addr-inmueble").removeClass("hidden");
+				$("#mostrarDireccion").val(1);
             }
         });
 
@@ -87,8 +89,9 @@ $this->start('header'); ?>
 echo $this->Form->create(false, array('id' => 'searchForm', 'url' => '/inmuebles/index', 'class' => 'compressed'));
 echo $this->Form->hidden('data_polygons', array('id' => 'dataPolygons', 'name' => 'data_polygons'));
 
-echo $this->Form->hidden('sortBy', array('name' => 'sortBy'));
+echo $this->Form->hidden('sortBy', ['name' => 'sortBy']);
 echo $this->Form->hidden('selectedTab');
+echo $this->Form->hidden('mostrarDireccion', ['name' => 'mostrarDireccion']);
 echo $this->Form->hidden('opcionesAvanzadas_item');
 
 $mapBtn_disabled = (empty($this->request->data['data_polygons'])) ? ' disabled' : '';
@@ -112,7 +115,7 @@ $opcAvanzadas = (isset($this->request->data['opcionesAvanzadas_item']) && $this-
     </div>
     <div class="col-xs-4">
 			<?php echo $this->Form->input('q', array('label' => false, 'div' => false, 'maxlength' => 64,
-				'class' => 'form-control no-prevent', 'name' => 'q', 'placeholder' => 'referencia/, contacto, tel&eacute;fono, poblaci&oacute;n, zona, calle, agente...', 'escape' => false)); ?>
+				'class' => 'form-control no-prevent', 'name' => 'q', 'placeholder' => 'referencia, ref. catastral, contacto, tel&eacute;fono, poblaci&oacute;n, zona, calle, agente...', 'escape' => false)); ?>
     </div>
 </div>
 <br>
@@ -261,7 +264,8 @@ $opcAvanzadas = (isset($this->request->data['opcionesAvanzadas_item']) && $this-
 <div class="text-right" style="margin: 10px 0">
 
     <div class="btn-group" data-toggle="buttons">
-        <label id="con-direcciones" class="btn btn-sm btn-default">
+		<?php $active = (isset($this->request->data['mostrarDireccion']) && $this->request->data['mostrarDireccion'] == '1') ? ' active' : ''; ?>
+        <label id="con-direcciones" class="btn btn-sm btn-default<?php echo $active; ?>">
             <input type="checkbox" checked> mostrar direcciones
         </label>
     </div>

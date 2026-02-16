@@ -4,7 +4,7 @@
 $this->extend('/Common/view2top');
 $this->set('title_for_layout', 'B&uacute;squeda de Inmuebles');
 
-$selectedTab = (!empty($this->passedArgs['selectedTab'])) ? $this->passedArgs['selectedTab'] : 'tab1';
+$selectedTab = (!empty($this->data['selectedTab'])) ? $this->data['selectedTab'] : 'tab1';
 
 $this->start('header');
 echo $this->Html->css(['//ajax.aspnetcdn.com/ajax/jquery.ui/1.12.1/themes/redmond/jquery-ui.min.css'], null, ['inline' => false]);
@@ -175,7 +175,7 @@ echo $this->Html->script(['//ajax.aspnetcdn.com/ajax/jquery.ui/1.12.1/jquery-ui.
                 maps_initializeDialog((function () {
                     drawingManager.clear();
                 })
-                        );
+				);
             }
 
             return false;
@@ -192,7 +192,7 @@ echo $this->Html->script(['//ajax.aspnetcdn.com/ajax/jquery.ui/1.12.1/jquery-ui.
         });
 
         $("#con-direcciones").on("click", function () {
-            $("div.addr-inmueble").removeClass("hidden");
+            $("div.addr-inmueble").addClass("hidden");
         });
 
         $("#pais_id").on("change", function () {
@@ -276,9 +276,10 @@ echo $this->element('inmuebles/index_form_busqueda');
 				. 'Motivo: <b>' . $motivoBaja . '</b>';
 		}
         $icons = '';
-	      $can_edit = $this->Inmuebles->canEdit($profile, $item, $agencia, $agente);
-	      if ($can_edit) {
-			  $icons = $this->Html->link('<i class="glyphicon glyphicon-edit"></i> editar', 'edit/' . $item['Inmueble']['id'], array('escape' => false));
+		  $can_edit = $this->Inmuebles->canEdit($profile, $item, $agencia, $agente);
+		  if ($can_edit) {
+			  $txt = (!$profile['is_consultor'])? 'editar':'ver más';
+			  $icons = $this->Html->link('<i class="glyphicon glyphicon-edit"></i> ' . $txt, 'edit/' . $item['Inmueble']['id'], array('escape' => false));
 			}
         $link = 'view/' . $item['Inmueble']['id'];
           $baja = (!empty($item['Inmueble']['fecha_baja'])) ? ' baja' : '';
@@ -314,7 +315,8 @@ echo $this->element('inmuebles/index_form_busqueda');
 
 	      $can_view_address = $this->Inmuebles->canEdit($profile, $item, $agencia);
 		if ($can_view_address) {
-			$description .= '<div class="hidden addr-inmueble">' . $this->Inmuebles->printDireccion($item, false) . '</div>';
+			$mostrarDireccion = (isset($this->request->data['mostrarDireccion']) && $this->request->data['mostrarDireccion'] == '1') ? '' : 'hidden ';
+			$description .= '<div class="' . $mostrarDireccion . 'addr-inmueble">' . $this->Inmuebles->printDireccion($item, false) . '</div>';
 		}
 
         echo $this->Html->tableCells(array(
@@ -341,7 +343,7 @@ echo $this->element('inmuebles/index_form_busqueda');
         if (!empty($this->passedArgs['q'])) {
           $this->passedArgs['q'] = str_replace('/', '|', $this->passedArgs['q']);
         }
-        //$this->Paginator->options(array('url' => $this->passedArgs));
+        $this->Paginator->options(array('url' => $this->passedArgs));
         echo $this->Paginator->numbers();
         ?>
             </ul>
@@ -377,7 +379,7 @@ echo $this->element('inmuebles/index_form_busqueda');
         if (!empty($this->passedArgs['q'])) {
           $this->passedArgs['q'] = str_replace('/', '|', $this->passedArgs['q']);
         }
-        $this->Paginator->options(array('url' => $this->passedArgs));
+        //$this->Paginator->options(array('url' => $this->passedArgs));
         echo $this->Paginator->numbers();
         ?>
             </ul>

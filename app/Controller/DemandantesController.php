@@ -84,6 +84,12 @@ class DemandantesController extends AppController {
         'opc' => 'opción a compra',
         'ren' => 'en rentabilidad');
 
+	private static $basesLegitimacion = [
+		'rc' => 'relación contractual',
+		'ce' => 'consentimiento explícito',
+		'il' => 'interés legítimo',
+		'ol' => 'obligación legal'];
+
     private function getPaises() {
         $CI = $this;
         return $this->Alfa->getTypologyInfo('Pais', function () use ($CI) {
@@ -475,6 +481,13 @@ class DemandantesController extends AppController {
         $this->set('metros', self::$metros);
 
         $this->set('info', $this->Paginator->paginate('Demandante', $search));
+
+		$log = $this->Demandante->getDataSource()->getLog();
+
+		foreach ($log['log'] as $value) {
+			error_log('Query Demandantes: ' . $value['query']);
+		}
+		$log = null;
     }
 
     /**
@@ -519,6 +532,8 @@ class DemandantesController extends AppController {
             $this->view($id);
             $this->view = '/Demandantes/view/';
         }
+
+		$this->set('basesLegitimacion', array('' => '-- base de legitimación --') + self::$basesLegitimacion);
     }
 
     /**
@@ -585,7 +600,7 @@ class DemandantesController extends AppController {
                     $referencia = $info['Demandante']['referencia'];
 
 					$this->enviarEmail([
-						'fromAddress' => 'web@franquicia-alfa.com',
+						'fromAddress' => 'central@alfainmobiliaria.com',
 						'fromName' => $agencia['numero_agencia'] . ' - ' . $agencia['nombre_agencia'],
 						'toAddress' => 'expansion@alfainmo.com',
 						'toName' => 'Central Alfa Inmobiliaria',
@@ -595,7 +610,7 @@ class DemandantesController extends AppController {
                 }
             }
 
-            if ($info['Demandante']['fecha_baja'] != $lastInfo['Demandante']['fecha_baja'] && !empty($info['Demandante']['fecha_baja'])) {
+            if (isset($info['Demandante']) && $info['Demandante']['fecha_baja'] != $lastInfo['Demandante']['fecha_baja'] && !empty($info['Demandante']['fecha_baja'])) {
                 $msg2 = ' y <b>ha sido dado de baja</b>';
             } else {
                 $msg2 = '';
@@ -608,6 +623,7 @@ class DemandantesController extends AppController {
         $this->Session->write('Demandante.info', $info);
 
         $this->set('motivosBaja', $this->getMotivosBaja());
+		$this->set('basesLegitimacion', array('' => '-- base de legitimación --') + self::$basesLegitimacion);
 
         $this->request->data = $info;
         $this->set('info', $info);
