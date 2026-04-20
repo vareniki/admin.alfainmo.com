@@ -5,15 +5,21 @@
  *
  * @author dmonje
  */
-class DemandantesController extends AppController {
+class DemandantesController extends AppController
+{
 
     public $helpers = array(
         'Html' => array('className' => 'TwitterBootstrap.BootstrapHtml'),
         'Form' => array('className' => 'TwitterBootstrap.BootstrapForm'),
         'Paginator' => array('className' => 'TwitterBootstrap.BootstrapPaginator'),
-        'Number', 'App', 'Text', 'Model');
+        'Number',
+        'App',
+        'Text',
+        'Model'
+    );
     public $components = array('PersonasInfo', 'Paginator');
-    public $uses = array('Demandante',
+    public $uses = array(
+        'Demandante',
         'Pais',
         'HorarioContacto',
         'ClasificacionDemandante',
@@ -28,11 +34,13 @@ class DemandantesController extends AppController {
         'TipoOficina',
         'TipoTerreno',
         'Documento',
-        'MedioCaptacion');
+        'MedioCaptacion'
+    );
     public $paginate = [
         'limit' => 50,
         'recursive' => 0,
-        'fields' => ['Demandante.*',
+        'fields' => [
+            'Demandante.*',
             'Demanda.tipo',
             'Demanda.operacion',
             'Demanda.precio_min',
@@ -41,7 +49,8 @@ class DemandantesController extends AppController {
             'Agente.nombre_contacto',
             'Demanda.habitaciones',
             'Demanda.banos',
-            'Demanda.data_polygons'],
+            'Demanda.data_polygons'
+        ],
         'order' => ['Demandante.id' => 'desc']
     ];
     private static $tiposInmueble = array(
@@ -52,7 +61,8 @@ class DemandantesController extends AppController {
         '05' => 'garaje',
         '06' => 'terreno',
         '07' => 'nave',
-        '08' => 'otro');
+        '08' => 'otro'
+    );
     private static $tiposInmueble_desc = array(
         '01' => 'piso',
         '02' => 'chalet/casa',
@@ -61,7 +71,8 @@ class DemandantesController extends AppController {
         '05' => 'garaje',
         '06' => 'terreno',
         '07' => 'nave',
-        '08' => 'otro');
+        '08' => 'otro'
+    );
     private static $metros = array(
         '40' => '40 m2',
         '60' => '60 m2',
@@ -82,76 +93,87 @@ class DemandantesController extends AppController {
         'alq' => 'alquiler',
         'tra' => 'traspaso',
         'opc' => 'opción a compra',
-        'ren' => 'en rentabilidad');
+        'ren' => 'en rentabilidad'
+    );
 
-	private static $basesLegitimacion = [
-		'rc' => 'relación contractual',
-		'ce' => 'consentimiento explícito',
-		'il' => 'interés legítimo',
-		'ol' => 'obligación legal'];
+    private static $basesLegitimacion = [
+        'rc' => 'relación contractual',
+        'ce' => 'consentimiento explícito',
+        'il' => 'interés legítimo',
+        'ol' => 'obligación legal'
+    ];
 
-    private function getPaises() {
+    private function getPaises()
+    {
         $CI = $this;
         return $this->Alfa->getTypologyInfo('Pais', function () use ($CI) {
-                    return $CI->Pais->find('all', array('order' => 'description', 'callbacks' => false));
-                });
+            return $CI->Pais->find('all', array('order' => 'description', 'callbacks' => false));
+        });
     }
 
-    private function getEstadosConservacion() {
+    private function getEstadosConservacion()
+    {
         $CI = $this;
 
         return $this->Alfa->getTypologyInfo('EstadoConservacion', function () use ($CI) {
-                    return $CI->EstadoConservacion->find('all', array('order' => 'id', 'callbacks' => false));
-                });
+            return $CI->EstadoConservacion->find('all', array('order' => 'id', 'callbacks' => false));
+        });
     }
 
-    private function getHorariosContacto() {
+    private function getHorariosContacto()
+    {
         $CI = $this;
         return $this->Alfa->getTypologyInfo('HorarioContacto', function () use ($CI) {
-                    return $CI->HorarioContacto->find('all', array('order' => 'id', 'callbacks' => false));
-                });
+            return $CI->HorarioContacto->find('all', array('order' => 'id', 'callbacks' => false));
+        });
     }
 
-    private function getClasificacionesDemandante() {
+    private function getClasificacionesDemandante()
+    {
         $CI = $this;
         return $this->Alfa->getTypologyInfo('ClasificacionDemandante', function () use ($CI) {
-                    return $CI->ClasificacionDemandante->find('all', array('order' => 'id', 'callbacks' => false));
-                });
+            return $CI->ClasificacionDemandante->find('all', array('order' => 'id', 'callbacks' => false));
+        });
     }
 
-    private function getEstadosInmueble() {
+    private function getEstadosInmueble()
+    {
         $CI = $this;
         return $this->Alfa->getTypologyInfo('EstadoConservacion', function () use ($CI) {
-                    return $CI->EstadoConservacion->find('all', array('order' => 'id', 'callbacks' => false));
-                });
+            return $CI->EstadoConservacion->find('all', array('order' => 'id', 'callbacks' => false));
+        });
     }
 
-    private function getTiposEquipamiento() {
+    private function getTiposEquipamiento()
+    {
         $CI = $this;
         return $this->Alfa->getTypologyInfo('TipoEquipamiento', function () use ($CI) {
-                    return $CI->TipoEquipamiento->find('all', array('order' => 'id', 'callbacks' => false));
-                });
+            return $CI->TipoEquipamiento->find('all', array('order' => 'id', 'callbacks' => false));
+        });
     }
 
-    private function getTiposCalefaccion() {
+    private function getTiposCalefaccion()
+    {
         $CI = $this;
         return $this->Alfa->getTypologyInfo('TipoCalefaccion', function () use ($CI) {
-                    return $CI->TipoCalefaccion->find('all', array('order' => 'id', 'callbacks' => false));
-                });
+            return $CI->TipoCalefaccion->find('all', array('order' => 'id', 'callbacks' => false));
+        });
     }
 
-    private function getMediosCaptacion() {
+    private function getMediosCaptacion()
+    {
         $CI = $this;
 
         return $this->Alfa->getTypologyInfo('MedioCaptacion', function () use ($CI) {
-                    return $CI->MedioCaptacion->find('all', array(
-                        'order' => 'orden',
-                        'callbacks' => false
-                    ));
-                });
+            return $CI->MedioCaptacion->find('all', array(
+                'order' => 'orden',
+                'callbacks' => false
+            ));
+        });
     }
 
-    private function getSubtiposInmueble($tipo_inmueble_id) {
+    private function getSubtiposInmueble($tipo_inmueble_id)
+    {
 
         switch ($tipo_inmueble_id) {
             case '01': // Piso
@@ -187,15 +209,16 @@ class DemandantesController extends AppController {
         return $result;
     }
 
-    private function getMotivosBaja() {
+    private function getMotivosBaja()
+    {
         $CI = $this;
 
         return $this->Alfa->getTypologyInfo('MotivoBaja', function () use ($CI) {
-                    return $CI->MotivoBaja->find('all', array(
-                        'order' => 'id',
-                        'callbacks' => false
-                    ));
-                });
+            return $CI->MotivoBaja->find('all', array(
+                'order' => 'id',
+                'callbacks' => false
+            ));
+        });
     }
 
     /**
@@ -203,7 +226,8 @@ class DemandantesController extends AppController {
      * @param $info
      * @return array
      */
-    private function addDocumento($demandanteId, $info) {
+    private function addDocumento($demandanteId, $info)
+    {
 
         // Comprueba que se haya pasado una imagen
         if (empty($info)) {
@@ -244,7 +268,8 @@ class DemandantesController extends AppController {
      * @param $id
      * @param $demandanteId
      */
-    public function delDocumento($id, $demandanteId) {
+    public function delDocumento($id, $demandanteId)
+    {
         $this->layout = null;
         $this->autoRender = false;
         if ($this->request->is('ajax')) {
@@ -274,7 +299,8 @@ class DemandantesController extends AppController {
      * @param $id
      * @param $demandanteId
      */
-    public function updDocumento($id, $demandanteId) {
+    public function updDocumento($id, $demandanteId)
+    {
 
         $this->autoRender = false;
         $this->layout = null;
@@ -291,7 +317,8 @@ class DemandantesController extends AppController {
      * @param type $polygons
      * @return type
      */
-    private function __getGeomFromText($polygons) {
+    private function __getGeomFromText($polygons)
+    {
 
         $result = null;
 
@@ -329,7 +356,8 @@ class DemandantesController extends AppController {
     /**
      * @param $info
      */
-    private function enviarDocumentos($info) {
+    private function enviarDocumentos($info)
+    {
         if (!isset($_FILES['documentos'])) {
             return;
         }
@@ -388,7 +416,8 @@ class DemandantesController extends AppController {
     /**
      * @param $tipo_inmueble_id
      */
-    private function cargarInfoBusqueda($tipo_inmueble_id) {
+    private function cargarInfoBusqueda($tipo_inmueble_id)
+    {
         $this->set('tiposInmueble', array('' => '-- tipo --') + self::$tiposInmueble);
 
         $subtipos = array('' => '-- subtipo --');
@@ -417,7 +446,8 @@ class DemandantesController extends AppController {
     /**
      *
      */
-    public function index() {
+    public function index()
+    {
 
         if ($this->request->is('post')) {
             $this->passedArgs = $this->request->data;
@@ -482,18 +512,19 @@ class DemandantesController extends AppController {
 
         $this->set('info', $this->Paginator->paginate('Demandante', $search));
 
-		$log = $this->Demandante->getDataSource()->getLog();
+        $log = $this->Demandante->getDataSource()->getLog();
 
-		foreach ($log['log'] as $value) {
-			error_log('Query Demandantes: ' . $value['query']);
-		}
-		$log = null;
+        foreach ($log['log'] as $value) {
+            error_log('Query Demandantes: ' . $value['query']);
+        }
+        $log = null;
     }
 
     /**
      *
      */
-    public function add() {
+    public function add()
+    {
 
         if ($this->request->is('post')) {
             $info = $this->request->data;
@@ -523,7 +554,7 @@ class DemandantesController extends AppController {
             $agencia = $this->viewVars['agencia']['Agencia'];
             $this->request->data['Demandante']['pais_id'] = $agencia['pais_id'];
 
-            $tipo_inmueble_id = ( isset($this->request->data['Demanda']['tipo']) ) ? $this->request->data['Demanda']['tipo'] : '';
+            $tipo_inmueble_id = (isset($this->request->data['Demanda']['tipo'])) ? $this->request->data['Demanda']['tipo'] : '';
             $this->cargarInfoBusqueda($tipo_inmueble_id);
 
             $this->view = '/Demandantes/edit/';
@@ -533,7 +564,7 @@ class DemandantesController extends AppController {
             $this->view = '/Demandantes/view/';
         }
 
-		$this->set('basesLegitimacion', array('' => '-- base de legitimación --') + self::$basesLegitimacion);
+        $this->set('basesLegitimacion', array('' => '-- base de legitimación --') + self::$basesLegitimacion);
     }
 
     /**
@@ -541,7 +572,8 @@ class DemandantesController extends AppController {
      *
      * @return CakeResponse|void|null
      */
-    public function view($id = null) {
+    public function view($id = null)
+    {
 
         if (!isset($id)) {
             return $this->redirect(array('controller' => 'demandantes', 'url' => 'index'));
@@ -572,7 +604,11 @@ class DemandantesController extends AppController {
      *
      * @param type $id
      */
-    public function edit($id = null) {
+    public function edit($id = null)
+    {
+
+        $selectedTab = (isset($_REQUEST['selectedTab']))  ? $_REQUEST['selectedTab'] : 'tab1';
+        $this->set('selectedTab', $selectedTab);
 
         if ($this->request->is('post')) {
             $info = $this->request->data;
@@ -596,17 +632,17 @@ class DemandantesController extends AppController {
             if ($agencia['agente_asociado'] == 't') {
                 if ($info['Demandante']['motivo_baja_id'] == 'VA' && $info['Demandante']['motivo_baja_id'] != $lastInfo['Demandante']['motivo_baja_id']) {
 
-					// Envía Email a la Central
+                    // Envía Email a la Central
                     $referencia = $info['Demandante']['referencia'];
 
-					$this->enviarEmail([
-						'fromAddress' => 'central@alfainmobiliaria.com',
-						'fromName' => $agencia['numero_agencia'] . ' - ' . $agencia['nombre_agencia'],
-						'toAddress' => 'expansion@alfainmo.com',
-						'toName' => 'Central Alfa Inmobiliaria',
-						'subject' => 'Baja de demandante con referencia ' . $referencia . ' agencia ' . $agencia['numero_agencia'],
-						'content' => 'La agencia es agente asociado.'
-					]);
+                    $this->enviarEmail([
+                        'fromAddress' => 'central@alfainmobiliaria.com',
+                        'fromName' => $agencia['numero_agencia'] . ' - ' . $agencia['nombre_agencia'],
+                        'toAddress' => 'expansion@alfainmo.com',
+                        'toName' => 'Central Alfa Inmobiliaria',
+                        'subject' => 'Baja de demandante con referencia ' . $referencia . ' agencia ' . $agencia['numero_agencia'],
+                        'content' => 'La agencia es agente asociado.'
+                    ]);
                 }
             }
 
@@ -623,7 +659,7 @@ class DemandantesController extends AppController {
         $this->Session->write('Demandante.info', $info);
 
         $this->set('motivosBaja', $this->getMotivosBaja());
-		$this->set('basesLegitimacion', array('' => '-- base de legitimación --') + self::$basesLegitimacion);
+        $this->set('basesLegitimacion', array('' => '-- base de legitimación --') + self::$basesLegitimacion);
 
         $this->request->data = $info;
         $this->set('info', $info);

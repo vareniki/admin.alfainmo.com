@@ -1575,10 +1575,25 @@ class InmueblesController extends AppController {
 
                     $lastInfo = $this->Session->read('Inmueble.info');
 
+					// Ahora comprueba que si los honorarios se calculan en porcentaje estos honorarios no puedan ser más de 100
+					if (isset($info['Inmueble']['honor_agencia']) && (int) $info['Inmueble']['honor_agencia'] >= 100 && $info['Inmueble']['honor_agencia_unid'] != 'e') {
+						$info['Inmueble']['honor_agencia_unid'] = 'e';
+					}
+					if (isset($info['Inmueble']['honor_agencia_alq']) && (int) $info['Inmueble']['honor_agencia_alq'] >= 100 && $info['Inmueble']['honor_agencia_alq_unid'] != 'e') {
+						$info['Inmueble']['honor_agencia_alq_unid'] = 'e';
+					}
+					if (isset($info['Inmueble']['honor_compartidos']) && (int) $info['Inmueble']['honor_compartidos'] >= 100 && $info['Inmueble']['honor_compartidos_unid'] != 'e') {
+						$info['Inmueble']['honor_compartidos_unid'] = 'e';
+					}
+					if (isset($info['Inmueble']['honor_comprador']) && (int) $info['Inmueble']['honor_comprador'] >= 100 && $info['Inmueble']['honor_comprador_unid'] != 'e') {
+						$info['Inmueble']['honor_comprador_unid'] = 'e';
+					}
+
                     $this->salvarInmueble($info, $lastInfo);
                     $this->enviarFotos($info);
                     $this->enviarDocumentos($info);
                 }
+
             } else {
 
                 $this->setDangerFlash('No se han grabado los datos del inmueble, es posible que deba enviar menos imágenes de una sóla vez.');
@@ -1681,8 +1696,17 @@ class InmueblesController extends AppController {
 			unset($portales['23']);
 		}
 
-		if (isset($agencia['exp_facilitea']) && (int) $agencia['exp_facilitea'] != 1) {
+		if ((isset($agencia['exp_facilitea']) && (int) $agencia['exp_facilitea'] != 1)
+			|| !isset($agencia['exp_facilitea'])
+			|| !in_array($info['TipoInmueble']['id'], ['01', '02'])) {
+
 			unset($portales['25']);
+		}
+
+		if ((isset($agencia['exp_todopisos']) && (int) $agencia['exp_todopisos'] != 1)
+			|| !isset($agencia['exp_todopisos'])) {
+
+			unset($portales['26']);
 		}
 
         if ($info['TipoInmueble']['id'] == '08' && $info['Otro']['tipo_otro_id'] != '01') {

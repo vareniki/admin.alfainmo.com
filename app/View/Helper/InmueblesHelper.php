@@ -850,8 +850,8 @@ class InmueblesHelper extends Helper {
             $mCompartidos = '%';
 
         if ($hCompartidos > 0 && !empty($mCompartidos)) {
-            $pVenta = ($info['Inmueble']['precio_venta'] != null) ? $info['Inmueble']['precio_venta'] : 0;
-            $pTraspaso = ($info['Inmueble']['precio_traspaso'] != null) ? $info['Inmueble']['precio_traspaso'] : 0;
+            $pVenta = ($info['Inmueble']['precio_venta'] != null && $info['Inmueble']['es_venta'] == 't') ? $info['Inmueble']['precio_venta'] : 0;
+            $pTraspaso = ($info['Inmueble']['precio_traspaso'] != null  && $info['Inmueble']['es_traspaso'] == 't') ? $info['Inmueble']['precio_traspaso'] : 0;
             if ($pVenta == 0 && $pTraspaso > 0) {
                $pVenta = $pTraspaso;
             }
@@ -884,10 +884,15 @@ class InmueblesHelper extends Helper {
                 }
             }
 
-            $pAlquiler = ($info['Inmueble']['precio_alquiler'] != null) ? $info['Inmueble']['precio_alquiler'] : 0;
+            $pAlquiler = ($info['Inmueble']['precio_alquiler'] != null && $info['Inmueble']['es_alquiler'] == 't') ? $info['Inmueble']['precio_alquiler'] : 0;
             if ($pAlquiler > 0) {
-                $hAgencia = ($info['Inmueble']['honor_agencia_alq'] != null) ? $info['Inmueble']['honor_agencia_alq'] : 0;
-                $hUnid = $info['Inmueble']['honor_agencia_alq_unid'];
+				if ($pVenta > 0 || $pTraspaso > 0) {
+					$hAgencia = ($info['Inmueble']['honor_agencia_alq'] != null) ? $info['Inmueble']['honor_agencia_alq'] : 0;
+					$hUnid = $info['Inmueble']['honor_agencia_alq_unid'];
+				} else {
+					$hAgencia = ($info['Inmueble']['honor_agencia'] != null) ? $info['Inmueble']['honor_agencia'] : 0;
+					$hUnid = $info['Inmueble']['honor_agencia_unid'];
+				}
 
                 if ($hUnid == 'e') {
                     $result['hAgenciaA'] = $hAgencia;
@@ -916,5 +921,4 @@ class InmueblesHelper extends Helper {
         }
         return $result;
     }
-
 }

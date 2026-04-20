@@ -14,7 +14,7 @@ $this->start('header');
 <script type="text/javascript">
 
 	function ayudaProductoBancario() {
-		alert('Marcar esta opción si este inmueble pertenece a una cartera de inmuebles financieros, como SOLVIA, UCI, HAYA, SERVIHABITAT.');
+		alert('Marcar esta opción si este inmueble pertenece a una cartera de inmuebles bancarios, como SOLVIA, UCI, HAYA, SERVIHABITAT, o una comercialización conjunta a través de un promotor sin exclusividad en la venta.');
 	}
 
     var $traspasoCheck, tipoInmueble;
@@ -218,7 +218,7 @@ echo $this->App->horizontalRadio('Otro.tipo_otro_id', '<span>[*]</span> Subtipo:
         echo $this->Form->checkbox('Inmueble.es_promocion', array('value' => 't', 'label' => 'promoción obra nueva'));
         echo '</div>';
 		$placeholder = '<a href="javascript:ayudaProductoBancario()">+INFO</a>';
-		echo $this->Form->checkbox('Inmueble.es_activo_bancario', array('value' => 't', 'label' => "producto bancario&nbsp;&nbsp;$placeholder"));
+		echo $this->Form->checkbox('Inmueble.es_activo_bancario', array('value' => 't', 'label' => "comercialización conjunta/producto bancario&nbsp;&nbsp;$placeholder"));
         ?>
         <div class="oculto InmuebleTipoInmuebleId01">
             <?php echo $this->Form->checkbox('Piso.es_vpo', array('value' => 't', 'label' => 'vpo')); ?>

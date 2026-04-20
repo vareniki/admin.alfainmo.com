@@ -30,7 +30,7 @@ echo $this->Form->hidden('Nave.inmueble_id');
 	echo '</div>';
     echo $this->Form->checkbox('Inmueble.es_promocion', array('value' => 't', 'label' => 'promoción obra nueva'));
 	  $placeholder = '<a href="javascript:ayudaProductoBancario()">+INFO</a>';
-	  echo $this->Form->checkbox('Inmueble.es_activo_bancario', array('value' => 't', 'label' => "producto bancario&nbsp;&nbsp;$placeholder"));
+	  echo $this->Form->checkbox('Inmueble.es_activo_bancario', array('value' => 't', 'label' => "comercialización conjunta/producto bancario&nbsp;&nbsp;$placeholder"));
     ?>
   </div>
 </div>

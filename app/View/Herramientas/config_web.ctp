@@ -166,12 +166,13 @@ $this->end();
 
             echo $this->App->horizontalInput('Agencia.bweb_exc_oficinas',
                     'Excluir todos los inmuebles de la/s oficina/s:', ['maxlength' => 256, 'placeholder' => 'oficina u oficinas separadas por comas']);
-            echo '<hr>';
+            echo '<hr style="border-top: 1px solid #999; padding-bottom: 5px">';
             $txt = ' (para publicidad externa)';
-            echo $this->App->horizontalInput('Agencia.codigo_idealista', "C&oacute;digo Idealista: <span style='color:#BBB'>$txt</span>", ['maxlength' => 64]);
+            echo $this->App->horizontalInput('Agencia.codigo_idealista', "Volcado Idealista (Código ILC): <span style='color:#BBB'>$txt</span>", ['maxlength' => 64]);
 
 			echo $this->App->horizontalSelect('Agencia.exp_fotocasa', 'Volcado de exportación a Fotocasa: <a href="javascript:info_expFotocasa()">M&aacute;s&nbsp;info...</a>', $exp_fotocasa);
 			echo $this->App->horizontalSelect('Agencia.exp_facilitea', 'Volcado de exportación a Facilitea:', $exp_facilitea);
+			echo $this->App->horizontalSelect('Agencia.exp_todopisos', 'Volcado de exportación a TodoPisos:', $exp_todopisos);
             ?>
 			<hr style="margin: 5px 0">
 			<div class="form-group">

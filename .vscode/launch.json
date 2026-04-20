@@ -1,0 +1,49 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Listen for XDebug",
+            "type": "php",
+            "request": "launch",
+            "port": 9003,
+            "pathMapping": {
+                "/": "${workspaceFolder}/",
+                "/admin.alfainmo.com": "${workspaceFolder}/"
+            },
+            "log": false
+        },
+        {
+            "name": "Launch Browser with XDebug",
+            "type": "chrome",
+            "request": "launch",
+            "url": "http://localhost:8080/admin.alfainmo.com",
+            "webRoot": "${workspaceFolder}",
+            "runtimeArgs": [
+                "--remote-debugging-port=9222"
+            ]
+        },
+        {
+            "name": "XDebug + Browser",
+            "type": "php",
+            "request": "launch",
+            "port": 9003,
+            "pathMapping": {
+                "/": "${workspaceFolder}/",
+                "/admin.alfainmo.com": "${workspaceFolder}/"
+            },
+            "preLaunchTask": "open-browser",
+            "log": false
+        }
+    ],
+    "compounds": [
+        {
+            "name": "Listen XDebug + Open Browser",
+            "configurations": [
+                "Listen for XDebug",
+                "Launch Browser with XDebug"
+            ],
+            "preLaunchTask": "wait-for-debug",
+            "stopAll": true
+        }
+    ]
+}

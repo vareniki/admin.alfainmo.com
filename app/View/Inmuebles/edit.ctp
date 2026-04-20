@@ -32,7 +32,7 @@ echo $this->Html->script(['//code.jquery.com/ui/1.13.1/jquery-ui.min.js',
     }
 
 	function ayudaProductoBancario() {
-		alert('Marcar esta opción si este inmueble pertenece a una cartera de inmuebles financieros, como SOLVIA, UCI, HAYA, SERVIHABITAT.');
+		alert('Marcar esta opción si este inmueble pertenece a una cartera de inmuebles bancarios, como SOLVIA, UCI, HAYA, SERVIHABITAT, o una comercialización conjunta a través de un promotor sin exclusividad en la venta.');
 	}
 
     function alertaRentabilidad() {

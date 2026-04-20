@@ -212,6 +212,11 @@ class AgenciasController extends AppController
 			'1' => 'Exportar seleccionados',
 			'2' => 'Exportar todos']);
 
+		$this->set('exp_todopisos', [
+			'0' => 'No exportar',
+			'1' => 'Exportar seleccionados',
+			'2' => 'Exportar todos']);
+
 		$this->request->data = $info;
 
 		$this->set('info', $info);

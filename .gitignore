@@ -2,7 +2,11 @@
 #################################################
 /app/Config/database.php
 /app/tmp
-/lib/Cake/Console/Templates/skel/tmp/
+/app/Lib
+/app/Plugin
+/app/Test
+/app/Vendor
+/lib
 /plugins
 /vendors
 /build

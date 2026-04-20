@@ -41,7 +41,7 @@ echo $this->App->horizontalRadio('Chalet.tipo_chalet_id', '<span>[*]</span> Tipo
 	  </div>
 	  <?php
 	  $placeholder = '<a href="javascript:ayudaProductoBancario()">+INFO</a>';
-	  echo $this->Form->checkbox('Inmueble.es_activo_bancario', array('value' => 't', 'label' => "producto bancario&nbsp;&nbsp;$placeholder"));
+	  echo $this->Form->checkbox('Inmueble.es_activo_bancario', array('value' => 't', 'label' => "comercialización conjunta/producto bancario&nbsp;&nbsp;$placeholder"));
 	  ?>
   </div>
 </div>

@@ -315,7 +315,7 @@ echo $this->App->horizontalInput('Inmueble.llaves', 'Observaciones llaves:', arr
         <div class="col-xs-7 col-lg-8 col-sm-8"><p class="text-info" style="margin-bottom: 0"><em>use tecla "control" para seleccionar o desmarcar varios portales.</em></p></div>
     </div>
     <?php
-    $adicional = '<br><small><strong>Puede seleccionar hasta:<br>25 en Pisos.com.<br>1 Pisos.com exclusivo.<br>1 Pisos.com destacado.</strong></small>';
+    $adicional = '<br><small><strong>Puede seleccionar hasta:</strong><br>25 en Pisos.com + Indomio.<br>2 Pisos.com exclusivo.<br>2 Pisos.com destacado.</small>';
 	if (!isset($noMsgIdealista)) {
 		$adicional .= '<br><small><strong>Idealista Online:</strong> <a href="javascript:info_idealistaOnline()">M&aacute;s&nbsp;info...</a></small>';
 	}

@@ -506,8 +506,9 @@ class InmueblesInfoComponent extends SessionComponent {
         }
 
         // Cambio en honorarios compartidos (40)
-        if (!empty($info['Inmueble']['honor_compartidos']) && !empty($lastInfo['Inmueble']['honor_compartidos']) && $info['Inmueble']['honor_compartidos'] <> $lastInfo['Inmueble']['honor_compartidos']
-        ) {
+        if (!empty($info['Inmueble']['honor_compartidos'])
+			&& !empty($lastInfo['Inmueble']['honor_compartidos'])
+			&& $info['Inmueble']['honor_compartidos'] <> $lastInfo['Inmueble']['honor_compartidos']) {
 
             $result[] = [
                 'fecha' => date('Y-m-d H:i:s'),
@@ -521,8 +522,8 @@ class InmueblesInfoComponent extends SessionComponent {
         }
 
         // Cambio en observaciones honorarios  (48)
-        if (!empty($info['Inmueble']['observaciones_honorarios']) && $info['Inmueble']['observaciones_honorarios'] <> $lastInfo['Inmueble']['observaciones_honorarios']
-        ) {
+        if (!empty($info['Inmueble']['observaciones_honorarios'])
+			&& $info['Inmueble']['observaciones_honorarios'] <> $lastInfo['Inmueble']['observaciones_honorarios']) {
 
             $result[] = [
                 'fecha' => date('Y-m-d H:i:s'),
@@ -1209,8 +1210,6 @@ class InmueblesInfoComponent extends SessionComponent {
             $campos .= ', agente comercial';
             $result = false;
         }
-
-
 
         $datos = [
             'pais_id' => 'país',

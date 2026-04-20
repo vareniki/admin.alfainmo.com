@@ -44,15 +44,14 @@ $this->Html->css(['bootstrap.min.css', 'bootstrap-datetimepicker.min', 'alfainmo
                 margin: 0;
             }
 
-			<style>
-				 /* Estilos CSS */
-			 label.checkbox, label.radio {
-				 transition: background-color 0.5s ease;
-			 }
-			label.checkbox:hover, label.radio:hover {
-				background-color: #f2f2f2;
-			}
-		</style>
+	/* Estilos CSS */
+            label.checkbox, label.radio {
+                    transition: background-color 0.5s ease;
+            }
+           label.checkbox:hover, label.radio:hover {
+                   background-color: #f2f2f2;
+           }
+	</style>
 
         </style>
 

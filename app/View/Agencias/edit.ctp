@@ -206,9 +206,10 @@ if ($profile['is_central'] && !$profile['is_consultor']) {
         </div>
     </div>
     <?php
-    echo $this->App->horizontalInput('Agencia.codigo_idealista', 'C&oacute;digo Idealista:', ['maxlength' => 64]);
+    echo $this->App->horizontalInput('Agencia.codigo_idealista', 'Volcado Idealista (Código ILC):', ['maxlength' => 64]);
 	echo $this->App->horizontalSelect('Agencia.exp_fotocasa', 'Exportación a Fotocasa', $exp_fotocasa);
 	echo $this->App->horizontalSelect('Agencia.exp_facilitea', 'Exportación a Facilitea', $exp_facilitea);
+	echo $this->App->horizontalSelect('Agencia.exp_todopisos', 'Exportación a TodoPisos', $exp_todopisos);
     ?>
     <div class="row">
         <div class="col-xs-5 col-lg-4 col-sm-4"></div>
