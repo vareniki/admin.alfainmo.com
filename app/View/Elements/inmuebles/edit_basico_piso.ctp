@@ -4,63 +4,82 @@ echo $this->Form->hidden('Piso.inmueble_id');
 echo $this->App->horizontalRadio('Piso.tipo_piso_id', '<span>[*]</span> Tipo de piso:', $tiposPiso, array('required' => 'true'));
 ?>
 <div class="form-group">
-  <label class="control-label col-xs-5 col-lg-4 col-sm-4"><span>[*]</span> Operaci&oacute;n:</label>
-  <div class="controls col-xs-7 col-lg-8 col-sm-8" id="tipoOperacion" style="display: inline-block">
-    <?php
-    echo $this->Form->checkbox('Inmueble.es_venta', array('value' => 't', 'label' => 'venta'));
+	<label class="control-label col-xs-5 col-lg-4 col-sm-4"><span>[*]</span> Operaci&oacute;n:</label>
+	<div class="controls col-xs-7 col-lg-8 col-sm-8" id="tipoOperacion" style="display: inline-block">
+		<?php
+		echo $this->Form->checkbox('Inmueble.es_venta', array('value' => 't', 'label' => 'venta'));
 
-	echo '<div class="oculto InmuebleEsVenta">';
-	echo $this->Form->checkbox('Inmueble.es_nuda_propiedad', array('value' => 't', 'label' => 'venta - nuda propiedad'));
-	echo $this->Form->checkbox('Inmueble.es_proindiviso', array('value' => 't', 'label' => 'venta - proindiviso'));
-	echo '</div>';
-	?>
-	<div class="oculto InmuebleEsNudaPropiedad InmuebleEsProindiviso" style="color: #777; font-style: italic; margin: 5px 0">
+		echo '<div class="oculto InmuebleEsVenta">';
+		echo $this->Form->checkbox('Inmueble.es_nuda_propiedad', array('value' => 't', 'label' => 'venta - nuda propiedad'));
+		echo $this->Form->checkbox('Inmueble.es_proindiviso', array('value' => 't', 'label' => 'venta - proindiviso'));
+		echo '</div>';
+		?>
+		<div class="oculto InmuebleEsNudaPropiedad InmuebleEsProindiviso" style="color: #777; font-style: italic; margin: 5px 0">
 			Informa en el campo de «Descripción detallada» las condiciones de la Nuda Propiedad / Proindiviso
 		</div>
-	<?php
-    echo $this->Form->checkbox('Inmueble.es_alquiler', array('value' => 't', 'label' => 'alquiler'));
-    echo $this->Form->checkbox('Inmueble.es_opcion_compra', array('value' => 't', 'label' => 'opción a compra'));
-	echo '<div class="oculto InmuebleEsVenta">';
-	echo $this->Form->checkbox('Inmueble.en_rentabilidad', array('value' => 't', 'label' => 'en rentabilidad'));
-	?>
-	  <div style="color: #777; font-style: italic; margin-bottom: 5px">
-            <a href='javascript:alertaRentabilidad()'>+ INFO</a>
-	  </div>
-	  <?php
-	echo '</div>';
-    echo $this->Form->checkbox('Inmueble.es_promocion', array('value' => 't', 'label' => 'promoción obra nueva'));
-    echo $this->Form->checkbox('Piso.es_vpo', array('value' => 't', 'label' => 'vpo'));
-    ?>
-	  <div id="MensajeVPO" class="oculto" style="margin-top:5px">
-		  <div class="alert alert-warning" role="alert">
-			  Has marcado VPO. Este inmueble no se publicará en la Web de Alfa ni resto de portales.
-			  Deberás remitir a <a href="mailto:info@alfainmo.com">info@alfainmo.com</a> la documentación que acredite
-			  que se está publicando el inmueble dentro de los precios máximos autorizados por el organismo competente,
-			  para desfiltrar y publicar el inmueble.
-		  </div>
-	  </div>
-	  <?php
-	  $placeholder = '<a href="javascript:ayudaProductoBancario()">+INFO</a>';
-	  echo $this->Form->checkbox('Inmueble.es_activo_bancario', array('value' => 't', 'label' => "producto bancario&nbsp;&nbsp;$placeholder"));
-	  ?>
-  </div>
+		<?php
+		echo $this->Form->checkbox('Inmueble.es_alquiler', array('value' => 't', 'label' => 'alquiler'));
+		echo $this->Form->checkbox('Inmueble.es_opcion_compra', array('value' => 't', 'label' => 'opción a compra'));
+		echo '<div class="oculto InmuebleEsVenta">';
+		echo $this->Form->checkbox('Inmueble.en_rentabilidad', array('value' => 't', 'label' => 'en rentabilidad'));
+		?>
+		<div style="color: #777; font-style: italic; margin-bottom: 5px">
+			<a href='javascript:alertaRentabilidad()'>+ INFO</a>
+		</div>
+		<?php
+		echo '</div>';
+		echo $this->Form->checkbox('Inmueble.es_promocion', array('value' => 't', 'label' => 'promoción obra nueva'));
+		echo $this->Form->checkbox('Piso.es_vpo', array('value' => 't', 'label' => 'vpo'));
+		?>
+		<div id="MensajeVPO" class="oculto" style="margin-top:5px">
+			<div class="alert alert-warning" role="alert">
+				Has marcado VPO. Este inmueble no se publicará en la Web de Alfa ni resto de portales.
+				Deberás remitir a <a href="mailto:info@alfainmo.com">info@alfainmo.com</a> la documentación que acredite
+				que se está publicando el inmueble dentro de los precios máximos autorizados por el organismo competente,
+				para desfiltrar y publicar el inmueble.
+			</div>
+		</div>
+		<?php
+		$placeholder = '<a href="javascript:ayudaProductoBancario()">+INFO</a>';
+		echo $this->Form->checkbox('Inmueble.es_activo_bancario', array('value' => 't', 'label' => "comercialización conjunta/producto bancario&nbsp;&nbsp;$placeholder"));
+		?>
+	</div>
 </div>
 <?php
 echo $this->App->horizontalInput('Inmueble.nombre_promocion', '<span>[*]</span> Nombre de la promoción:', array(
-  'required' => true, 'maxlength' => 64, 'divClass' => 'oculto divEsPromocion'));
+	'required' => true,
+	'maxlength' => 64,
+	'divClass' => 'oculto divEsPromocion'
+));
 echo $this->App->horizontalInput('Inmueble.entrega_promocion', 'Entrega aproximada:', array(
-  'type' => 'text', 'maxlength' => 64, 'placeholder' => 'escriba una fecha aproximada de entrega', 'divClass' => 'oculto divEsPromocion'));
+	'type' => 'text',
+	'maxlength' => 64,
+	'placeholder' => 'escriba una fecha aproximada de entrega',
+	'divClass' => 'oculto divEsPromocion'
+));
 ?>
 
 <div class="oculto InmuebleEsVenta InmuebleEsAlquiler InmuebleEsOpcionCompra">
-  <br>
-  <?php
-  echo $this->App->horizontalInput('Inmueble.precio_venta', '<span>[*]</span> Precio de venta:', array(
-    'type' => 'number', 'required' => true, 'min' => 100, 'max' => 9999999999, 'divClass' => 'oculto InmuebleEsVenta InmuebleEsOpcionCompra', 'labelClass' => 'obligat'));
+	<br>
+	<?php
+	echo $this->App->horizontalInput('Inmueble.precio_venta', '<span>[*]</span> Precio de venta:', array(
+		'type' => 'number',
+		'required' => true,
+		'min' => 100,
+		'max' => 9999999999,
+		'divClass' => 'oculto InmuebleEsVenta InmuebleEsOpcionCompra',
+		'labelClass' => 'obligat'
+	));
 
-  echo $this->App->horizontalInput('Inmueble.precio_alquiler', '<span>[*]</span> Precio de alquiler:', array(
-    'type' => 'number', 'required' => true, 'min' => 10, 'max' => 9999999, 'divClass' => 'oculto InmuebleEsAlquiler InmuebleEsOpcionCompra', 'labelClass' => 'obligat'));
-  ?>
+	echo $this->App->horizontalInput('Inmueble.precio_alquiler', '<span>[*]</span> Precio de alquiler:', array(
+		'type' => 'number',
+		'required' => true,
+		'min' => 10,
+		'max' => 9999999,
+		'divClass' => 'oculto InmuebleEsAlquiler InmuebleEsOpcionCompra',
+		'labelClass' => 'obligat'
+	));
+	?>
 	<div class="oculto InmuebleEsAlquiler">
 		<div class="form-group">
 			<label class="control-label col-xs-5 col-lg-4 col-sm-4"></label>
@@ -73,10 +92,16 @@ echo $this->App->horizontalInput('Inmueble.entrega_promocion', 'Entrega aproxima
 		<div class="form-group">
 			<label class="control-label col-xs-5 col-lg-4 col-sm-4">&Iacute;ndice precio alquiler:</label>
 			<div class="controls col-xs-2 col-lg-2 col-sm-2">
-			<?php
-			echo $this->Form->input('Piso.i_precio_alquiler', array(
-					'type' => 'number', 'min' => 1, 'max' => '99', 'maxlength' => '2', 'class' => 'form-control', 'label' => false));
-			?>
+				<?php
+				echo $this->Form->input('Piso.i_precio_alquiler', array(
+					'type' => 'number',
+					'min' => 1,
+					'max' => '99',
+					'maxlength' => '2',
+					'class' => 'form-control',
+					'label' => false
+				));
+				?>
 			</div>
 			<div class="controls col-xs-5 col-lg-6 col-sm-6">
 				<a href="http://agenciahabitatge.gencat.cat/indexdelloguer/" target="_blank">(Consulta &Iacute;ndice de Precios M&aacute;ximo – S&Oacute;LO CATALU&Ntilde;A)</a>
@@ -92,9 +117,9 @@ echo $this->App->horizontalInput('Inmueble.entrega_promocion', 'Entrega aproxima
 			</div>
 		</div>
 	</div>
-<?php
-  echo $this->App->horizontalSelect('Inmueble.moneda_id', '<span>[*]</span> Moneda:', $monedas, array('labelClass' => 'obligat', 'style' => 'width:100px'));
-  ?>
+	<?php
+	echo $this->App->horizontalSelect('Inmueble.moneda_id', '<span>[*]</span> Moneda:', $monedas, array('labelClass' => 'obligat', 'style' => 'width:100px'));
+	?>
 	<hr>
 	<?php
 	echo $this->App->horizontalInput('Inmueble.precio_venta_ini', 'Precio de venta inicial:', array('divClass' => 'oculto InmuebleEsVenta InmuebleEsOpcionCompra', 'disabled' => 'disabled'));

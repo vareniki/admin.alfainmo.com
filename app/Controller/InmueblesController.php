@@ -3,7 +3,8 @@
 /**
  * Class InmueblesController
  */
-class InmueblesController extends AppController {
+class InmueblesController extends AppController
+{
 
     public $helpers = [
         'Html' => [
@@ -165,10 +166,10 @@ class InmueblesController extends AppController {
             'Inmueble.poblacion',
             'Inmueble.provincia',
             'Inmueble.fecha_baja',
-			'Inmueble.motivo_baja_id',
+            'Inmueble.motivo_baja_id',
             'Inmueble.fecha_captacion',
-			'Inmueble.ibi',
-			'Inmueble.basuras',
+            'Inmueble.ibi',
+            'Inmueble.basuras',
             'Inmueble.created',
             'Inmueble.updated',
             'Inmueble.modified',
@@ -241,7 +242,8 @@ class InmueblesController extends AppController {
      *
      * @return mixed
      */
-    private function getTiposInmueble() {
+    private function getTiposInmueble()
+    {
         $CI = $this;
 
         $tipos = $this->Alfa->getTypologyInfo('TipoInmueble', function () use ($CI) {
@@ -260,7 +262,8 @@ class InmueblesController extends AppController {
      *
      * @return array
      */
-    private function getSubtiposInmueble($tipo_inmueble_id) {
+    private function getSubtiposInmueble($tipo_inmueble_id)
+    {
         switch ($tipo_inmueble_id) {
             case '01': // Piso
                 $class = 'TipoPiso';
@@ -317,139 +320,152 @@ class InmueblesController extends AppController {
         return $result;
     }
 
-    private function getTiposPiso() {
+    private function getTiposPiso()
+    {
         $CI = $this;
 
         return $this->Alfa->getTypologyInfo('TipoPiso', function () use ($CI) {
-                    return $CI->TipoPiso->find('all', array(
-                        'order' => 'id',
-                        'callbacks' => false
-                    ));
-                });
+            return $CI->TipoPiso->find('all', array(
+                'order' => 'id',
+                'callbacks' => false
+            ));
+        });
     }
 
-    private function getTiposChalet() {
+    private function getTiposChalet()
+    {
         $CI = $this;
 
         return $this->Alfa->getTypologyInfo('TipoChalet', function () use ($CI) {
-                    return $CI->TipoChalet->find('all', array(
-                        'order' => 'id',
-                        'callbacks' => false
-                    ));
-                });
+            return $CI->TipoChalet->find('all', array(
+                'order' => 'id',
+                'callbacks' => false
+            ));
+        });
     }
 
-    private function getTiposGaraje() {
+    private function getTiposGaraje()
+    {
         $CI = $this;
 
         return $this->Alfa->getTypologyInfo('TipoGaraje', function () use ($CI) {
-                    return $CI->TipoGaraje->find('all', array(
-                        'order' => 'id',
-                        'callbacks' => false
-                    ));
-                });
+            return $CI->TipoGaraje->find('all', array(
+                'order' => 'id',
+                'callbacks' => false
+            ));
+        });
     }
 
-    private function getTiposOficina() {
+    private function getTiposOficina()
+    {
         $CI = $this;
 
         return $this->Alfa->getTypologyInfo('TipoOficina', function () use ($CI) {
-                    return $CI->TipoOficina->find('all', array(
-                        'order' => 'id',
-                        'callbacks' => false
-                    ));
-                });
+            return $CI->TipoOficina->find('all', array(
+                'order' => 'id',
+                'callbacks' => false
+            ));
+        });
     }
 
-    private function getPaises() {
+    private function getPaises()
+    {
         $CI = $this;
 
         return $this->Alfa->getTypologyInfo('Pais', function () use ($CI) {
-                    return $CI->Pais->find('all', array(
-                        'order' => 'description',
-                        'callbacks' => false
-                    ));
-                });
+            return $CI->Pais->find('all', array(
+                'order' => 'description',
+                'callbacks' => false
+            ));
+        });
     }
 
-    private function getTiposTerreno() {
+    private function getTiposTerreno()
+    {
         $CI = $this;
 
         return $this->Alfa->getTypologyInfo('TipoTerreno', function () use ($CI) {
-                    return $CI->TipoTerreno->find('all', array(
-                        'order' => 'id',
-                        'callbacks' => false
-                    ));
-                });
+            return $CI->TipoTerreno->find('all', array(
+                'order' => 'id',
+                'callbacks' => false
+            ));
+        });
     }
 
-    private function getTiposOtro() {
+    private function getTiposOtro()
+    {
         $CI = $this;
 
         return $this->Alfa->getTypologyInfo('TipoOtro', function () use ($CI) {
-                    return $CI->TipoOtro->find('all', array(
-                        'order' => 'orden',
-                        'callbacks' => false
-                    ));
-                });
+            return $CI->TipoOtro->find('all', array(
+                'order' => 'orden',
+                'callbacks' => false
+            ));
+        });
     }
 
-    private function getInteriorExterior() {
+    private function getInteriorExterior()
+    {
         $CI = $this;
 
         return $this->Alfa->getTypologyInfo('InteriorExterior', function () use ($CI) {
-                    return $CI->InteriorExterior->find('all', array(
-                        'order' => 'id',
-                        'callbacks' => false
-                    ));
-                });
+            return $CI->InteriorExterior->find('all', array(
+                'order' => 'id',
+                'callbacks' => false
+            ));
+        });
     }
 
-    private function getTiposOrientacion() {
+    private function getTiposOrientacion()
+    {
         $CI = $this;
 
         return $this->Alfa->getTypologyInfo('TipoOrientacion', function () use ($CI) {
-                    return $CI->TipoOrientacion->find('all', array(
-                        'order' => 'id',
-                        'callbacks' => false
-                    ));
-                });
+            return $CI->TipoOrientacion->find('all', array(
+                'order' => 'id',
+                'callbacks' => false
+            ));
+        });
     }
 
-    private function getEstadosConservacion() {
+    private function getEstadosConservacion()
+    {
         $CI = $this;
 
         return $this->Alfa->getTypologyInfo('EstadoConservacion', function () use ($CI) {
-                    return $CI->EstadoConservacion->find('all', array(
-                        'order' => 'id',
-                        'callbacks' => false
-                    ));
-                });
+            return $CI->EstadoConservacion->find('all', array(
+                'order' => 'id',
+                'callbacks' => false
+            ));
+        });
     }
 
-    private function getTiposAA() {
+    private function getTiposAA()
+    {
         $CI = $this;
 
         return $this->Alfa->getTypologyInfo('TipoAA', function () use ($CI) {
-                    return $CI->TipoAA->find('all', array(
-                        'order' => 'id',
-                        'callbacks' => false
-                    ));
-                });
+            return $CI->TipoAA->find('all', array(
+                'order' => 'id',
+                'callbacks' => false
+            ));
+        });
     }
 
-    private function getTiposCalefaccion() {
+    private function getTiposCalefaccion()
+    {
         $CI = $this;
 
         return $this->Alfa->getTypologyInfo('TipoCalefaccion', function () use ($CI) {
-                    return $CI->TipoCalefaccion->find('all', array(
-                        'order' => 'id',
-                        'callbacks' => false
-                    ));
-                });
+            return $CI->TipoCalefaccion->find('all', array(
+                'order' => 'id',
+                'callbacks' => false
+            ));
+        });
     }
 
-    private function getSubtiposCalefaccion() {
+    private function getSubtiposCalefaccion()
+    {
         $result = array();
         $all = $this->SubtipoCalefaccion->find('all', array(
             'order' => 'description',
@@ -463,84 +479,92 @@ class InmueblesController extends AppController {
         return $result;
     }
 
-    private function getTiposAguaCaliente() {
+    private function getTiposAguaCaliente()
+    {
         $CI = $this;
 
         return $this->Alfa->getTypologyInfo('TipoAguaCaliente', function () use ($CI) {
-                    return $CI->TipoAguaCaliente->find('all', array(
-                        'order' => 'id',
-                        'callbacks' => false
-                    ));
-                });
+            return $CI->TipoAguaCaliente->find('all', array(
+                'order' => 'id',
+                'callbacks' => false
+            ));
+        });
     }
 
-    private function getTiposEquipamiento() {
+    private function getTiposEquipamiento()
+    {
         $CI = $this;
 
         return $this->Alfa->getTypologyInfo('TipoEquipamiento', function () use ($CI) {
-                    return $CI->TipoEquipamiento->find('all', array(
-                        'order' => 'id',
-                        'callbacks' => false
-                    ));
-                });
+            return $CI->TipoEquipamiento->find('all', array(
+                'order' => 'id',
+                'callbacks' => false
+            ));
+        });
     }
 
-    private function getTiposSuelo() {
+    private function getTiposSuelo()
+    {
         $CI = $this;
 
         return $this->Alfa->getTypologyInfo('TipoSuelo', function () use ($CI) {
-                    return $CI->TipoSuelo->find('all', array(
-                        'order' => 'id',
-                        'callbacks' => false
-                    ));
-                });
+            return $CI->TipoSuelo->find('all', array(
+                'order' => 'id',
+                'callbacks' => false
+            ));
+        });
     }
 
-    private function getTiposPuerta() {
+    private function getTiposPuerta()
+    {
         $CI = $this;
 
         return $this->Alfa->getTypologyInfo('TipoPuerta', function () use ($CI) {
-                    return $CI->TipoPuerta->find('all', array(
-                        'order' => 'id',
-                        'callbacks' => false
-                    ));
-                });
+            return $CI->TipoPuerta->find('all', array(
+                'order' => 'id',
+                'callbacks' => false
+            ));
+        });
     }
 
-    private function getTiposVentana() {
+    private function getTiposVentana()
+    {
         $CI = $this;
 
         return $this->Alfa->getTypologyInfo('TipoVentana', function () use ($CI) {
-                    return $CI->TipoVentana->find('all', array(
-                        'order' => 'id',
-                        'callbacks' => false
-                    ));
-                });
+            return $CI->TipoVentana->find('all', array(
+                'order' => 'id',
+                'callbacks' => false
+            ));
+        });
     }
 
-    private function getTiposTendedero() {
+    private function getTiposTendedero()
+    {
         $CI = $this;
 
         return $this->Alfa->getTypologyInfo('TipoTendedero', function () use ($CI) {
-                    return $CI->TipoTendedero->find('all', array(
-                        'order' => 'id',
-                        'callbacks' => false
-                    ));
-                });
+            return $CI->TipoTendedero->find('all', array(
+                'order' => 'id',
+                'callbacks' => false
+            ));
+        });
     }
 
-    private function getCalifEnergeticas() {
+    private function getCalifEnergeticas()
+    {
         $CI = $this;
 
         return $this->Alfa->getTypologyInfo('CalificacionEnergetica', function () use ($CI) {
-                    return $CI->CalificacionEnergetica->find('all', [
-                        'order' => 'id',
-                        'callbacks' => false
-                    ]);
-                });
+            return $CI->CalificacionEnergetica->find('all', [
+                'order' => 'id',
+                'callbacks' => false
+            ]);
+        });
     }
 
-    private function getCalifEmisiones() {
+    private function getCalifEmisiones()
+    {
         $califEnergeticas = $this->getCalifEnergeticas();
         unset($califEnergeticas['10']);
         unset($califEnergeticas['00']);
@@ -548,72 +572,79 @@ class InmueblesController extends AppController {
         return $califEnergeticas;
     }
 
-    private function getTiposCableado() {
+    private function getTiposCableado()
+    {
         $CI = $this;
 
         return $this->Alfa->getTypologyInfo('TipoCableado', function () use ($CI) {
-                    return $CI->TipoCableado->find('all', array(
-                        'order' => 'id',
-                        'callbacks' => false
-                    ));
-                });
+            return $CI->TipoCableado->find('all', array(
+                'order' => 'id',
+                'callbacks' => false
+            ));
+        });
     }
 
-    private function getPlantasPiso() {
+    private function getPlantasPiso()
+    {
         $CI = $this;
 
         return $this->Alfa->getTypologyInfo('PlantaPiso', function () use ($CI) {
-                    return $CI->PlantaPiso->find('all', array(
-                        'order' => 'order_by',
-                        'callbacks' => false
-                    ));
-                });
+            return $CI->PlantaPiso->find('all', array(
+                'order' => 'order_by',
+                'callbacks' => false
+            ));
+        });
     }
 
-    private function getPuertasPiso() {
+    private function getPuertasPiso()
+    {
         $CI = $this;
 
         return $this->Alfa->getTypologyInfo('PuertaPiso', function () use ($CI) {
-                    return $CI->PuertaPiso->find('all', array(
-                        'order' => 'order_by',
-                        'callbacks' => false
-                    ));
-                });
+            return $CI->PuertaPiso->find('all', array(
+                'order' => 'order_by',
+                'callbacks' => false
+            ));
+        });
     }
 
-    private function getLocalizacionesLocal() {
+    private function getLocalizacionesLocal()
+    {
         $CI = $this;
 
         return $this->Alfa->getTypologyInfo('LocalizacionLocal', function () use ($CI) {
-                    return $CI->LocalizacionLocal->find('all', array(
-                        'order' => 'id',
-                        'callbacks' => false
-                    ));
-                });
+            return $CI->LocalizacionLocal->find('all', array(
+                'order' => 'id',
+                'callbacks' => false
+            ));
+        });
     }
 
-    private function getHorariosContacto() {
+    private function getHorariosContacto()
+    {
         $CI = $this;
 
         return $this->Alfa->getTypologyInfo('HorarioContacto', function () use ($CI) {
-                    return $CI->HorarioContacto->find('all', array(
-                        'order' => 'id',
-                        'callbacks' => false
-                    ));
-                });
+            return $CI->HorarioContacto->find('all', array(
+                'order' => 'id',
+                'callbacks' => false
+            ));
+        });
     }
 
-    private function getTiposImagen() {
+    private function getTiposImagen()
+    {
         return $this->TipoImagen->find('all', array(
-                    'order' => 'description',
-                    'callbacks' => false,
-                    'conditions' => array(
-                        'id >=' => '01'
-                    )
+            'order' => 'description',
+            'callbacks' => false,
+            'conditions' => array(
+                'id >=' => '01'
+            )
         ));
     }
 
-    private function getTiposContrato() {
+    private function getTiposContrato()
+    {
         $CI = $this;
 
         $tiposContrato = $this->Alfa->getTypologyInfo('TipoContrato', function () use ($CI) {
@@ -626,87 +657,95 @@ class InmueblesController extends AppController {
         return $tiposContrato;
     }
 
-    private function getTiposParvenca() {
+    private function getTiposParvenca()
+    {
         $CI = $this;
 
         return $this->Alfa->getTypologyInfo('TipoParvenca', function () use ($CI) {
-                    return $CI->TipoParvenca->find('all', array(
-                        'order' => 'id',
-                        'callbacks' => false
-                    ));
-                });
+            return $CI->TipoParvenca->find('all', array(
+                'order' => 'id',
+                'callbacks' => false
+            ));
+        });
     }
 
-    private function getMediosCaptacion() {
+    private function getMediosCaptacion()
+    {
         $CI = $this;
 
         return $this->Alfa->getTypologyInfo('MedioCaptacion', function () use ($CI) {
-                    return $CI->MedioCaptacion->find('all', array(
-                        'order' => 'orden',
-                        'callbacks' => false
-                    ));
-                });
+            return $CI->MedioCaptacion->find('all', array(
+                'order' => 'orden',
+                'callbacks' => false
+            ));
+        });
     }
 
-    private function getMotivosBaja() {
+    private function getMotivosBaja()
+    {
         $CI = $this;
 
         return $this->Alfa->getTypologyInfo('MotivoBaja', function () use ($CI) {
-                    return $CI->MotivoBaja->find('all', array(
-                        'order' => 'id',
-                        'callbacks' => false
-                    ));
-                });
+            return $CI->MotivoBaja->find('all', array(
+                'order' => 'id',
+                'callbacks' => false
+            ));
+        });
     }
 
-    private function getEstadosInmueble() {
+    private function getEstadosInmueble()
+    {
         $CI = $this;
 
         return $this->Alfa->getTypologyInfo('EstadoInmueble', function () use ($CI) {
-                    return $CI->EstadoInmueble->find('all', array(
-                        'order' => 'id',
-                        'callbacks' => false
-                    ));
-                });
+            return $CI->EstadoInmueble->find('all', array(
+                'order' => 'id',
+                'callbacks' => false
+            ));
+        });
     }
 
-    private function getClasificacionesEdificio() {
+    private function getClasificacionesEdificio()
+    {
         $CI = $this;
 
         return $this->Alfa->getTypologyInfo('ClasificacionEdificio', function () use ($CI) {
-                    return $CI->ClasificacionEdificio->find('all', ['order' => 'id', 'callbacks' => false]);
-                });
+            return $CI->ClasificacionEdificio->find('all', ['order' => 'id', 'callbacks' => false]);
+        });
     }
 
-    private function getPortales() {
+    private function getPortales()
+    {
         $CI = $this;
 
         return $this->Alfa->getTypologyInfo('Portal', function () use ($CI) {
-                    return $CI->Portal->find('all', array(
-                        'order' => 'orden',
-                        'callbacks' => false,
-                        'conditions' => array(
-                            'incluir' => 't'
-                        )
-                    ));
-                });
+            return $CI->Portal->find('all', array(
+                'order' => 'orden',
+                'callbacks' => false,
+                'conditions' => array(
+                    'incluir' => 't'
+                )
+            ));
+        });
     }
 
-    private function getNoPortales() {
+    private function getNoPortales()
+    {
         $CI = $this;
 
         return $this->Alfa->getTypologyInfo('Portal', function () use ($CI) {
-                    return $CI->Portal->find('all', array(
-                        'order' => 'orden',
-                        'callbacks' => false,
-                        'conditions' => array(
-                            'excluir' => 't'
-                        )
-                    ));
-                }, false);
+            return $CI->Portal->find('all', array(
+                'order' => 'orden',
+                'callbacks' => false,
+                'conditions' => array(
+                    'excluir' => 't'
+                )
+            ));
+        }, false);
     }
 
-    private function getPortalesNo00($isCentral) {
+    private function getPortalesNo00($isCentral)
+    {
         $CI = $this;
 
         return $this->Alfa->getTypologyInfo('Portal', function () use ($CI, $isCentral) {
@@ -728,21 +767,23 @@ class InmueblesController extends AppController {
         }, false);
     }
 
-    private function getCentralPortales() {
+    private function getCentralPortales()
+    {
         $CI = $this;
 
         return $this->Alfa->getTypologyInfo('Portal', function () use ($CI) {
-			return $CI->Portal->find('all', array(
-				'order' => 'orden',
-				'callbacks' => false,
-				'conditions' => [
-					'central' => 't'
-				]
-			));
-		}, false);
+            return $CI->Portal->find('all', array(
+                'order' => 'orden',
+                'callbacks' => false,
+                'conditions' => [
+                    'central' => 't'
+                ]
+            ));
+        }, false);
     }
 
-    private static function remove_emoji($string) {
+    private static function remove_emoji($string)
+    {
         // Match Enclosed Alphanumeric Supplement
         $regex_alphanumeric = '/[\x{1F100}-\x{1F1FF}]/u';
         $clear_string = preg_replace($regex_alphanumeric, '', $string);
@@ -781,18 +822,19 @@ class InmueblesController extends AppController {
      *
      * @return mixed
      */
-    public function getPoblaciones($provincia_id) {
+    public function getPoblaciones($provincia_id)
+    {
         $CI = $this;
 
         return $this->Alfa->getTypologyInfo('Poblacion', function () use ($CI, $provincia_id) {
-                    return $CI->Poblacion->find('all', [
-                        'order' => 'Poblacion.description',
-                        'callbacks' => false,
-                        'conditions' => [
-                            'provincia_id' => $provincia_id
-                        ]
-                    ]);
-                }, false);
+            return $CI->Poblacion->find('all', [
+                'order' => 'Poblacion.description',
+                'callbacks' => false,
+                'conditions' => [
+                    'provincia_id' => $provincia_id
+                ]
+            ]);
+        }, false);
     }
 
     /**
@@ -802,7 +844,8 @@ class InmueblesController extends AppController {
      *
      * @return null
      */
-    private function salvarInmueble($info, $lastInfo = null) {
+    private function salvarInmueble($info, $lastInfo = null)
+    {
 
         if (!isset($info['Inmueble']['id']) || empty($info['Inmueble']['id'])) {
             $id = null;
@@ -817,9 +860,13 @@ class InmueblesController extends AppController {
             $agente = isset($this->viewVars['agente']['Agente']) ? $this->viewVars['agente']['Agente'] : [];
 
             $cambios = $this->InmueblesInfo->getActualizacionCambios(
-                    $info, $lastInfo, $agencia, $agente,
-                    ($this->request->data['_checkdup'] == '1'),
-                    $this->getSubtiposInmueble($info['Inmueble']['tipo_inmueble_id']));
+                $info,
+                $lastInfo,
+                $agencia,
+                $agente,
+                ($this->request->data['_checkdup'] == '1'),
+                $this->getSubtiposInmueble($info['Inmueble']['tipo_inmueble_id'])
+            );
 
             if (!empty($cambios)) {
                 $this->Evento->saveMany($cambios);
@@ -847,8 +894,14 @@ class InmueblesController extends AppController {
             }
 
             $campos = [
-                'nombre_calle', 'observaciones', 'descripcion', 'descripcion_abreviada',
-                'nombre_colaborador', 'observaciones_pvi', 'observaciones_honorarios'];
+                'nombre_calle',
+                'observaciones',
+                'descripcion',
+                'descripcion_abreviada',
+                'nombre_colaborador',
+                'observaciones_pvi',
+                'observaciones_honorarios'
+            ];
 
             // Elimina caracteres no latinos
             foreach ($campos as $campo) {
@@ -1007,26 +1060,27 @@ class InmueblesController extends AppController {
             // Envía Email en caso de baja y agente asociado
             if ($agencia['agente_asociado'] == 't') {
                 if (($info['Inmueble']['motivo_baja_id'] == 'VA' && $info['Inmueble']['motivo_baja_id'] != $lastInfo['Inmueble']['motivo_baja_id'])
-				|| ($info['Inmueble']['estado_inmueble_id'] == '03' && $info['Inmueble']['estado_inmueble_id'] != $lastInfo['Inmueble']['estado_inmueble_id'])) {
+                    || ($info['Inmueble']['estado_inmueble_id'] == '03' && $info['Inmueble']['estado_inmueble_id'] != $lastInfo['Inmueble']['estado_inmueble_id'])
+                ) {
                     // Envía Email a la Central
                     $referencia = $info['Inmueble']['referencia'];
 
-					if ($info['Inmueble']['motivo_baja_id'] == 'VA') {
-						$asunto = 'Baja de inmueble con referencia ' . $referencia . ' agencia ' . $agencia['numero_agencia'];
-						$mensaje = 'La agencia que ha causado la baja del inmueble es agente asociado.';
-					} else {
-						$asunto = 'Reserva de inmueble con referencia ' . $referencia . ' agencia ' . $agencia['numero_agencia'];
-						$mensaje = 'La agencia que ha causado la reserva del inmueble es agente asociado.';
-					}
+                    if ($info['Inmueble']['motivo_baja_id'] == 'VA') {
+                        $asunto = 'Baja de inmueble con referencia ' . $referencia . ' agencia ' . $agencia['numero_agencia'];
+                        $mensaje = 'La agencia que ha causado la baja del inmueble es agente asociado.';
+                    } else {
+                        $asunto = 'Reserva de inmueble con referencia ' . $referencia . ' agencia ' . $agencia['numero_agencia'];
+                        $mensaje = 'La agencia que ha causado la reserva del inmueble es agente asociado.';
+                    }
 
-					$this->enviarEmail([
-						'fromAddress' => 'central@alfainmobiliaria.com',
-						'fromName' => $agencia['numero_agencia'] . ' - ' . $agencia['nombre_agencia'],
-						'toAddress' => 'expansion@alfainmo.com',
-						'toName' => 'Central Alfa Inmobiliaria',
-						'subject' => $asunto,
-						'content' => $mensaje
-					]);
+                    $this->enviarEmail([
+                        'fromAddress' => 'central@alfainmobiliaria.com',
+                        'fromName' => $agencia['numero_agencia'] . ' - ' . $agencia['nombre_agencia'],
+                        'toAddress' => 'expansion@alfainmo.com',
+                        'toName' => 'Central Alfa Inmobiliaria',
+                        'subject' => $asunto,
+                        'content' => $mensaje
+                    ]);
                 }
             }
         } catch (Exception $ex) {
@@ -1043,7 +1097,8 @@ class InmueblesController extends AppController {
      * @param
      *            $info
      */
-    private function editInmueble_piso($info) {
+    private function editInmueble_piso($info)
+    {
         $this->set('tiposPiso', $this->getTiposPiso());
 
         $this->set('interiorExterior', $this->getInteriorExterior());
@@ -1069,7 +1124,8 @@ class InmueblesController extends AppController {
      *
      * @param $info
      */
-    private function editInmueble_chalet($info) {
+    private function editInmueble_chalet($info)
+    {
         $this->set('tiposChalet', $this->getTiposChalet());
 
         $this->set('interiorExterior', $this->getInteriorExterior());
@@ -1093,7 +1149,8 @@ class InmueblesController extends AppController {
      *
      * @param $info
      */
-    private function editInmueble_local($info) {
+    private function editInmueble_local($info)
+    {
         $this->set('estadosConservacion', $this->getEstadosConservacion());
         $this->set('tiposAA', $this->getTiposAA());
         $this->set('tiposCalefaccion', $this->getTiposCalefaccion());
@@ -1113,7 +1170,8 @@ class InmueblesController extends AppController {
      *
      * @param $info
      */
-    private function editInmueble_oficina($info) {
+    private function editInmueble_oficina($info)
+    {
         $this->set('tiposOficina', $this->getTiposOficina());
 
         $this->set('interiorExterior', $this->getInteriorExterior());
@@ -1138,7 +1196,8 @@ class InmueblesController extends AppController {
      *
      * @param $info
      */
-    private function editInmueble_garaje($info) {
+    private function editInmueble_garaje($info)
+    {
         $this->set('tiposGaraje', $this->getTiposGaraje());
     }
 
@@ -1149,7 +1208,8 @@ class InmueblesController extends AppController {
      *
      * @return void
      */
-    private function editInmueble_terreno($info) {
+    private function editInmueble_terreno($info)
+    {
         $this->set('tiposTerreno', $this->getTiposTerreno());
     }
 
@@ -1157,7 +1217,8 @@ class InmueblesController extends AppController {
      *
      * @param $info
      */
-    private function editInmueble_nave($info) {
+    private function editInmueble_nave($info)
+    {
         $this->set('estadosConservacion', $this->getEstadosConservacion());
         $this->set('tiposAA', $this->getTiposAA());
         $this->set('tiposCalefaccion', $this->getTiposCalefaccion());
@@ -1173,7 +1234,8 @@ class InmueblesController extends AppController {
         $this->set('califEmisiones', $this->getCalifEmisiones());
     }
 
-    private static function getUrl($url) {
+    private static function getUrl($url)
+    {
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_URL, $url);
         curl_setopt($ch, CURLOPT_COOKIEJAR, "cookie.txt");
@@ -1196,7 +1258,8 @@ class InmueblesController extends AppController {
         return $result;
     }
 
-    private function editInmueble_otro($info) {
+    private function editInmueble_otro($info)
+    {
         $tiposOtro = $this->getTiposOtro();
         foreach ($tiposOtro as $key => $value) {
             $tiposOtro[$key] = str_replace('propiedad', 'resto de propiedades', $value);
@@ -1220,7 +1283,8 @@ class InmueblesController extends AppController {
      *
      * @return void
      */
-    public function add() {
+    public function add()
+    {
 
         $tipos = $this->getTiposInmueble();
         $tipos['08'] = 'otros (habitación, trastero, edificio, hotel...)';
@@ -1241,7 +1305,8 @@ class InmueblesController extends AppController {
 
     /**
      */
-    public function index() {
+    public function index()
+    {
         if ($this->request->is('post')) {
             $this->passedArgs = $this->request->data;
             $this->Session->write("inmueblesSearch", $this->request->data);
@@ -1267,15 +1332,15 @@ class InmueblesController extends AppController {
 
         $this->set('paises', array(
             '' => '-- país --'
-                ) + $this->getPaises());
+        ) + $this->getPaises());
 
         $this->set('tiposInmueble', array(
             '' => '-- tipo inmueble --'
-                ) + self::$tiposInmueble_desc);
+        ) + self::$tiposInmueble_desc);
         $this->set('subtiposInmueble', $subtipos);
         $this->set('operaciones', array(
             '' => '-- operación --'
-                ) + self::$operaciones);
+        ) + self::$operaciones);
         $this->set('maximoAnios', array(
             '' => '-- años --',
             'on' => 'obra nueva',
@@ -1299,32 +1364,32 @@ class InmueblesController extends AppController {
         ));
         $this->set('estadosConservacion', array(
             '' => '-- conservación --'
-                ) + self::getEstadosConservacion());
+        ) + self::getEstadosConservacion());
 
         $this->set('tiposEquipamiento', array(
             '' => '-- equipamiento --'
-                ) + $this->getTiposEquipamiento());
+        ) + $this->getTiposEquipamiento());
         $this->set('tiposCalefaccion', array(
             '' => '-- calefacción --'
-                ) + $this->getTiposCalefaccion());
+        ) + $this->getTiposCalefaccion());
         $this->set('estadosInmueble', array(
             '' => '-- estado --'
-                ) + $this->getEstadosInmueble());
+        ) + $this->getEstadosInmueble());
         $this->set('tiposContrato', array(
             '' => '-- encargo --'
-                ) + $this->getTiposContrato());
+        ) + $this->getTiposContrato());
         $this->set('calidadPrecio', array(
             '' => '-- calidad / precio --'
-                ) + self::$calidadPrecio);
+        ) + self::$calidadPrecio);
         $this->set('motivosBaja', array(
             '' => '-- motivo de baja --'
-                ) + $this->getMotivosBaja());
+        ) + $this->getMotivosBaja());
         $this->set('plantasPiso', $this->getPlantasPiso());
         $this->set('metros', self::$metros);
 
         $this->set('agentes', array(
             '' => '-- agente --'
-                ) + $this->getAllAgentesAgencia());
+        ) + $this->getAllAgentesAgencia());
 
         $portales = $this->getPortalesNo00($this->isCentral());
 
@@ -1343,7 +1408,7 @@ class InmueblesController extends AppController {
 
         $this->set('portales', array(
             '' => '-- portales --'
-                ) + $portales);
+        ) + $portales);
 
         $search = $this->InmueblesInfo->crearBusqueda($this->request->data, $agencia, $this->isCentral());
 
@@ -1412,7 +1477,8 @@ class InmueblesController extends AppController {
      *
      * @param $id
      */
-    public function view($id = null) {
+    public function view($id = null)
+    {
         /*
          * Comprueba si se le pasa un parámetro ($id). En caso de que se le pase dicho parámetro reinicia y obtiene la última página.
          * Si no, entonces busca los parámetros por "post"
@@ -1446,8 +1512,10 @@ class InmueblesController extends AppController {
 
         // Comprueba si hay destacados
         $agencia = $this->viewVars['agencia']['Agencia'];
-        $destacado = $this->InmuebleDestacado->find('first',
-                ['conditions' => ['InmuebleDestacado.inmueble_id' => $id, 'InmuebleDestacado.agencia_id' => $agencia['id']]]);
+        $destacado = $this->InmuebleDestacado->find(
+            'first',
+            ['conditions' => ['InmuebleDestacado.inmueble_id' => $id, 'InmuebleDestacado.agencia_id' => $agencia['id']]]
+        );
         if (!empty($destacado)) {
             $destacadoWeb = ($destacado['InmuebleDestacado']['destacado_web'] != null) ? $destacado['InmuebleDestacado']['destacado_web'] : 'f';
         } else {
@@ -1455,12 +1523,12 @@ class InmueblesController extends AppController {
         }
         $this->set('destacadoWeb', $destacadoWeb);
 
-		// Comprueba si actualmente está publicado en Web
-		$numero_agencia = $info['Inmueble']['numero_agencia'];
-		$codigo = $info['Inmueble']['codigo'];
-		$sql = "SELECT count(*) AS total FROM v_inmuebles_web WHERE numero_agencia=$numero_agencia AND codigo=$codigo";
-		$result = $this->Inmueble->query($sql);
-		$total = $result[0][0]['total'];
+        // Comprueba si actualmente está publicado en Web
+        $numero_agencia = $info['Inmueble']['numero_agencia'];
+        $codigo = $info['Inmueble']['codigo'];
+        $sql = "SELECT count(*) AS total FROM v_inmuebles_web WHERE numero_agencia=$numero_agencia AND codigo=$codigo";
+        $result = $this->Inmueble->query($sql);
+        $total = $result[0][0]['total'];
 
         $this->set('visibleEnWeb', $total > 0);
     }
@@ -1469,7 +1537,8 @@ class InmueblesController extends AppController {
      *
      * @param $id
      */
-    public function edit($id = null) {
+    public function edit($id = null)
+    {
         /*
          * Comprueba si se le pasa un parámetro ($id). En caso de que se le pase dicho parámetro reinicia
          * y obtiene la última página. Si no, entonces busca los parámetros por "post"
@@ -1490,7 +1559,6 @@ class InmueblesController extends AppController {
                     $nuevoInmueble = true;
                     $lastInfo = $this->Session->read('Inmueble.info');
                     $id = $this->salvarInmueble($info, $lastInfo);
-
                 } else {
 
                     /*
@@ -1514,27 +1582,27 @@ class InmueblesController extends AppController {
 
                         // Si los datos obligatorios son correctos y el estado anterior es '01' o '05' entonces comprueba la NO existencia de duplicados
                         if ($aceptar_estado && ($info['_estado_inmueble_id'] == '01' || $info['_estado_inmueble_id'] == '05')) {
-							// No compares los activos bancarios.
-							if (empty($info['Inmueble']['es_activo_bancario']) || $info['Inmueble']['es_activo_bancario'] != 't') {
+                            // No compares los activos bancarios.
+                            if (empty($info['Inmueble']['es_activo_bancario']) || $info['Inmueble']['es_activo_bancario'] != 't') {
 
-								$conditions = $this->InmueblesInfo->getDuplicadosSql($info);
-								if (!empty($conditions)) {
-									$found = $this->Inmueble->find('first', array(
-										'conditions' => $conditions,
-										'fields' => [
-											'Inmueble.numero_agencia',
-											'Inmueble.codigo'
-										],
-										'recursive' => 0,
-										'callbacks' => false
-									));
+                                $conditions = $this->InmueblesInfo->getDuplicadosSql($info);
+                                if (!empty($conditions)) {
+                                    $found = $this->Inmueble->find('first', array(
+                                        'conditions' => $conditions,
+                                        'fields' => [
+                                            'Inmueble.numero_agencia',
+                                            'Inmueble.codigo'
+                                        ],
+                                        'recursive' => 0,
+                                        'callbacks' => false
+                                    ));
 
-									if (!empty($found)) {
-										$this->setDangerFlash('Duplicado con referencia ' . $found['Inmueble']['numero_agencia'] . '/' . $found['Inmueble']['codigo']);
-										$aceptar_estado = false;
-									}
-								}
-							}
+                                    if (!empty($found)) {
+                                        $this->setDangerFlash('Duplicado con referencia ' . $found['Inmueble']['numero_agencia'] . '/' . $found['Inmueble']['codigo']);
+                                        $aceptar_estado = false;
+                                    }
+                                }
+                            }
                         }
 
                         if (!$aceptar_estado) {
@@ -1567,7 +1635,7 @@ class InmueblesController extends AppController {
                                 ]);
 
                                 if (!empty($found)) {
-                                    $this->setDangerFlash('Posible duplicado con referencia ' . $found['Inmueble']['numero_agencia'] . '/' . $found['Inmueble']['codigo'] . '. Ignorar si es producto bancario.');
+                                    $this->setDangerFlash('Posible duplicado con referencia ' . $found['Inmueble']['numero_agencia'] . '/' . $found['Inmueble']['codigo'] . '. Ignorar si es comercialización conjunta/producto bancario.');
                                 }
                             }
                         }
@@ -1575,25 +1643,24 @@ class InmueblesController extends AppController {
 
                     $lastInfo = $this->Session->read('Inmueble.info');
 
-					// Ahora comprueba que si los honorarios se calculan en porcentaje estos honorarios no puedan ser más de 100
-					if (isset($info['Inmueble']['honor_agencia']) && (int) $info['Inmueble']['honor_agencia'] >= 100 && $info['Inmueble']['honor_agencia_unid'] != 'e') {
-						$info['Inmueble']['honor_agencia_unid'] = 'e';
-					}
-					if (isset($info['Inmueble']['honor_agencia_alq']) && (int) $info['Inmueble']['honor_agencia_alq'] >= 100 && $info['Inmueble']['honor_agencia_alq_unid'] != 'e') {
-						$info['Inmueble']['honor_agencia_alq_unid'] = 'e';
-					}
-					if (isset($info['Inmueble']['honor_compartidos']) && (int) $info['Inmueble']['honor_compartidos'] >= 100 && $info['Inmueble']['honor_compartidos_unid'] != 'e') {
-						$info['Inmueble']['honor_compartidos_unid'] = 'e';
-					}
-					if (isset($info['Inmueble']['honor_comprador']) && (int) $info['Inmueble']['honor_comprador'] >= 100 && $info['Inmueble']['honor_comprador_unid'] != 'e') {
-						$info['Inmueble']['honor_comprador_unid'] = 'e';
-					}
+                    // Ahora comprueba que si los honorarios se calculan en porcentaje estos honorarios no puedan ser más de 100
+                    if (isset($info['Inmueble']['honor_agencia']) && (int) $info['Inmueble']['honor_agencia'] >= 100 && $info['Inmueble']['honor_agencia_unid'] != 'e') {
+                        $info['Inmueble']['honor_agencia_unid'] = 'e';
+                    }
+                    if (isset($info['Inmueble']['honor_agencia_alq']) && (int) $info['Inmueble']['honor_agencia_alq'] >= 100 && $info['Inmueble']['honor_agencia_alq_unid'] != 'e') {
+                        $info['Inmueble']['honor_agencia_alq_unid'] = 'e';
+                    }
+                    if (isset($info['Inmueble']['honor_compartidos']) && (int) $info['Inmueble']['honor_compartidos'] >= 100 && $info['Inmueble']['honor_compartidos_unid'] != 'e') {
+                        $info['Inmueble']['honor_compartidos_unid'] = 'e';
+                    }
+                    if (isset($info['Inmueble']['honor_comprador']) && (int) $info['Inmueble']['honor_comprador'] >= 100 && $info['Inmueble']['honor_comprador_unid'] != 'e') {
+                        $info['Inmueble']['honor_comprador_unid'] = 'e';
+                    }
 
                     $this->salvarInmueble($info, $lastInfo);
                     $this->enviarFotos($info);
                     $this->enviarDocumentos($info);
                 }
-
             } else {
 
                 $this->setDangerFlash('No se han grabado los datos del inmueble, es posible que deba enviar menos imágenes de una sóla vez.');
@@ -1631,7 +1698,14 @@ class InmueblesController extends AppController {
         }
 
         $this->request->data = $this->InmueblesInfo->depurarInfoInmueble($info, [
-            'TipoSuelo', 'TipoPuerta', 'TipoVentana', 'Portal', 'NoPortal', 'CentralPortal', 'ClasificacionEdificio']);
+            'TipoSuelo',
+            'TipoPuerta',
+            'TipoVentana',
+            'Portal',
+            'NoPortal',
+            'CentralPortal',
+            'ClasificacionEdificio'
+        ]);
 
         if (isset($info['referer'])) {
             $this->request->data['referer'] = $info['referer'];
@@ -1655,14 +1729,14 @@ class InmueblesController extends AppController {
 
         $this->set('calidadPrecio', self::$calidadPrecio);
 
-		$tiposContrato = $this->getTiposContrato();
-		if ($info['Inmueble']['es_venta'] !== 't') {
-			unset($tiposContrato['AI']);
-			unset($tiposContrato['LC']);
-			unset($tiposContrato['PV']);
-		}
+        $tiposContrato = $this->getTiposContrato();
+        if ($info['Inmueble']['es_venta'] !== 't') {
+            unset($tiposContrato['AI']);
+            unset($tiposContrato['LC']);
+            unset($tiposContrato['PV']);
+        }
 
-		$this->set('tiposContrato', $tiposContrato);
+        $this->set('tiposContrato', $tiposContrato);
 
         $portales = $this->getPortales();
         $noPortales = $this->getNoPortales();
@@ -1692,22 +1766,24 @@ class InmueblesController extends AppController {
             }
         }
 
-		if (isset($agencia['exp_fotocasa']) && (int) $agencia['exp_fotocasa'] != 1) {
-			unset($portales['23']);
-		}
+        if (isset($agencia['exp_fotocasa']) && (int) $agencia['exp_fotocasa'] != 1) {
+            unset($portales['23']);
+        }
 
-		if ((isset($agencia['exp_facilitea']) && (int) $agencia['exp_facilitea'] != 1)
-			|| !isset($agencia['exp_facilitea'])
-			|| !in_array($info['TipoInmueble']['id'], ['01', '02'])) {
+        if ((isset($agencia['exp_facilitea']) && (int) $agencia['exp_facilitea'] != 1)
+            || !isset($agencia['exp_facilitea'])
+            || !in_array($info['TipoInmueble']['id'], ['01', '02'])
+        ) {
 
-			unset($portales['25']);
-		}
+            unset($portales['25']);
+        }
 
-		if ((isset($agencia['exp_todopisos']) && (int) $agencia['exp_todopisos'] != 1)
-			|| !isset($agencia['exp_todopisos'])) {
+        if ((isset($agencia['exp_todopisos']) && (int) $agencia['exp_todopisos'] != 1)
+            || !isset($agencia['exp_todopisos'])
+        ) {
 
-			unset($portales['26']);
-		}
+            unset($portales['26']);
+        }
 
         if ($info['TipoInmueble']['id'] == '08' && $info['Otro']['tipo_otro_id'] != '01') {
             unset($portales['11']);
@@ -1727,29 +1803,30 @@ class InmueblesController extends AppController {
         }
 
         if (($info['Inmueble']['es_promocion'] == 't' || $estadoInmueble == '03') ||
-                $info['TipoInmueble']['id'] == '08' && $info['Otro']['tipo_otro_id'] != '01' && $info['Otro']['tipo_otro_id'] != '03' && $info['Otro']['tipo_otro_id'] != '05') {
+            $info['TipoInmueble']['id'] == '08' && $info['Otro']['tipo_otro_id'] != '01' && $info['Otro']['tipo_otro_id'] != '03' && $info['Otro']['tipo_otro_id'] != '05'
+        ) {
 
             // Idealista
             unset($portales['01']);
             unset($portales['13']);
             unset($portales['16']);
             unset($portales['19']);
-			unset($portales['24']);
+            unset($portales['24']);
 
             if (isset($portales['05'])) {
                 unset($portales['05']);
                 unset($noPortales['05']);
             }
-			$this->set('noMsgIdealista', true);
+            $this->set('noMsgIdealista', true);
         }
 
         if (empty($agencia['codigo_idealista']) && $agencia['numero_agencia'] > 1) {
             unset($portales['13']);
             unset($portales['16']);
             unset($portales['19']);
-			unset($portales['24']);
+            unset($portales['24']);
 
-			$this->set('noMsgIdealista', true);
+            $this->set('noMsgIdealista', true);
         }
 
         if ($info['TipoInmueble']['id'] == '08' && $info['Otro']['tipo_otro_id'] != '01' && $info['Otro']['tipo_otro_id'] != '03') {
@@ -1806,9 +1883,13 @@ class InmueblesController extends AppController {
         $this->set('noBotones', 'S');
 
         // Comprueba si hay destacados
-        $destacado = $this->InmuebleDestacado->find('first',
-                ['conditions' => ['InmuebleDestacado.inmueble_id' => $id,
-                        'InmuebleDestacado.agencia_id' => $agencia['id']]]);
+        $destacado = $this->InmuebleDestacado->find(
+            'first',
+            ['conditions' => [
+                'InmuebleDestacado.inmueble_id' => $id,
+                'InmuebleDestacado.agencia_id' => $agencia['id']
+            ]]
+        );
 
         if (!empty($destacado)) {
             $destacadoWeb = ($destacado['InmuebleDestacado']['destacado_web'] != null) ? $destacado['InmuebleDestacado']['destacado_web'] : 'f';
@@ -1826,7 +1907,8 @@ class InmueblesController extends AppController {
      *
      * @return int
      */
-    public function image($tam = 'm', $img = null) {
+    public function image($tam = 'm', $img = null)
+    {
         $config = Configure::read('alfainmo');
         $folder = $config['images.path'];
 
@@ -1865,7 +1947,8 @@ class InmueblesController extends AppController {
      * @param type $info
      * @return type
      */
-    private function enviarFotos($info) {
+    private function enviarFotos($info)
+    {
         if (!isset($_FILES['fotos'])) {
             return;
         }
@@ -1906,7 +1989,8 @@ class InmueblesController extends AppController {
      * @param type $info
      * @return type
      */
-    private function enviarDocumentos($info) {
+    private function enviarDocumentos($info)
+    {
         if (!isset($_FILES['documentos'])) {
             return;
         }
@@ -1963,24 +2047,25 @@ class InmueblesController extends AppController {
         }
     }
 
-	/**
-	 * Subir una foto (nueva)
-	 */
+    /**
+     * Subir una foto (nueva)
+     */
 
-	public function addFoto2($inmuebleId) {
-		$this->layout = null;
-		$this->autoRender = false;
-		if ($this->request->is('ajax')) {
-
-		}
-	}
+    public function addFoto2($inmuebleId)
+    {
+        $this->layout = null;
+        $this->autoRender = false;
+        if ($this->request->is('ajax')) {
+        }
+    }
 
     /**
      * Subir una imagen
      *
      * @param $inmuebleId
      */
-    public function addFoto($inmuebleId) {
+    public function addFoto($inmuebleId)
+    {
         $this->layout = null;
         $this->autoRender = false;
         if ($this->request->is('ajax')) {
@@ -2049,7 +2134,8 @@ class InmueblesController extends AppController {
      * @param type $id
      * @param type $inmuebleId
      */
-    public function delFoto($id, $inmuebleId) {
+    public function delFoto($id, $inmuebleId)
+    {
         $this->layout = null;
         $this->autoRender = false;
         if ($this->request->is('ajax')) {
@@ -2073,7 +2159,8 @@ class InmueblesController extends AppController {
      * @param type $id
      * @param type $inmuebleId
      */
-    public function rotarFoto($id, $inmuebleId) {
+    public function rotarFoto($id, $inmuebleId)
+    {
         $this->layout = null;
         $this->autoRender = false;
         if ($this->request->is('ajax')) {
@@ -2095,7 +2182,8 @@ class InmueblesController extends AppController {
      * @param type $idInmueble
      * @param type $idsFotos
      */
-    public function sortFotos($idInmueble, $idsFotos) {
+    public function sortFotos($idInmueble, $idsFotos)
+    {
         $this->layout = null;
         $this->autoRender = false;
         if ($this->request->is('ajax')) {
@@ -2111,7 +2199,8 @@ class InmueblesController extends AppController {
      *
      * @param type $idFoto
      */
-    public function updFoto($idFoto) {
+    public function updFoto($idFoto)
+    {
         $this->autoRender = false;
         $this->layout = null;
         if ($this->request->is('ajax') && $this->request->is('post')) {
@@ -2130,7 +2219,8 @@ class InmueblesController extends AppController {
      * @param type $id
      * @param type $inmuebleId
      */
-    public function delDocumento($id, $inmuebleId) {
+    public function delDocumento($id, $inmuebleId)
+    {
         $this->layout = null;
         $this->autoRender = false;
         if ($this->request->is('ajax')) {
@@ -2154,7 +2244,8 @@ class InmueblesController extends AppController {
      * @param type $id
      * @param type $inmuebleId
      */
-    public function updDocumento($id, $inmuebleId) {
+    public function updDocumento($id, $inmuebleId)
+    {
         $this->autoRender = false;
         $this->layout = null;
         if ($this->request->is('ajax') && $this->request->is('post')) {
@@ -2176,7 +2267,8 @@ class InmueblesController extends AppController {
      *
      * @return null|string
      */
-    public function fichaEscaparate($id, $orientacion) {
+    public function fichaEscaparate($id, $orientacion)
+    {
         $this->autoRender = false;
         $this->layout = null;
         $this->response->type('application/rtf');
@@ -2221,7 +2313,8 @@ class InmueblesController extends AppController {
      * @param type $lng
      * @return bool
      */
-    private static function getaddress($lat, $lng) {
+    private static function getaddress($lat, $lng)
+    {
         $url = 'https://maps.googleapis.com/maps/api/geocode/json?latlng=' . trim($lat) . ',' . trim($lng) . '&sensor=false';
         $json = @file_get_contents($url);
         $data = json_decode($json);
@@ -2239,7 +2332,8 @@ class InmueblesController extends AppController {
      * @param type $oficina
      * @return type
      */
-    public function leer_inmuebles($oficina = null) {
+    public function leer_inmuebles($oficina = null)
+    {
         if ($oficina == null) {
             $this->set('info_array', array());
 

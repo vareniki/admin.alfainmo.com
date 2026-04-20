@@ -4,34 +4,46 @@ echo $this->Form->hidden('Terreno.inmueble_id');
 echo $this->App->horizontalRadio('Terreno.tipo_terreno_id', '<span>[*]</span> Tipo de terreno:', $tiposTerreno, array('required' => 'true'));
 ?>
 <div class="form-group">
-  <label class="control-label col-xs-5 col-lg-4 col-sm-4"><span>[*]</span> Operaci&oacute;n:</label>
-  <div class="controls col-xs-2 col-lg-8 col-sm-8" id="tipoOperacion" style="display: inline-block">
-    <?php
-    echo $this->Form->checkbox('Inmueble.es_venta', array('value' => 't', 'label' => 'venta'));
-    echo $this->Form->checkbox('Inmueble.es_alquiler', array('value' => 't', 'label' => 'alquiler'));
-    echo $this->Form->checkbox('Inmueble.es_opcion_compra', array('value' => 't', 'label' => 'opción a compra'));
-	echo '<div class="oculto InmuebleEsVenta">';
-	echo $this->Form->checkbox('Inmueble.en_rentabilidad', array('value' => 't', 'label' => 'en rentabilidad'));
-	?>
-	  <div style="color: #777; font-style: italic; margin-bottom: 5px">
-		<a href='javascript:alertaRentabilidad()'>+ INFO</a>
-	  </div>
-	  <?php
-	  $placeholder = '<a href="javascript:ayudaProductoBancario()">+INFO</a>';
-	  echo $this->Form->checkbox('Inmueble.es_activo_bancario', array('value' => 't', 'label' => "producto bancario&nbsp;&nbsp;$placeholder"));
-	echo '</div>';
-    ?>
-  </div>
+	<label class="control-label col-xs-5 col-lg-4 col-sm-4"><span>[*]</span> Operaci&oacute;n:</label>
+	<div class="controls col-xs-2 col-lg-8 col-sm-8" id="tipoOperacion" style="display: inline-block">
+		<?php
+		echo $this->Form->checkbox('Inmueble.es_venta', array('value' => 't', 'label' => 'venta'));
+		echo $this->Form->checkbox('Inmueble.es_alquiler', array('value' => 't', 'label' => 'alquiler'));
+		echo $this->Form->checkbox('Inmueble.es_opcion_compra', array('value' => 't', 'label' => 'opción a compra'));
+		echo '<div class="oculto InmuebleEsVenta">';
+		echo $this->Form->checkbox('Inmueble.en_rentabilidad', array('value' => 't', 'label' => 'en rentabilidad'));
+		?>
+		<div style="color: #777; font-style: italic; margin-bottom: 5px">
+			<a href='javascript:alertaRentabilidad()'>+ INFO</a>
+		</div>
+		<?php
+		$placeholder = '<a href="javascript:ayudaProductoBancario()">+INFO</a>';
+		echo $this->Form->checkbox('Inmueble.es_activo_bancario', array('value' => 't', 'label' => "comercialización conjunta/producto bancario&nbsp;&nbsp;$placeholder"));
+		echo '</div>';
+		?>
+	</div>
 </div>
 <div class="oculto InmuebleEsVenta InmuebleEsAlquiler InmuebleEsOpcionCompra">
-  <br>
-  <?php
-  echo $this->App->horizontalInput('Inmueble.precio_venta', '<span>[*]</span> Precio de venta:', array(
-    'type' => 'number', 'required' => true, 'min' => 100, 'max' => 9999999999, 'divClass' => 'oculto InmuebleEsVenta InmuebleEsOpcionCompra', 'labelClass' => 'obligat'));
+	<br>
+	<?php
+	echo $this->App->horizontalInput('Inmueble.precio_venta', '<span>[*]</span> Precio de venta:', array(
+		'type' => 'number',
+		'required' => true,
+		'min' => 100,
+		'max' => 9999999999,
+		'divClass' => 'oculto InmuebleEsVenta InmuebleEsOpcionCompra',
+		'labelClass' => 'obligat'
+	));
 
-  echo $this->App->horizontalInput('Inmueble.precio_alquiler', '<span>[*]</span> Precio de alquiler:', array(
-    'type' => 'number', 'required' => true, 'min' => 100, 'max' => 9999999, 'divClass' => 'oculto InmuebleEsAlquiler InmuebleEsOpcionCompra', 'labelClass' => 'obligat'));
-  ?>
+	echo $this->App->horizontalInput('Inmueble.precio_alquiler', '<span>[*]</span> Precio de alquiler:', array(
+		'type' => 'number',
+		'required' => true,
+		'min' => 100,
+		'max' => 9999999,
+		'divClass' => 'oculto InmuebleEsAlquiler InmuebleEsOpcionCompra',
+		'labelClass' => 'obligat'
+	));
+	?>
 	<div class="oculto InmuebleEsAlquiler">
 		<div class="form-group">
 			<label class="control-label col-xs-5 col-lg-4 col-sm-4"></label>
@@ -43,8 +55,8 @@ echo $this->App->horizontalRadio('Terreno.tipo_terreno_id', '<span>[*]</span> Ti
 		</div>
 	</div>
 	<?php
-  echo $this->App->horizontalSelect('Inmueble.moneda_id', '<span>[*]</span> Moneda:', $monedas, array('labelClass' => 'obligat', 'style' => 'width:100px'));
-  ?>
+	echo $this->App->horizontalSelect('Inmueble.moneda_id', '<span>[*]</span> Moneda:', $monedas, array('labelClass' => 'obligat', 'style' => 'width:100px'));
+	?>
 	<hr>
 	<?php
 	echo $this->App->horizontalInput('Inmueble.precio_venta_ini', 'Precio de venta inicial:', array('divClass' => 'oculto InmuebleEsVenta InmuebleEsOpcionCompra', 'disabled' => 'disabled'));
