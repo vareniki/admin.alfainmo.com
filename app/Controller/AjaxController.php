@@ -1,7 +1,8 @@
 <?php
 
 App::uses('CakeEmail', 'Network/Email');
-class AjaxController extends AppController {
+class AjaxController extends AppController
+{
 
     public $helpers = [
         'Html' => ['className' => 'TwitterBootstrap.BootstrapHtml'],
@@ -13,34 +14,54 @@ class AjaxController extends AppController {
         'Inmuebles'
     ];
     public $uses = [
-        'Agencia', 'Propietario', 'Demandante', 'Inmueble', 'Evento', 'Zona', 'TipoChalet', 'TipoGaraje', 'TipoOficina', 'TipoPiso',
-        'TipoTerreno', 'TipoOtro', 'Poblacion', 'Provincia', 'TipoContrato', 'EstadoInmueble', 'SolicitudVisita', 'InmuebleDestacado'];
+        'Agencia',
+        'Propietario',
+        'Demandante',
+        'Inmueble',
+        'Evento',
+        'Zona',
+        'TipoChalet',
+        'TipoGaraje',
+        'TipoOficina',
+        'TipoPiso',
+        'TipoTerreno',
+        'TipoOtro',
+        'Poblacion',
+        'Provincia',
+        'TipoContrato',
+        'EstadoInmueble',
+        'SolicitudVisita',
+        'InmuebleDestacado'
+    ];
 
     /**
      * @return mixed
      */
-    private function getTiposContrato() {
+    private function getTiposContrato()
+    {
         $CI = $this;
         return $this->Alfa->getTypologyInfo('TipoContrato', function () use ($CI) {
-                    return $CI->TipoContrato->find('all', array('order' => 'id', 'callbacks' => false));
-                });
+            return $CI->TipoContrato->find('all', array('order' => 'id', 'callbacks' => false));
+        });
     }
 
     /**
      * @return mixed
      */
-    private function getTiposEstado() {
+    private function getTiposEstado()
+    {
         $CI = $this;
         return $this->Alfa->getTypologyInfo('EstadoInmueble', function () use ($CI) {
-                    return $CI->EstadoInmueble->find('all', array('order' => 'id', 'callbacks' => false));
-                });
+            return $CI->EstadoInmueble->find('all', array('order' => 'id', 'callbacks' => false));
+        });
     }
 
     /**
      * @param $conditions
      * @return mixed
      */
-    private function getEventos($conditions, $cambios = false) {
+    private function getEventos($conditions, $cambios = false)
+    {
 
         if (!$this->isCentral()) {
             $agenciaId = $this->viewVars['agencia']['Agencia']['id'];
@@ -60,7 +81,8 @@ class AjaxController extends AppController {
             'recursive' => 1,
             'order' => 'fecha DESC',
             'conditions' => $conditions,
-            'fields' => ['Evento.*',
+            'fields' => [
+                'Evento.*',
                 'Agencia.id',
                 'Agencia.numero_agencia',
                 'Agencia.nombre_agencia',
@@ -79,7 +101,8 @@ class AjaxController extends AppController {
                 'Inmueble.id',
                 'Inmueble.numero_agencia',
                 'Inmueble.codigo',
-                'TipoEvento.*']
+                'TipoEvento.*'
+            ]
         ]);
         return $eventos;
     }
@@ -88,7 +111,8 @@ class AjaxController extends AppController {
      * @param null $request
      * @param null $response
      */
-    public function __construct($request = null, $response = null) {
+    public function __construct($request = null, $response = null)
+    {
         parent::__construct($request, $response);
         $this->layout = 'ajax';
     }
@@ -96,7 +120,8 @@ class AjaxController extends AppController {
     /**
      *
      */
-    public function buscarRefCatastral() {
+    public function buscarRefCatastral()
+    {
         if (!$this->request->is('ajax')) {
             return;
         }
@@ -105,7 +130,8 @@ class AjaxController extends AppController {
     /**
      *
      */
-    public function getDemandantesOficina() {
+    public function getDemandantesOficina()
+    {
 
         if (!$this->request->is('ajax')) {
             return;
@@ -117,9 +143,10 @@ class AjaxController extends AppController {
         $agencia_id = $this->viewVars['agencia']['Agencia']['id'];
 
         $subcond = array('OR' => array(
-                'Demandante.nombre_contacto LIKE' => "%$q%",
-                'Demandante.telefono1_contacto LIKE' => "%$q%",
-                'Demandante.telefono2_contacto LIKE' => "%$q%"));
+            'Demandante.nombre_contacto LIKE' => "%$q%",
+            'Demandante.telefono1_contacto LIKE' => "%$q%",
+            'Demandante.telefono2_contacto LIKE' => "%$q%"
+        ));
 
         $conditions = array($subcond, 'Demandante.agencia_id' => $agencia_id);
         if ($altas) {
@@ -145,8 +172,10 @@ class AjaxController extends AppController {
                 'Demandante.telefono2_contacto',
                 'Demandante.dni',
                 'Demandante.horario_contacto_id',
-                'Demandante.fecha_baja'),
-            'conditions' => $conditions));
+                'Demandante.fecha_baja'
+            ),
+            'conditions' => $conditions
+        ));
 
         $this->set('items', $items);
     }
@@ -154,7 +183,8 @@ class AjaxController extends AppController {
     /**
      *
      */
-    public function getInmueblesAlta() {
+    public function getInmueblesAlta()
+    {
         if (!$this->request->is('ajax')) {
             return;
         }
@@ -171,9 +201,10 @@ class AjaxController extends AppController {
         } else {
 
             $conditions = array('OR' => array(
-                    'Inmueble.poblacion LIKE ' => "%$q%",
-                    'Inmueble.provincia LIKE ' => "%$q%",
-                    'Inmueble.nombre_calle LIKE ' => "%$q%"));
+                'Inmueble.poblacion LIKE ' => "%$q%",
+                'Inmueble.provincia LIKE ' => "%$q%",
+                'Inmueble.nombre_calle LIKE ' => "%$q%"
+            ));
         }
 
         //$conditions['Inmueble.agencia_id'] = $agencia_id;
@@ -204,7 +235,8 @@ class AjaxController extends AppController {
                 'Inmueble.provincia',
                 'Inmueble.nombre_calle',
                 'Agencia.nombre_agencia',
-                'Agencia.numero_agencia'),
+                'Agencia.numero_agencia'
+            ),
             'conditions' => $conditions
         ));
 
@@ -217,7 +249,8 @@ class AjaxController extends AppController {
      * @param $campo
      * @param $valor
      */
-    public function actDestacadoWeb($inmueble_id, $agencia_id, $campo, $valor) {
+    public function actDestacadoWeb($inmueble_id, $agencia_id, $campo, $valor)
+    {
         $this->layout = null;
         $this->autoRender = false;
 
@@ -225,8 +258,10 @@ class AjaxController extends AppController {
             return;
         }
 
-        $inmuebleDestacado = $this->InmuebleDestacado->find('first',
-                ['conditions' => ['InmuebleDestacado.inmueble_id' => $inmueble_id, 'InmuebleDestacado.agencia_id' => $agencia_id]]);
+        $inmuebleDestacado = $this->InmuebleDestacado->find(
+            'first',
+            ['conditions' => ['InmuebleDestacado.inmueble_id' => $inmueble_id, 'InmuebleDestacado.agencia_id' => $agencia_id]]
+        );
 
         if (empty($inmuebleDestacado)) {
             $this->InmuebleDestacado->query("INSERT INTO inmuebles_destacados(inmueble_id, agencia_id, $campo) VALUES($inmueble_id, $agencia_id, '$valor')");
@@ -238,7 +273,8 @@ class AjaxController extends AppController {
     /**
      *
      */
-    public function getPropietariosOficina() {
+    public function getPropietariosOficina()
+    {
 
         if (!$this->request->is('ajax')) {
             return;
@@ -251,9 +287,10 @@ class AjaxController extends AppController {
         $agencia_id = $this->viewVars['agencia']['Agencia']['id'];
 
         $subcond = array('OR' => [
-                'Propietario.nombre_contacto LIKE' => "%$q%",
-                'Propietario.telefono1_contacto LIKE' => "%$q%",
-                'Propietario.telefono2_contacto LIKE' => "%$q%"]);
+            'Propietario.nombre_contacto LIKE' => "%$q%",
+            'Propietario.telefono1_contacto LIKE' => "%$q%",
+            'Propietario.telefono2_contacto LIKE' => "%$q%"
+        ]);
 
         $conditions = array($subcond, 'Inmueble.agencia_id' => $agencia_id);
         if ($altas) {
@@ -289,7 +326,8 @@ class AjaxController extends AppController {
                 'Contacto.observaciones'
             ),
             'recursive' => 1,
-            'conditions' => $conditions));
+            'conditions' => $conditions
+        ));
 
         $this->set('items', $items);
     }
@@ -299,7 +337,8 @@ class AjaxController extends AppController {
      * @param type $vista
      * @return type
      */
-    public function cambiarVistaAgenda($vista) {
+    public function cambiarVistaAgenda($vista)
+    {
         $this->layout = null;
         $this->autoRender = false;
 
@@ -314,7 +353,8 @@ class AjaxController extends AppController {
     }
 
 
-    public function getVisitasInmueble($inmueble_id) {
+    public function getVisitasInmueble($inmueble_id)
+    {
 
         $this->layout = null;
         $this->autoRender = false;
@@ -349,7 +389,8 @@ class AjaxController extends AppController {
     /**
      * @param $tipo_inmueble_id
      */
-    public function getSubtiposInmueble($tipo_inmueble_id = null) {
+    public function getSubtiposInmueble($tipo_inmueble_id = null)
+    {
 
         $this->layout = null;
         $this->autoRender = false;
@@ -408,7 +449,8 @@ class AjaxController extends AppController {
     /**
      * @param $provincia_id
      */
-    public function getPoblacionesProvincia($provincia_id) {
+    public function getPoblacionesProvincia($provincia_id)
+    {
         $this->layout = null;
         $this->autoRender = false;
 
@@ -417,7 +459,8 @@ class AjaxController extends AppController {
         }
 
         $pob_array = $this->Poblacion->find('all', [
-            'order' => 'Poblacion.description ASC', 'conditions' => ['provincia_id' => $provincia_id]
+            'order' => 'Poblacion.description ASC',
+            'conditions' => ['provincia_id' => $provincia_id]
         ]);
 
         $result = [];
@@ -432,7 +475,8 @@ class AjaxController extends AppController {
     /**
      * @return string
      */
-    public function changeEventDate() {
+    public function changeEventDate()
+    {
 
         $this->layout = null;
         $this->autoRender = false;
@@ -455,7 +499,8 @@ class AjaxController extends AppController {
     /**
      *
      */
-    public function getEventosAgenda() {
+    public function getEventosAgenda()
+    {
 
         $this->layout = null;
         $this->autoRender = false;
@@ -468,7 +513,8 @@ class AjaxController extends AppController {
         $conditions = [
             'Evento.fecha >= ' => date('Y-m-d', $this->request->query['start']),
             'Evento.fecha <= ' => date('Y-m-d', $this->request->query['end']),
-            'Evento.agencia_id' => $agencia_id];
+            'Evento.agencia_id' => $agencia_id
+        ];
 
         $eventos = $this->getEventos($conditions);
 
@@ -478,7 +524,8 @@ class AjaxController extends AppController {
     /**
      *
      */
-    public function getEventosInmueble() {
+    public function getEventosInmueble()
+    {
 
         if (!$this->request->is('ajax')) {
             return;
@@ -501,7 +548,8 @@ class AjaxController extends AppController {
     /**
      *
      */
-    public function getEventosDemandante() {
+    public function getEventosDemandante()
+    {
         if (!$this->request->is('ajax')) {
             return;
         }
@@ -516,7 +564,8 @@ class AjaxController extends AppController {
     /**
      *
      */
-    public function getEventosPropietario() {
+    public function getEventosPropietario()
+    {
         if (!$this->request->is('ajax')) {
             return;
         }
@@ -531,7 +580,8 @@ class AjaxController extends AppController {
     /**
      *
      */
-    public function getEventosAgente() {
+    public function getEventosAgente()
+    {
         if (!$this->request->is('ajax')) {
             return;
         }
@@ -547,7 +597,8 @@ class AjaxController extends AppController {
      * Demandante por teléfono
      */
 
-    public function getDemandantesTelefono($telefono) {
+    public function getDemandantesTelefono($telefono)
+    {
 
         $this->layout = null;
         $this->autoRender = false;
@@ -580,13 +631,15 @@ class AjaxController extends AppController {
      * Demandas por inmueble
      */
 
-    public function getDemandasInmueble() {
+    public function getDemandasInmueble()
+    {
         if (!$this->request->is('ajax')) {
             return;
         }
 
         $inmueble = $this->Inmueble->find('first', [
-            'conditions' => ['Inmueble.id' => $this->request->data['inmueble_id']], 'recursive' => 1
+            'conditions' => ['Inmueble.id' => $this->request->data['inmueble_id']],
+            'recursive' => 1
         ]);
 
         if (empty($inmueble['Inmueble']['coord_x']) || empty($inmueble['Inmueble']['coord_y'])) {
@@ -745,7 +798,8 @@ class AjaxController extends AppController {
         $this->set('info', $info);
     }
 
-    public function getSolicitarVisita($inmuebleId, $agenciaId, $agenciaEmail, $referencia, $comentarios) {
+    public function getSolicitarVisita($inmuebleId, $agenciaId, $agenciaEmail, $referencia, $comentarios)
+    {
         $this->layout = null;
         $this->autoRender = false;
 
@@ -784,7 +838,8 @@ class AjaxController extends AppController {
     /**
      *
      */
-    public function getSolicitudesVisitasInmueble() {
+    public function getSolicitudesVisitasInmueble()
+    {
         if (!$this->request->is('ajax')) {
             return;
         }
@@ -803,7 +858,8 @@ class AjaxController extends AppController {
         $this->set('info', $info);
     }
 
-    public function responderSolicitud() {
+    public function responderSolicitud()
+    {
 
         $this->layout = null;
         $this->autoRender = false;
@@ -817,9 +873,12 @@ class AjaxController extends AppController {
         $respuestaId = $_REQUEST['dst_respuesta_id'];
 
         $this->SolicitudVisita->updateAll(
-                ['SolicitudVisita.dst_comentarios' => "'$comentarios'",
-                    'SolicitudVisita.dst_respuesta_id' => $respuestaId,
-                    'SolicitudVisita.fecha_respuesta' => "'" . date('Y-m-d H:i') . "'"],
-                ['SolicitudVisita.id' => $solicitudId]);
+            [
+                'SolicitudVisita.dst_comentarios' => "'$comentarios'",
+                'SolicitudVisita.dst_respuesta_id' => $respuestaId,
+                'SolicitudVisita.fecha_respuesta' => "'" . date('Y-m-d H:i') . "'"
+            ],
+            ['SolicitudVisita.id' => $solicitudId]
+        );
     }
 }
