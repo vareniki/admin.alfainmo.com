@@ -195,7 +195,7 @@ $moneda = '€';
             var ratioEndeudamiento = totalIngresos > 0 ? (totalDeudasCuotas / totalIngresos) * 100 : 0;
             if (ratioEndeudamiento < 0) ratioEndeudamiento = 0;
 
-            var porcentajeTasacion = valorInmueble > 0 ? (ahorros / valorInmueble) * 100 : 0;
+            var porcentajeTasacion = valorInmueble > 0 ? (((valorInmueble * 1.10) - ahorros) * 100) / valorInmueble : 0;
             if (porcentajeTasacion < 0) porcentajeTasacion = 0;
             if (porcentajeTasacion > 100) porcentajeTasacion = 100;
 
@@ -209,9 +209,24 @@ $moneda = '€';
             $('#ratioIngresos').text(formatNumber(ingresos));
             $('#ratioConyuge').text(formatNumber(ingresosConyuge));
 
-$('#porcentajeTasacionValor').text(formatNumber(porcentajeTasacion) + '%');
+            var resultadoRatioEndeudamiento = $('#resultadoRatioEndeudamiento');
+            if (ratioEndeudamiento < 35) {
+                resultadoRatioEndeudamiento.css('border-color', 'green').css('background-color', '#e8f5e9');
+                $('#ratioEndeudamientoValor').css('color', 'green');
+            } else if (ratioEndeudamiento >= 35 && ratioEndeudamiento < 45) {
+                resultadoRatioEndeudamiento.css('border-color', 'orange').css('background-color', '#fff3e0');
+                $('#ratioEndeudamientoValor').css('color', 'orange');
+            } else {
+                resultadoRatioEndeudamiento.css('border-color', 'red').css('background-color', '#ffebee');
+                $('#ratioEndeudamientoValor').css('color', 'red');
+            }
+
+            $('#porcentajeTasacionValor').text(formatNumber(porcentajeTasacion) + '%');
             $('#tasacionAhorros').text(formatNumber(ahorros));
             $('#tasacionValor').text(formatNumber(valorInmueble));
+            var valorInmuebleMas10 = valorInmueble * 1.10;
+            var formulaText = '(((' + formatNumber(valorInmueble) + ' × 1.10) - ' + formatNumber(ahorros) + ') × 100) / ' + formatNumber(valorInmueble);
+            $('#resultadoPorcentajeTasacion').find('.formula-text').text(formulaText);
 
             var resultadoTasacion = $('#resultadoPorcentajeTasacion');
             if (porcentajeTasacion >= 80) {
@@ -608,12 +623,12 @@ echo $this->Form->hidden('Demanda.data_polygons', ['id' => 'dataPolygons']);
                             </div>
                         </div>
                         <div class="col-xs-6">
-                            <div id="resultadoPorcentajeTasacion" style="padding: 10px; border: 2px solid #ccc; border-radius: 4px; text-align: center;">
+<div id="resultadoPorcentajeTasacion" style="padding: 10px; border: 2px solid #ccc; border-radius: 4px; text-align: center;">
                                 <strong>% Financiación:</strong><br>
                                 <span id="porcentajeTasacionValor" style="font-size: 24px;">0%</span>
-                                <div style="margin-top: 5px; font-size: 12px; color: #666;">
-                                    (<span id="tasacionAhorros">0</span> - <span id="tasacionValor">0</span>) × 100 - 100
+                                <div style="margin-top: 5px; font-size: 12px; color: #666;" class="formula-text">
                                 </div>
+                            </div>
                             </div>
                         </div>
                     </div>

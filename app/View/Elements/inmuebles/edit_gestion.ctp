@@ -1,11 +1,12 @@
 <script>
-    $(document).ready(function () {
+    $(document).ready(function() {
 
-        $("#buscarDemandante").on("click", function () {
+        $("#buscarDemandante").on("click", function() {
             buscador_ajax({
                 action: '<?php echo $this->base; ?>/ajax/getDemandantesOficina/',
                 help: 'Nombre, apellidos o tel&eacute;fono del demandante',
-                title: 'Buscar demandantes'}, function (info) {
+                title: 'Buscar demandantes'
+            }, function(info) {
 
                 $("#InmuebleRefComprador").val(info.numero_agencia + '/' + info.codigo);
 
@@ -15,15 +16,15 @@
 
     });
 
-	function info_idealistaOnline() {
-		alert ("Idealista habilita una microsite, denominada “oficina online”, donde se puede ver todos los inmuebles que comercialice tu inmobiliaria,"
-		+ "estén o no publicados. De esta forma, podrás tener una cartera de 15 inmuebles, y publicar sólo 9, pero los otros 6 podrán aparecer"
-		+ "en este apartado online.\n\nPara ello, deberás de marcar la opción \"Idealista *** on line ***\".");
-	}
+    function info_idealistaOnline() {
+        alert("Idealista habilita una microsite, denominada “oficina online”, donde se puede ver todos los inmuebles que comercialice tu inmobiliaria," +
+            "estén o no publicados. De esta forma, podrás tener una cartera de 15 inmuebles, y publicar sólo 9, pero los otros 6 podrán aparecer" +
+            "en este apartado online.\n\nPara ello, deberás de marcar la opción \"Idealista *** on line ***\".");
+    }
 </script>
 <?php
 if ($profile['is_agencia'] || $profile['is_coordinador']) {
-	echo $this->App->horizontalSelect('Inmueble.agente_id', 'Agente:', array('' => '(seleccionar agente)') + $agentes, array('labelClass' => 'obligat'));
+    echo $this->App->horizontalSelect('Inmueble.agente_id', 'Agente:', array('' => '(seleccionar agente)') + $agentes, array('labelClass' => 'obligat'));
 }
 ?>
 
@@ -33,10 +34,11 @@ if ($profile['is_agencia'] || $profile['is_coordinador']) {
             <div class="alert alert-warning text-justify">
                 <strong>Atenci&oacute;n</strong> Para que la aplicaci&oacute;n te acepte el inmueble como Captado, es obligatorio cumplimentar todos los campos
                 que est&aacute;n en verde y fotos. De lo contrario se quedar&aacute; en el mercado por captar y ese inmueble puede ser captado por otro compa&ntilde;ero de la
-                red y no sale publicado en ning&uacute;n medio de Internet.</div>
+                red y no sale publicado en ning&uacute;n medio de Internet.
+            </div>
         </div>
     </div>
-    <?php
+<?php
 }
 if (isset($info['TipoMoneda']['symbol'])) {
     $moneda = $info['TipoMoneda']['symbol'];
@@ -86,7 +88,12 @@ echo $this->App->horizontalSelect('Inmueble.medio_captacion_id', 'Medio de capta
         <div class="controls col-xs-4 col-lg-4 col-sm-4">
             <?php
             echo $this->Form->input('Inmueble.honor_agencia', array(
-                'type' => 'number', 'min' => 1, 'max' => '999999', 'class' => 'form-control', 'label' => false));
+                'type' => 'number',
+                'min' => 1,
+                'max' => '999999',
+                'class' => 'form-control',
+                'label' => false
+            ));
             ?>
         </div>
         <div class="controls col-xs-1 col-lg-1 col-sm-1">
@@ -116,7 +123,12 @@ echo $this->App->horizontalSelect('Inmueble.medio_captacion_id', 'Medio de capta
         <div class="controls col-xs-4 col-lg-4 col-sm-4">
             <?php
             echo $this->Form->input('Inmueble.honor_agencia_alq', array(
-                'type' => 'number', 'min' => 1, 'max' => '999999', 'class' => 'form-control', 'label' => false));
+                'type' => 'number',
+                'min' => 1,
+                'max' => '999999',
+                'class' => 'form-control',
+                'label' => false
+            ));
             ?>
         </div>
         <div class="controls col-xs-1 col-lg-1 col-sm-1">
@@ -144,7 +156,12 @@ echo $this->App->horizontalSelect('Inmueble.medio_captacion_id', 'Medio de capta
         <div class="controls col-xs-5 col-lg-6 col-sm-6">
             <?php
             echo $this->Form->input('Inmueble.honor_parvenca', array(
-                'type' => 'number', 'min' => 1, 'max' => '999999', 'class' => 'form-control', 'label' => false));
+                'type' => 'number',
+                'min' => 1,
+                'max' => '999999',
+                'class' => 'form-control',
+                'label' => false
+            ));
             ?>
         </div>
         <div class="controls col-xs-2 col-lg-2 col-sm-2">
@@ -177,7 +194,12 @@ echo $this->App->horizontalSelect('Inmueble.medio_captacion_id', 'Medio de capta
     <div class="controls col-xs-5 col-lg-6 col-sm-6">
         <?php
         echo $this->Form->input('Inmueble.precio_particular', array(
-            'type' => 'number', 'min' => 100, 'max' => '9999999999', 'class' => 'form-control', 'label' => false));
+            'type' => 'number',
+            'min' => 100,
+            'max' => '9999999999',
+            'class' => 'form-control',
+            'label' => false
+        ));
         ?>
     </div>
     <div class="controls col-xs-1 col-lg-1 col-sm-1">
@@ -189,13 +211,17 @@ echo $this->App->horizontalSelect('Inmueble.medio_captacion_id', 'Medio de capta
 $alquilerNC = $info['Inmueble']['es_alquiler_nc'] == 't' && $info['Inmueble']['es_alquiler'];
 $particularVende = isset($info['Inmueble']['tipo_contrato_id']) && $info['Inmueble']['tipo_contrato_id'] == 'PV';
 if (!$solo_parvenca && !$alquilerNC && !$particularVende) {
-    ?>
+?>
     <div id="HonorariosCompartidosInfo" class="form-group">
         <label class="control-label col-xs-5 col-lg-4 col-sm-4 obligat">Cesi&oacute;n de honorarios:</label>
         <div class="controls col-xs-5 col-lg-6 col-sm-6">
             <?php
             echo $this->Form->input('Inmueble.honor_compartidos', [
-                'type' => 'number', 'class' => 'form-control', 'label' => false, 'placeholder' => 'cantidad fija o porcentaje a recibir por el vendedor']);
+                'type' => 'number',
+                'class' => 'form-control',
+                'label' => false,
+                'placeholder' => 'cantidad fija o porcentaje a recibir por el vendedor'
+            ]);
 
             echo '<br>';
             if (isset($honorarios['hCedidosV'])) {
@@ -226,7 +252,12 @@ if (!$solo_parvenca && !$alquilerNC && !$particularVende) {
         <div class="controls col-xs-2 col-lg-2 col-sm-2">
             <?php
             echo $this->Form->input('Inmueble.honor_comprador', array(
-                'type' => 'number', 'min' => 1, 'max' => '999999', 'class' => 'form-control', 'label' => false));
+                'type' => 'number',
+                'min' => 1,
+                'max' => '999999',
+                'class' => 'form-control',
+                'label' => false
+            ));
             ?>
         </div>
         <div class="controls col-xs-1 col-lg-1 col-sm-1">
@@ -236,28 +267,43 @@ if (!$solo_parvenca && !$alquilerNC && !$particularVende) {
         <div class="controls col-xs-2 col-lg-2 col-sm-2">
             <?php
             echo $this->Form->input('Inmueble.ref_comprador', array(
-                'type' => 'text', 'maxlength' => 12, 'class' => 'form-control', 'label' => false));
+                'type' => 'text',
+                'maxlength' => 12,
+                'class' => 'form-control',
+                'label' => false
+            ));
             ?>
         </div>
         <div class="controls col-xs-1 col-lg-1 col-sm-1">
             <button type="button" class="btn btn-default" id="buscarDemandante"><i class="glyphicon glyphicon-search"></i></button>
         </div>
     </div>
-    <?php
+<?php
 }
-echo $this->App->horizontalTextarea('Inmueble.observaciones_honorarios', 'Observaciones honorarios:',
-        ['type' => 'text', 'maxlength' => 256, 'placeholder' => 'observaciones honorarios']);
+echo $this->App->horizontalTextarea(
+    'Inmueble.observaciones_honorarios',
+    'Observaciones honorarios:',
+    ['type' => 'text', 'maxlength' => 256, 'placeholder' => 'observaciones honorarios']
+);
 echo '<hr>';
 echo $this->App->horizontalInput('Inmueble.nombre_colaborador', 'Colaborador / prescriptor:', array(
-    'type' => 'text', 'maxlength' => 64, 'placeholder' => 'nombre del colaborador o preescriptor'));
+    'type' => 'text',
+    'maxlength' => 64,
+    'placeholder' => 'nombre del colaborador o preescriptor'
+));
 ?>
 <div class="form-group">
     <label class="control-label col-xs-5 col-lg-4 col-sm-4">Honorarios colaborador:</label>
     <div class="controls col-xs-5 col-lg-6 col-sm-6">
         <?php
         echo $this->Form->input('Inmueble.honor_colaborador', array(
-            'type' => 'number', 'min' => 1, 'max' => '100000', 'class' => 'form-control', 'label' => false,
-            'placeholder' => 'escriba una cantidad fija o un porcentaje'));
+            'type' => 'number',
+            'min' => 1,
+            'max' => '100000',
+            'class' => 'form-control',
+            'label' => false,
+            'placeholder' => 'escriba una cantidad fija o un porcentaje'
+        ));
         ?>
     </div>
     <div class="controls col-xs-1 col-lg-1 col-sm-1">
@@ -267,13 +313,18 @@ echo $this->App->horizontalInput('Inmueble.nombre_colaborador', 'Colaborador / p
 <hr>
 <?php
 echo $this->App->horizontalInput('Inmueble.observaciones', 'Observaciones internas:', [
-    'type' => 'text', 'rows' => 3, 'placeholder' => 'ej. el propietario estará de viaje el mes que viene'
+    'type' => 'text',
+    'rows' => 3,
+    'placeholder' => 'ej. el propietario estará de viaje el mes que viene'
 ]);
 ?>
 <br>
 <?php
 echo $this->App->horizontalInput('Inmueble.llaves', 'Observaciones llaves:', array(
-    'type' => 'text', 'maxlength' => 64, 'placeholder' => 'ej. las llaves las tiene el portero'));
+    'type' => 'text',
+    'maxlength' => 64,
+    'placeholder' => 'ej. las llaves las tiene el portero'
+));
 ?>
 <div class="form-group">
     <label class="control-label col-xs-5 col-lg-4 col-sm-4">&nbsp;</label>
@@ -284,10 +335,12 @@ echo $this->App->horizontalInput('Inmueble.llaves', 'Observaciones llaves:', arr
         ?>
     </div>
 </div>
-<?php if ($visibleEnWeb) { ?>
+<?php if ($visibleEnWeb && $info['Inmueble']['tipo_contrato_id'] != 'EV') { ?>
     <div class="row">
         <div class="col-xs-5 col-lg-4 col-sm-4"></div>
-        <div class="col-xs-7 col-lg-8 col-sm-8"><h4>PUBLICACIONES</h4></div>
+        <div class="col-xs-7 col-lg-8 col-sm-8">
+            <h4>PUBLICACIONES</h4>
+        </div>
 
     </div>
     <div class="row" style="margin-bottom: 10px">
@@ -312,13 +365,15 @@ echo $this->App->horizontalInput('Inmueble.llaves', 'Observaciones llaves:', arr
 
     <div class="row">
         <div class="col-xs-5 col-lg-4 col-sm-4"></div>
-        <div class="col-xs-7 col-lg-8 col-sm-8"><p class="text-info" style="margin-bottom: 0"><em>use tecla "control" para seleccionar o desmarcar varios portales.</em></p></div>
+        <div class="col-xs-7 col-lg-8 col-sm-8">
+            <p class="text-info" style="margin-bottom: 0"><em>use tecla "control" para seleccionar o desmarcar varios portales.</em></p>
+        </div>
     </div>
     <?php
     $adicional = '<br><small><strong>Puede seleccionar hasta:</strong><br>25 en Pisos.com + Indomio.<br>2 Pisos.com exclusivo.<br>2 Pisos.com destacado.</small>';
-	if (!isset($noMsgIdealista)) {
-		$adicional .= '<br><small><strong>Idealista Online:</strong> <a href="javascript:info_idealistaOnline()">M&aacute;s&nbsp;info...</a></small>';
-	}
+    if (!isset($noMsgIdealista)) {
+        $adicional .= '<br><small><strong>Idealista Online:</strong> <a href="javascript:info_idealistaOnline()">M&aacute;s&nbsp;info...</a></small>';
+    }
 
     echo $this->App->horizontalSelect('Inmueble.Portal', "Portales inmobiliarios:$adicional", $portales, array('multiple' => 'multiple', 'size' => 11));
     echo $this->App->horizontalSelect('Inmueble.NoPortal', '', $noPortales, array('multiple' => 'multiple'));
@@ -336,19 +391,27 @@ echo $this->App->horizontalInput('Inmueble.llaves', 'Observaciones llaves:', arr
 <?php } ?>
 <div class="row">
     <div class="col-xs-5 col-lg-4 col-sm-4"></div>
-    <div class="col-xs-7 col-lg-8 col-sm-8"><p class="text-info"><em>Filtros adicionales.</em> <span style="color:red">[s&oacute;lo Central]</span></p></div>
+    <div class="col-xs-7 col-lg-8 col-sm-8">
+        <p class="text-info"><em>Filtros adicionales.</em> <span style="color:red">[s&oacute;lo Central]</span></p>
+    </div>
 </div>
 <?php
 if ($profile['is_central']) {
     echo $this->App->horizontalSelect('Inmueble.CentralPortal', '', $centralPortales, ['multiple' => 'multiple']);
 } else {
-    echo $this->App->horizontalSelect('Inmueble.CentralPortal', '', $centralPortales,
-            ['name' => 'CentralPortal', 'multiple' => 'multiple', 'disabled' => 'disabled']);
+    echo $this->App->horizontalSelect(
+        'Inmueble.CentralPortal',
+        '',
+        $centralPortales,
+        ['name' => 'CentralPortal', 'multiple' => 'multiple', 'disabled' => 'disabled']
+    );
 }
 ?>
 <div class="row">
     <div class="col-xs-5 col-lg-4 col-sm-4"></div>
-    <div class="col-xs-7 col-lg-8 col-sm-8"><p class="text-info"><em>Observaciones internas.</em> <span style="color:red">[s&oacute;lo Central]</span></p></div>
+    <div class="col-xs-7 col-lg-8 col-sm-8">
+        <p class="text-info"><em>Observaciones internas.</em> <span style="color:red">[s&oacute;lo Central]</span></p>
+    </div>
 </div>
 <?php
 if ($profile['is_central']) {

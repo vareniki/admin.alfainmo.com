@@ -1,6 +1,10 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <?php
 
+/** @var array $agencia */
+/** @var array $info */
+
+
 if ($info == null) {
 	exit;
 }
@@ -101,6 +105,34 @@ if (!empty($area_parc)) {
 if (!empty($area_util)) {
 	$area_util .= ' m2.';
 }
+
+// Variables seguras para JavaScript
+$descripcion_js = addslashes($this->Inmuebles->printDescripcion($info));
+$referencia_js = addslashes($info['Inmueble']['referencia']);
+$precio_js = addslashes($precio);
+$info_agencia_js = addslashes($info_agencia);
+$img1_js = isset($img1) ? addslashes($img1) : '';
+$img2_js = isset($img2) ? addslashes($img2) : '';
+
+if (!empty($area_util)) {
+	$area = "M2 Construidos / Útiles: $area_const / $area_util";
+} else {
+	$area = "M2 Construidos: $area_const";
+}
+$area_js = addslashes($area);
+$area_parc_js = addslashes($area_parc);
+$piso_js = addslashes($piso);
+$habitaciones_js = addslashes($habitaciones);
+$banos_js = addslashes($banos);
+$aseos_js = addslashes($aseos);
+$anio_construcion_js = addslashes($anio_construcion);
+$plazas_estacionamiento_js = addslashes($plazas_estacionamiento);
+$plantas_edificio_js = addslashes($plantas_edificio);
+$gastos_comunidad_js = addslashes($gastos_comunidad);
+$ibi_js = addslashes($ibi);
+$descripcion_inmueble_js = addslashes(str_replace(["\n", "\r"], " ", trim($info['Inmueble']['descripcion'])));
+$numero_agencia_js = addslashes($info['Inmueble']['numero_agencia']);
+$codigo_js = addslashes($info['Inmueble']['codigo']);
 ?>
 <script type="text/javascript">
 	/**
@@ -118,12 +150,12 @@ if (!empty($area_util)) {
 		// Añadimos el contenido del párrafo
 		doc.setTextColor('#FFFFFF');
 		doc.setFontSize('12');
-		doc.text("<?php echo "$descripcion" ?>", 150, 16, {
+		doc.text("<?php echo "$descripcion_js" ?>", 150, 16, {
 			align: 'center',
 			maxWidth: 100
 		});
 		doc.setFontSize('16');
-		doc.text("<?php echo 'REF. ' . $info['Inmueble']['referencia'] . " - $precio" ?>", 150, 30, {
+		doc.text("<?php echo 'REF. ' . $referencia_js . " - $precio_js" ?>", 150, 30, {
 			align: 'center',
 			maxWidth: 100
 		});
@@ -139,7 +171,7 @@ if (!empty($area_util)) {
 		if (infoAgencia) {
 			doc.setTextColor('#222');
 			doc.setFontSize('10');
-			doc.text('<?php echo $info_agencia ?>', 8, 290,	{'maxWidth': 196, lineHeightFactor: 1.25} )
+			doc.text('<?php echo $info_agencia_js ?>', 8, 290,	{'maxWidth': 196, lineHeightFactor: 1.25} );
 		}
 	}
 
@@ -166,16 +198,16 @@ if (!empty($area_util)) {
 
 			var props, ancho, alto;
 			<?php if (isset($img1)) { ?>
-			props = doc.getImageProperties('<?php echo $img1; ?>');
+			props = doc.getImageProperties('<?php echo $img1_js; ?>');
 			ancho = 96;
 			alto = props.height * ancho / props.width;
-			doc.addImage('<?php echo $img1?>', 'JPEG', 7, 40, ancho, alto);
+			doc.addImage('<?php echo $img1_js ?>', 'JPEG', 7, 40, ancho, alto);
 			<?php } ?>
 			<?php if (isset($img2)) { ?>
-			props = doc.getImageProperties('<?php echo $img2; ?>');
+			props = doc.getImageProperties('<?php echo $img2_js; ?>');
 			ancho = 96;
 			alto = props.height * ancho / props.width;
-			doc.addImage('<?php echo $img2 ?>', 'JPEG', 108, 40, ancho, alto);
+			doc.addImage('<?php echo $img2_js ?>', 'JPEG', 108, 40, ancho, alto);
 			<?php } ?>
 
 			doc.addImage('<?php echo $imgRoot ?>blanco-ficha.png', 'PNG', 6, 130, 200, 200);
@@ -193,42 +225,40 @@ if (!empty($area_util)) {
 				$area = "M2 Construidos: $area_const";
 			}
 			?>
-			doc.text('<?php echo $area ?>', COORD_X1, COORD_Y_SUPERFICIES + 10);
+			doc.text('<?php echo $area_js ?>', COORD_X1, COORD_Y_SUPERFICIES + 10);
 			<?php if (!empty($area_parc)) { ?>
-			doc.text('Terreno: <?php echo $area_parc ?>', COORD_X2, COORD_Y_SUPERFICIES + 10);
+			doc.text('Terreno: <?php echo $area_parc_js ?>', COORD_X2, COORD_Y_SUPERFICIES + 10);
 			<?php } else if (!empty($piso)) { ?>
-			doc.text('Piso: <?php echo $piso ?>', COORD_X2, COORD_Y_SUPERFICIES + 10);
+			doc.text('Piso: <?php echo $piso_js ?>', COORD_X2, COORD_Y_SUPERFICIES + 10);
 			<?php } ?>
 
-			doc.text('Habitaciones: <?php echo $habitaciones ?>', COORD_X1, COORD_Y_SUPERFICIES + 15);
-			doc.text('Baños: <?php echo $banos ?>', COORD_X2, COORD_Y_SUPERFICIES + 15);
+			doc.text('Habitaciones: <?php echo $habitaciones_js ?>', COORD_X1, COORD_Y_SUPERFICIES + 15);
+			doc.text('Baños: <?php echo $banos_js ?>', COORD_X2, COORD_Y_SUPERFICIES + 15);
 
-			doc.text('Aseos: <?php echo $aseos ?>', COORD_X1, COORD_Y_SUPERFICIES + 20);
-			doc.text('Año de construcción: <?php echo $anio_construcion ?>', COORD_X2, COORD_Y_SUPERFICIES + 20);
+			doc.text('Aseos: <?php echo $aseos_js ?>', COORD_X1, COORD_Y_SUPERFICIES + 20);
+			doc.text('Año de construcción: <?php echo $anio_construcion_js ?>', COORD_X2, COORD_Y_SUPERFICIES + 20);
 
-			doc.text('Plazas de garaje: <?php echo $plazas_estacionamiento ?>', COORD_X1, COORD_Y_SUPERFICIES + 25);
+			doc.text('Plazas de garaje: <?php echo $plazas_estacionamiento_js ?>', COORD_X1, COORD_Y_SUPERFICIES + 25);
 			<?php if (!empty($plantas_edificio)) { ?>
-			doc.text('Número de plantas: <?php echo $plantas_edificio ?>', COORD_X2, COORD_Y_SUPERFICIES + 25);
+			doc.text('Número de plantas: <?php echo $plantas_edificio_js ?>', COORD_X2, COORD_Y_SUPERFICIES + 25);
 			<?php } ?>
-			//doc.text('Referencia: <?php echo $info['Inmueble']['referencia'] ?>', COORD_X1, COORD_Y_SUPERFICIES + 30);
+			//doc.text('Referencia: <?php echo $referencia_js ?>', COORD_X1, COORD_Y_SUPERFICIES + 30);
 			<?php if (!empty($gastos_comunidad)) { ?>
-			doc.text('Gastos de comunidad: <?php echo $gastos_comunidad ?>', COORD_X2, COORD_Y_SUPERFICIES + 30);
+			doc.text('Gastos de comunidad: <?php echo $gastos_comunidad_js ?>', COORD_X2, COORD_Y_SUPERFICIES + 30);
 			<?php } ?>
 			<?php if (!empty($ibi)) { ?>
-			doc.text('IBI: <?php echo $ibi ?>', COORD_X1, COORD_Y_SUPERFICIES + 30);
+			doc.text('IBI: <?php echo $ibi_js ?>', COORD_X1, COORD_Y_SUPERFICIES + 30);
 			<?php } ?>
 			<?php } else { ?>
 			doc.text('Terreno: <?php echo $area_const ?>', COORD_X1, COORD_Y_SUPERFICIES + 10);
-			//doc.text('Referencia: <?php echo $info['Inmueble']['referencia'] ?>', COORD_X2, COORD_Y_SUPERFICIES + 10);
+			//doc.text('Referencia: <?php echo $referencia_js ?>', COORD_X2, COORD_Y_SUPERFICIES + 10);
 			<?php if (!empty($ibi)) { ?>
-			doc.text('IBI: <?php echo $ibi ?>', COORD_X2, COORD_Y_SUPERFICIES + 10);
+			doc.text('IBI: <?php echo $ibi_js ?>', COORD_X2, COORD_Y_SUPERFICIES + 10);
 			<?php } ?>
 			<?php } ?>
 			doc.setTextColor('#FFF');
 
 			var coord_y_descripcion = COORD_Y_ATRIBUTOS;
-
-			doc.setTextColor('#FFF');
 
 			// Titular
 			doc.addImage('<?php echo $imgRoot ?>ft-pleca-1.png', 'PNG', 6, coord_y_descripcion, 200, 6);
@@ -236,7 +266,7 @@ if (!empty($area_util)) {
 
 			// Contenido
 			doc.setTextColor('#222');
-			doc.text('<?php echo str_replace(["\n", "\r"], " ", trim($info['Inmueble']['descripcion'])); ?>', 8, coord_y_descripcion + 10,
+			doc.text('<?php echo $descripcion_inmueble_js ?>', 8, coord_y_descripcion + 10,
 				{'maxWidth': 196, lineHeightFactor: 1.25});
 
 			addPie(doc, infoAgencia);
@@ -282,9 +312,11 @@ if (!empty($area_util)) {
 			addPie(doc, infoAgencia);
 			doc.addPage();
 			addCabecera(doc, infoAgencia);
-			<?php } ?>
+			<?php }
 
-			props = doc.getImageProperties('<?php echo $imagen; ?>');
+			$imagen_js = addslashes($imagen);
+			?>
+			props = doc.getImageProperties('<?php echo $imagen_js; ?>');
 			ancho = 96;
 			alto = props.height * ancho / props.width;
 
@@ -292,7 +324,7 @@ if (!empty($area_util)) {
 				doc.addImage('<?php echo $imgRoot ?>blanco-ficha.png', 'PNG', 7, <?php echo $coords[$i]['y'] - 5 ?>, 200, 200);
 			}
 
-			doc.addImage('<?php echo $imagen?>', 'JPEG', <?php echo $coords[$i]['x'] ?>, <?php echo $coords[$i]['y'] ?>, ancho, alto);
+			doc.addImage('<?php echo $imagen_js ?>', 'JPEG', <?php echo $coords[$i]['x'] ?>, <?php echo $coords[$i]['y'] ?>, ancho, alto);
 			<?php
 			$i++;
 			} ?>
@@ -301,7 +333,7 @@ if (!empty($area_util)) {
 			addPie(doc, infoAgencia);
 
 			// Guardamos el PDF
-			doc.save("Ficha técnica referencia <?php echo $info['Inmueble']['numero_agencia'] . '-' . $info['Inmueble']['codigo'] ?>.pdf");
+			doc.save("Ficha técnica referencia <?php echo $numero_agencia_js . '-' . $codigo_js ?>.pdf");
 
 			$("#mensaje").hide();
 		}, 10);

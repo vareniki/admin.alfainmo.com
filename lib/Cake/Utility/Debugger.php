@@ -431,10 +431,6 @@ class Debugger {
 			return htmlentities($str);
 		}
 		$added = false;
-		if (strpos($str, '<?php') === false) {
-			$added = true;
-			$str = "<?php \n" . $str;
-		}
 		$highlight = highlight_string($str, true);
 		if ($added) {
 			$highlight = str_replace(

@@ -18,7 +18,7 @@ class InmueblesInfoComponent extends SessionComponent {
 
     /**
      * @param $image
-     * @param $filename
+     * @param string $filename
      *
      * @return resource
      */
@@ -282,8 +282,8 @@ class InmueblesInfoComponent extends SessionComponent {
     }
 
     /**
-     * @param $info
-     * @param $lastInfo
+     * @param array $info
+     * @param array $lastInfo
      *
      * @return array
      */
@@ -292,7 +292,7 @@ class InmueblesInfoComponent extends SessionComponent {
         $result = [];
 
         if (empty($info) || empty($lastInfo)) {
-            return;
+            return [];
         }
         $agencia_id = $agencia['id'] ?? null;
         $agente_id = $agente['id'] ?? null;
@@ -1106,7 +1106,7 @@ class InmueblesInfoComponent extends SessionComponent {
 
     /**
      *
-     * @param type $info
+     * @param array $info
      */
     public function visibleEnWeb($info) {
 
@@ -1129,7 +1129,7 @@ class InmueblesInfoComponent extends SessionComponent {
 
     /**
      *
-     * @param type $info
+     * @param array $info
      * @return string
      */
     public function comprobarPublicarEnWeb($info) {
@@ -1159,7 +1159,7 @@ class InmueblesInfoComponent extends SessionComponent {
     }
 
     /**
-     * @param $info
+     * @param array $info
      * @param $campos
      *
      * @return bool
@@ -1361,6 +1361,9 @@ class InmueblesInfoComponent extends SessionComponent {
                     ];
                 }
                 break;
+        }
+        if (!isset($tipo)) {
+            $tipo = 'Piso';
         }
         if (!empty($info[$tipo]['calificacion_energetica_id']) && $info[$tipo]['calificacion_energetica_id'] != '00' && $info[$tipo]['calificacion_energetica_id'] != '10') {
             $datos += ['consumo_energia' => 'consumo de energía',
