@@ -1,5 +1,22 @@
 <?php
-// app/View/Inmuebles/add.ctp
+
+/** @var array $info */
+/** @var array $agencia */
+/** @var array $agentes */
+/** @var array $mediosCaptacion */
+/** @var array $tiposInmueble */
+/** @var array $subtiposInmueble */
+/** @var array $operaciones */
+/** @var int $minimoDormitorios */
+/** @var int $minimoBannos */
+/** @var array $profile */
+/** @var array $paises */
+/** @var array $clasificaciones */
+/** @var array $horariosContacto */
+
+/** @var string $selectedTab */
+
+
 $this->extend('/Common/view1');
 
 $edit = (isset($info['Demandante']));
@@ -189,6 +206,7 @@ $moneda = '€';
             var cuotaHipoteca = parseFloat($('#DemandanteCuotaEstimadaHipoteca').val()) || 0;
             var ahorros = parseFloat($('#DemandanteAhorrosDisponibles').val()) || 0;
             var valorInmueble = parseFloat($('#DemandanteValorInmueble').val()) || 0;
+            var tasacionEstimada = parseFloat($('#DemandanteTasacionEstimada').val()) || 0;
 
             var totalIngresos = ingresos + ingresosConyuge;
             var totalDeudasCuotas = cuotaDeudas + cuotaHipoteca;
@@ -198,6 +216,10 @@ $moneda = '€';
             var porcentajeTasacion = valorInmueble > 0 ? (((valorInmueble * 1.10) - ahorros) * 100) / valorInmueble : 0;
             if (porcentajeTasacion < 0) porcentajeTasacion = 0;
             if (porcentajeTasacion > 100) porcentajeTasacion = 100;
+
+            var porcentajeTasacionEstimada = tasacionEstimada > 0 ? ((valorInmueble * 1.10) - ahorros) * 100 / tasacionEstimada : 0;
+            if (porcentajeTasacionEstimada < 0) porcentajeTasacionEstimada = 0;
+            if (porcentajeTasacionEstimada > 100) porcentajeTasacionEstimada = 100;
 
             function formatNumber(num) {
                 return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
@@ -228,6 +250,22 @@ $moneda = '€';
             var formulaText = '(((' + formatNumber(valorInmueble) + ' × 1.10) - ' + formatNumber(ahorros) + ') × 100) / ' + formatNumber(valorInmueble);
             $('#resultadoPorcentajeTasacion').find('.formula-text').text(formulaText);
 
+            $('#porcentajeTasacionEstimadaValor').text(formatNumber(porcentajeTasacionEstimada) + '%');
+            var formulaTextEstimada = '(((' + formatNumber(valorInmueble) + ' × 1.10) - ' + formatNumber(ahorros) + ') × 100) / ' + formatNumber(tasacionEstimada);
+            $('#resultadoTasacionEstimada').find('.formula-text').text(formulaTextEstimada);
+
+            var resultadoTasacionEstimada = $('#resultadoTasacionEstimada');
+            if (porcentajeTasacionEstimada < 80) {
+                resultadoTasacionEstimada.css('border-color', 'green').css('background-color', '#e8f5e9');
+                $('#porcentajeTasacionEstimadaValor').css('color', 'green');
+            } else if (porcentajeTasacionEstimada >= 81 && porcentajeTasacionEstimada <= 90) {
+                resultadoTasacionEstimada.css('border-color', 'orange').css('background-color', '#fff3e0');
+                $('#porcentajeTasacionEstimadaValor').css('color', 'orange');
+            } else {
+                resultadoTasacionEstimada.css('border-color', 'red').css('background-color', '#ffebee');
+                $('#porcentajeTasacionEstimadaValor').css('color', 'red');
+            }
+
             var resultadoTasacion = $('#resultadoPorcentajeTasacion');
             if (porcentajeTasacion >= 80) {
                 resultadoTasacion.css('border-color', 'green').css('background-color', '#e8f5e9');
@@ -257,7 +295,7 @@ $moneda = '€';
             }
         }
 
-        $('#DemandanteIngresosMensuales, #DemandanteIngresosConyuge, #DemandanteCuotaMensualDeudas, #DemandanteCuotaEstimadaHipoteca, #DemandanteAhorrosDisponibles, #DemandanteValorInmueble').on('input', calcularHipoteca);
+        $('#DemandanteIngresosMensuales, #DemandanteIngresosConyuge, #DemandanteCuotaMensualDeudas, #DemandanteCuotaEstimadaHipoteca, #DemandanteAhorrosDisponibles, #DemandanteValorInmueble, #DemandanteTasacionEstimada').on('input', calcularHipoteca);
 
         calcularHipoteca();
 
@@ -608,12 +646,13 @@ echo $this->Form->hidden('Demanda.data_polygons', ['id' => 'dataPolygons']);
                 echo $this->App->horizontalInput('Demandante.cuota_mensual_deudas', 'Cuota mensual deudas:', ['maxlength' => 12]);
                 echo '<h3 class="section">Operación Inmobiliaria</h3>';
                 echo $this->App->horizontalInput('Demandante.valor_inmueble', 'Valor inmueble:', ['maxlength' => 12]);
+                echo $this->App->horizontalInput('Demandante.tasacion_estimada', 'Tasación estimada:', ['maxlength' => 12]);
                 echo $this->App->horizontalInput('Demandante.cuota_estimada_hipoteca', 'Cuota estimada hipoteca:', ['maxlength' => 12]);
                 ?>
                 <div class="calculadora-hipotecaria" style="margin-top: 20px; padding: 15px; background: #f5f5f5; border-radius: 5px;">
                     <h4 style="margin-bottom: 15px;">Calculadora Hipotecaria</h4>
                     <div class="row">
-                        <div class="col-xs-6">
+                        <div class="col-xs-4">
                             <div id="resultadoRatioEndeudamiento" style="padding: 10px; border: 2px solid #ccc; border-radius: 4px; text-align: center;">
                                 <strong>Ratio Endeudamiento:</strong><br>
                                 <span id="ratioEndeudamientoValor" style="font-size: 24px;">0%</span>
@@ -622,17 +661,24 @@ echo $this->Form->hidden('Demanda.data_polygons', ['id' => 'dataPolygons']);
                                 </div>
                             </div>
                         </div>
-                        <div class="col-xs-6">
-<div id="resultadoPorcentajeTasacion" style="padding: 10px; border: 2px solid #ccc; border-radius: 4px; text-align: center;">
+                        <div class="col-xs-4">
+                            <div id="resultadoPorcentajeTasacion" style="padding: 10px; border: 2px solid #ccc; border-radius: 4px; text-align: center;">
                                 <strong>% Financiación:</strong><br>
                                 <span id="porcentajeTasacionValor" style="font-size: 24px;">0%</span>
                                 <div style="margin-top: 5px; font-size: 12px; color: #666;" class="formula-text">
                                 </div>
                             </div>
+                        </div>
+                        <div class="col-xs-4">
+                            <div id="resultadoTasacionEstimada" style="padding: 10px; border: 2px solid #ccc; border-radius: 4px; text-align: center;">
+                                <strong>% de Tasación Estimada:</strong><br>
+                                <span id="porcentajeTasacionEstimadaValor" style="font-size: 24px;">0%</span>
+                                <div style="margin-top: 5px; font-size: 12px; color: #666;" class="formula-text">
+                                </div>
                             </div>
                         </div>
                     </div>
-<div id="alertaAlfaCredit" style="display: none; margin-top: 15px; padding: 12px; background: #ff9800; color: white; border-radius: 4px; text-align: center;">
+                    <div id="alertaAlfaCredit" style="display: none; margin-top: 15px; padding: 12px; background: #ff9800; color: white; border-radius: 4px; text-align: center;">
                         <strong>⚠ Contactar con Alfa Credit:</strong><br>
                         <a href="mailto:diana@alfacredit.es" style="color: white; text-decoration: underline;">diana@alfacredit.es</a> · 642 23 37 73
                     </div>
